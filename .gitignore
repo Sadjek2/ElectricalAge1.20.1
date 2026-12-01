@@ -1,0 +1,54 @@
+# Gradle & Java
+.gradle/
+build/
+out/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+hs_err_pid*
+replay_pid*
+
+# Minecraft / Forge / ModDev
+run/
+runs/
+eclipse/
+bin/
+*.log
+logs/
+crash-reports/
+saves/
+screenshots/
+*.nbt.bak
+
+# IDE & Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/extensions.json
+.settings/
+.classpath
+.project
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Temp & Agent Cache (keep PROJECT_GRAPH.md tracked)
+tmp/
+temp/
+.agents/cache/*.tmp
+.agents/cache/*.bak

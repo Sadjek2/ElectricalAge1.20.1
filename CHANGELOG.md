@@ -1,0 +1,17 @@
+# Changelog
+
+Все заметные изменения в этом проекте документируются в этом файле.
+Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
+и проект придерживается [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-01
+
+### Added
+- Инициализирован Git-репозиторий для порта **ElectricalAge** на **Minecraft 1.20.1** (Forge, Java 17, Gradle).
+- Оформлены [README.md](README.md) и [PROJECT_IDEA.md](PROJECT_IDEA.md) с описанием сути проекта и технологического стека.
+- Создан [AGENTS.md](AGENTS.md) с правилами работы AI-агента (онбординг, навигация по графу, ветка на задачу, коммиты на подзадачи, слияние в `main`, обязательный `CHANGELOG.md` и документация в `docs/`).
+- Настроен [.gitignore](.gitignore) под Gradle, Java, Forge/Minecraft (`run/`, `build/`, `.gradle/`), IDE, ОС и секреты.
+- Создана базовая архитектурная документация в [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- Подключены локальные скиллы агента в `.agents/skills/` (`project-onboarding`, `codebase-graph`, `git-feature-changelog`).
