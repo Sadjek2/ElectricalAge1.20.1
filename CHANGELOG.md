@@ -6,6 +6,9 @@
 
 ## [Unreleased]
 
+### Changed
+- В [README.md](README.md) добавлен явный раздел со ссылками на оригинальный репозиторий **ElectricalAge** (`age-series/ElectricalAge`) и репозиторий порта (`Sadjek2/ElectricalAge1.20.1`).
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
