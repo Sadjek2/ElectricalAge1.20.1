@@ -1,8 +1,8 @@
 {
   "root": "C:\\Users\\Heck43\\.gemini\\antigravity\\scratch\\project\\electrical-age-1.20.1",
   "stats": {
-    "files": 11,
-    "edges": 12,
+    "files": 21,
+    "edges": 15,
     "entry_points": 6
   },
   "entry_points": [
@@ -165,6 +165,102 @@
         "AGENTS.md",
         "CHANGELOG.md"
       ]
+    },
+    "reference/eln-1.7.10/CONTRIBUTING.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "reference/eln-1.7.10/README.md"
+      ]
+    },
+    "reference/eln-1.7.10/LICENSE.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "reference/eln-1.7.10/README.md"
+      ]
+    },
+    "reference/eln-1.7.10/README.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [
+        "reference/eln-1.7.10/CONTRIBUTING.md",
+        "reference/eln-1.7.10/LICENSE.md",
+        "reference/eln-1.7.10/docs/credits.md"
+      ],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/changelog.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/credits.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "reference/eln-1.7.10/README.md"
+      ]
+    },
+    "reference/eln-1.7.10/docs/explosions.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/mqtt-signal-controller.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/mqttmeter.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/script/blender_export.py": {
+      "role": "python-module",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [
+        "bpy",
+        "os"
+      ],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/script/desheet/sheetToSprites.py": {
+      "role": "python-module",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [
+        "PIL",
+        "numpy"
+      ],
+      "is_entry": false,
+      "used_by": []
     }
   }
 }
