@@ -32,3 +32,7 @@
    ```bash
    python .agents/skills/git-feature-changelog/scripts/check_release_ready.py
    ```
+
+## Ссылки
+- **Оригинальный репозиторий мода (Minecraft 1.7.10):** https://github.com/age-series/ElectricalAge
+- **Репозиторий порта (Minecraft 1.20.1):** https://github.com/Sadjek2/ElectricalAge1.20.1
