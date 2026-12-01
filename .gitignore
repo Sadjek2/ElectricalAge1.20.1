@@ -50,5 +50,6 @@ desktop.ini
 # Temp & Agent Cache (keep PROJECT_GRAPH.md tracked)
 tmp/
 temp/
+reference/
 .agents/cache/*.tmp
 .agents/cache/*.bak
