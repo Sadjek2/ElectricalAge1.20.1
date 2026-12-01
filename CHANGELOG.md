@@ -7,6 +7,10 @@
 ## [Unreleased]
 
 ### Added
+- Настроено окружение сборки **Minecraft 1.20.1 + Forge 47.3.0** (Gradle 8.8 Wrapper, `build.gradle`, `gradle.properties`, `settings.gradle`, Java 17 toolchain, JUnit 5).
+- Добавлен базовый класс мода [ElnMod.java](src/main/java/mods/eln/ElnMod.java), дескриптор [mods.toml](src/main/resources/META-INF/mods.toml), [pack.mcmeta](src/main/resources/pack.mcmeta) и дымовой тест [SmokeTest.java](src/test/java/mods/eln/SmokeTest.java).
+
+### Added
 - Добавлена чистая референсная копия исходников и ресурсов оригинального **ElectricalAge** (1.7.10) на коммите `23a0d986` (`2025-12-27`, последний коммит до внедрения ИИ-правок) в каталог `reference/eln-1.7.10/`.
 
 ### Changed
