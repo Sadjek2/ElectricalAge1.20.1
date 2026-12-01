@@ -1,0 +1,30 @@
+# Changelog
+
+Все заметные изменения в этом проекте документируются в этом файле.
+Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
+и проект придерживается [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Настроено окружение сборки **Minecraft 1.20.1 + Forge 47.3.0** (Gradle 8.8 Wrapper, `build.gradle`, `gradle.properties`, `settings.gradle`, Java 17 toolchain, JUnit 5).
+- Добавлен базовый класс мода [ElnMod.java](src/main/java/mods/eln/ElnMod.java), дескриптор [mods.toml](src/main/resources/META-INF/mods.toml), [pack.mcmeta](src/main/resources/pack.mcmeta) и дымовой тест [SmokeTest.java](src/test/java/mods/eln/SmokeTest.java).
+
+### Added
+- Добавлена чистая референсная копия исходников и ресурсов оригинального **ElectricalAge** (1.7.10) на коммите `23a0d986` (`2025-12-27`, последний коммит до внедрения ИИ-правок) в каталог `reference/eln-1.7.10/`.
+
+### Changed
+- Обновлён [README.md](README.md): добавлены команды сборки и запуска (`./gradlew test`, `build`, `runClient`, `runServer`), актуальная структура проекта и схема ветвления (`main` — только проверенный код, `dev` — разработка порта).
+- Обновлена документация архитектуры в [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) на основе анализа исходников 1.7.10 (`reference/eln-1.7.10`): зафиксирован выбор чистой Java 17 (отказ от Kotlin for Forge), добавлен маппинг подсистем 1.7.10 -> 1.20.1, структура пакетов и обновлённая дорожная карта.
+- В [.gitignore](.gitignore) добавлена папка `reference/` (локальные исходники оригинального ELN 1.7.10 для справки при портировании).
+- В [README.md](README.md) добавлен явный раздел со ссылками на оригинальный репозиторий **ElectricalAge** (`age-series/ElectricalAge`) и репозиторий порта (`Sadjek2/ElectricalAge1.20.1`).
+
+## [0.1.0] - 2026-12-01
+
+### Added
+- Инициализирован Git-репозиторий для порта **ElectricalAge** на **Minecraft 1.20.1** (Forge, Java 17, Gradle).
+- Оформлены [README.md](README.md) и [PROJECT_IDEA.md](PROJECT_IDEA.md) с описанием сути проекта и технологического стека.
+- Создан [AGENTS.md](AGENTS.md) с правилами работы AI-агента (онбординг, навигация по графу, ветка на задачу, коммиты на подзадачи, слияние в `main`, обязательный `CHANGELOG.md` и документация в `docs/`).
+- Настроен [.gitignore](.gitignore) под Gradle, Java, Forge/Minecraft (`run/`, `build/`, `.gradle/`), IDE, ОС и секреты.
+- Создана базовая архитектурная документация в [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- Подключены локальные скиллы агента в `.agents/skills/` (`project-onboarding`, `codebase-graph`, `git-feature-changelog`).
