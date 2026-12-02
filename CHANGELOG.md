@@ -7,6 +7,7 @@
 ## [Unreleased]
 
 ### Added
+- Добавлен единый справочный документ [CODE_ANALYSIS.md](docs/CODE_ANALYSIS.md) с полным разбором каждой функции текущего порта 1.20.1 (`src/`, `scripts/`), подробным описанием подсистемы предметов 1.7.10 (`item/`, `ItemRegistration.kt`) и полным индексом всех 808 файлов, 1201 класса и 6628 функций референсного проекта.
 - Добавлены скрипты настройки окружения [setup.ps1](scripts/setup.ps1) (Windows) и [setup.sh](scripts/setup.sh) (Linux/macOS) для быстрой проверки и установки Git, JDK 17, Python 3, `gh`, клонирования референса 1.7.10 и запуска тестов.
 - Портирован модуль решателя уравнений `mods.eln.solver` на чистую Java 17 без зависимостей от Minecraft/Forge (`Equation`, `Constant`, `ConstSymbole`, `IValue`, `ISymbole`, `IOperator`, `IOperatorMapper`, `OperatorAB`, `OperatorMapperA`, `OperatorMapperAB`, `OperatorMapperBracket`, `OperatorMapperFunc`, а также чистые интерфейсы состояния и тиков `ISolverProcess` и `ISolverState`).
 - Добавлены модульные тесты JUnit 5 для `mods.eln.solver` в [EquationTest.java](src/test/java/mods/eln/solver/EquationTest.java).

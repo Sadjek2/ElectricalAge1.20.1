@@ -1,7 +1,7 @@
 # Project Dependency Graph
 
-- **Files indexed:** 21
-- **Internal dependency edges:** 16
+- **Files indexed:** 22
+- **Internal dependency edges:** 17
 - **Entry points / Rules / Skills:** 6
 
 ## Entry Points & Key Roots
@@ -25,10 +25,11 @@ flowchart LR
     N7[".agents/skills/git-feature-changelog/SKILL.md"]
     N9[".agents/skills/project-onboarding/SKILL.md"]
     N10["docs/ARCHITECTURE.md"]
-    N11["reference/eln-1.7.10/CONTRIBUTING.md"]
-    N12["reference/eln-1.7.10/LICENSE.md"]
-    N13["reference/eln-1.7.10/README.md"]
-    N15["reference/eln-1.7.10/docs/credits.md"]
+    N11["docs/CODE_ANALYSIS.md"]
+    N12["reference/eln-1.7.10/CONTRIBUTING.md"]
+    N13["reference/eln-1.7.10/LICENSE.md"]
+    N14["reference/eln-1.7.10/README.md"]
+    N16["reference/eln-1.7.10/docs/credits.md"]
     N0 --> N1
     N0 --> N2
     N0 --> N3
@@ -37,14 +38,15 @@ flowchart LR
     N1 --> N2
     N1 --> N3
     N1 --> N10
+    N1 --> N11
     N3 --> N10
     N4 --> N5
     N7 --> N1
     N9 --> N1
     N9 --> N2
-    N13 --> N11
-    N13 --> N12
-    N13 --> N15
+    N14 --> N12
+    N14 --> N13
+    N14 --> N16
 ```
 
 ## Nodes & Chains
@@ -54,7 +56,7 @@ flowchart LR
 - **Used by:** `CHANGELOG.md`
 
 ### `CHANGELOG.md` (doc)
-- **Depends on:** `AGENTS.md`, `PROJECT_IDEA.md`, `README.md`, `docs/ARCHITECTURE.md`
+- **Depends on:** `AGENTS.md`, `PROJECT_IDEA.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/CODE_ANALYSIS.md`
 - **Used by:** `.agents/skills/git-feature-changelog/SKILL.md`, `.agents/skills/project-onboarding/SKILL.md`, `AGENTS.md`
 
 ### `PROJECT_IDEA.md` (doc)
@@ -86,6 +88,9 @@ flowchart LR
 
 ### `docs/ARCHITECTURE.md` (doc)
 - **Used by:** `AGENTS.md`, `CHANGELOG.md`, `README.md`
+
+### `docs/CODE_ANALYSIS.md` (doc)
+- **Used by:** `CHANGELOG.md`
 
 ### `reference/eln-1.7.10/CONTRIBUTING.md` (doc)
 - **Used by:** `reference/eln-1.7.10/README.md`
