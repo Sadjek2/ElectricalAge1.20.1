@@ -7,6 +7,8 @@
 ## [Unreleased]
 
 ### Added
+- Портирован модуль решателя уравнений `mods.eln.solver` на чистую Java 17 без зависимостей от Minecraft/Forge (`Equation`, `Constant`, `ConstSymbole`, `IValue`, `ISymbole`, `IOperator`, `IOperatorMapper`, `OperatorAB`, `OperatorMapperA`, `OperatorMapperAB`, `OperatorMapperBracket`, `OperatorMapperFunc`, а также чистые интерфейсы состояния и тиков `ISolverProcess` и `ISolverState`).
+- Добавлены модульные тесты JUnit 5 для `mods.eln.solver` в [EquationTest.java](src/test/java/mods/eln/solver/EquationTest.java).
 - Настроено окружение сборки **Minecraft 1.20.1 + Forge 47.3.0** (Gradle 8.8 Wrapper, `build.gradle`, `gradle.properties`, `settings.gradle`, Java 17 toolchain, JUnit 5).
 - Добавлен базовый класс мода [ElnMod.java](src/main/java/mods/eln/ElnMod.java), дескриптор [mods.toml](src/main/resources/META-INF/mods.toml), [pack.mcmeta](src/main/resources/pack.mcmeta) и дымовой тест [SmokeTest.java](src/test/java/mods/eln/SmokeTest.java).
 
