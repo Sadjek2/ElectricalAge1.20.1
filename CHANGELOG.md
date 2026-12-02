@@ -13,6 +13,9 @@
 ### Added
 - Добавлена чистая референсная копия исходников и ресурсов оригинального **ElectricalAge** (1.7.10) на коммите `23a0d986` (`2025-12-27`, последний коммит до внедрения ИИ-правок) в каталог `reference/eln-1.7.10/`.
 
+### Fixed
+- Исправлена сборка референсного модуля `reference/eln-1.7.10/` на 1.7.10: обновлён URL `GTNH Maven` на `https://nexus.gtnewhorizons.com/repository/public/`, версия `retrofuturagradle` обновлена до `1.4.9`, добавлен приоритет `mavenLocal()` и проверка `calculateArgs` в [build.gradle](reference/eln-1.7.10/build.gradle).
+
 ### Changed
 - Обновлён [README.md](README.md): добавлены команды сборки и запуска (`./gradlew test`, `build`, `runClient`, `runServer`), актуальная структура проекта и схема ветвления (`main` — только проверенный код, `dev` — разработка порта).
 - Обновлена документация архитектуры в [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) на основе анализа исходников 1.7.10 (`reference/eln-1.7.10`): зафиксирован выбор чистой Java 17 (отказ от Kotlin for Forge), добавлен маппинг подсистем 1.7.10 -> 1.20.1, структура пакетов и обновлённая дорожная карта.

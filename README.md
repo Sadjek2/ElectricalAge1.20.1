@@ -52,3 +52,4 @@
 ## Ссылки
 - **Оригинальный репозиторий мода (Minecraft 1.7.10):** https://github.com/age-series/ElectricalAge
 - **Репозиторий порта (Minecraft 1.20.1):** https://github.com/Sadjek2/ElectricalAge1.20.1
+- **канбан доска проекта:** https://github.com/users/Heck43/projects/2/views/1

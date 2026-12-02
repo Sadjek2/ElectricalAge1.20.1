@@ -2,7 +2,7 @@
   "root": "C:\\Users\\Heck43\\.gemini\\antigravity\\scratch\\project\\electrical-age-1.20.1",
   "stats": {
     "files": 21,
-    "edges": 15,
+    "edges": 16,
     "entry_points": 6
   },
   "entry_points": [
@@ -61,7 +61,9 @@
     "README.md": {
       "role": "doc",
       "symbols": [],
-      "depends_on": [],
+      "depends_on": [
+        "docs/ARCHITECTURE.md"
+      ],
       "external_deps": [],
       "is_entry": false,
       "used_by": [
@@ -163,7 +165,8 @@
       "is_entry": false,
       "used_by": [
         "AGENTS.md",
-        "CHANGELOG.md"
+        "CHANGELOG.md",
+        "README.md"
       ]
     },
     "reference/eln-1.7.10/CONTRIBUTING.md": {
