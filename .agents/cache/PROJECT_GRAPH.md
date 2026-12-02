@@ -1,7 +1,7 @@
 # Project Dependency Graph
 
 - **Files indexed:** 21
-- **Internal dependency edges:** 15
+- **Internal dependency edges:** 16
 - **Entry points / Rules / Skills:** 6
 
 ## Entry Points & Key Roots
@@ -37,6 +37,7 @@ flowchart LR
     N1 --> N2
     N1 --> N3
     N1 --> N10
+    N3 --> N10
     N4 --> N5
     N7 --> N1
     N9 --> N1
@@ -60,6 +61,7 @@ flowchart LR
 - **Used by:** `.agents/skills/project-onboarding/SKILL.md`, `AGENTS.md`, `CHANGELOG.md`
 
 ### `README.md` (doc)
+- **Depends on:** `docs/ARCHITECTURE.md`
 - **Used by:** `AGENTS.md`, `CHANGELOG.md`
 
 ### `.agents/skills/codebase-graph/SKILL.md` (skill)
@@ -83,7 +85,7 @@ flowchart LR
 - **Depends on:** `CHANGELOG.md`, `PROJECT_IDEA.md`
 
 ### `docs/ARCHITECTURE.md` (doc)
-- **Used by:** `AGENTS.md`, `CHANGELOG.md`
+- **Used by:** `AGENTS.md`, `CHANGELOG.md`, `README.md`
 
 ### `reference/eln-1.7.10/CONTRIBUTING.md` (doc)
 - **Used by:** `reference/eln-1.7.10/README.md`
