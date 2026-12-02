@@ -7,11 +7,16 @@
 ## [Unreleased]
 
 ### Added
+- Портирован модуль решателя уравнений `mods.eln.solver` на чистую Java 17 без зависимостей от Minecraft/Forge (`Equation`, `Constant`, `ConstSymbole`, `IValue`, `ISymbole`, `IOperator`, `IOperatorMapper`, `OperatorAB`, `OperatorMapperA`, `OperatorMapperAB`, `OperatorMapperBracket`, `OperatorMapperFunc`, а также чистые интерфейсы состояния и тиков `ISolverProcess` и `ISolverState`).
+- Добавлены модульные тесты JUnit 5 для `mods.eln.solver` в [EquationTest.java](src/test/java/mods/eln/solver/EquationTest.java).
 - Настроено окружение сборки **Minecraft 1.20.1 + Forge 47.3.0** (Gradle 8.8 Wrapper, `build.gradle`, `gradle.properties`, `settings.gradle`, Java 17 toolchain, JUnit 5).
 - Добавлен базовый класс мода [ElnMod.java](src/main/java/mods/eln/ElnMod.java), дескриптор [mods.toml](src/main/resources/META-INF/mods.toml), [pack.mcmeta](src/main/resources/pack.mcmeta) и дымовой тест [SmokeTest.java](src/test/java/mods/eln/SmokeTest.java).
 
 ### Added
 - Добавлена чистая референсная копия исходников и ресурсов оригинального **ElectricalAge** (1.7.10) на коммите `23a0d986` (`2025-12-27`, последний коммит до внедрения ИИ-правок) в каталог `reference/eln-1.7.10/`.
+
+### Fixed
+- Исправлена сборка референсного модуля `reference/eln-1.7.10/` на 1.7.10: обновлён URL `GTNH Maven` на `https://nexus.gtnewhorizons.com/repository/public/`, версия `retrofuturagradle` обновлена до `1.4.9`, добавлен приоритет `mavenLocal()` и проверка `calculateArgs` в [build.gradle](reference/eln-1.7.10/build.gradle).
 
 ### Changed
 - Обновлён [README.md](README.md): добавлены команды сборки и запуска (`./gradlew test`, `build`, `runClient`, `runServer`), актуальная структура проекта и схема ветвления (`main` — только проверенный код, `dev` — разработка порта).
