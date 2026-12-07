@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import mods.eln.core.ElnCommand;
 import mods.eln.core.ModRegistries;
 import mods.eln.network.ElnNetwork;
+import mods.eln.node.WorldCircuitManager;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -26,6 +27,7 @@ public final class ElnMod {
         ModRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(new WorldCircuitManager());
         LOGGER.info("ElectricalAge 1.20.1 initialized.");
     }
 

@@ -7,6 +7,11 @@
 ## [Unreleased]
 
 ### Added
+- Реализован играбельный вертикальный срез электрической цепи (`feat/minimal-circuit-slice`, задача [#16](https://github.com/Sadjek2/ElectricalAge1.20.1/issues/16)):
+  - Чистый Java 17 DC-решатель узловых потенциалов [CircuitNetwork.java](src/main/java/mods/eln/sim/CircuitNetwork.java) и тепловая модель [ThermalModel.java](src/main/java/mods/eln/sim/ThermalModel.java) с unit-тестами JUnit 5 [CircuitNetworkTest.java](src/test/java/mods/eln/sim/CircuitNetworkTest.java).
+  - Менеджер мировых цепей [WorldCircuitManager.java](src/main/java/mods/eln/node/WorldCircuitManager.java) и расширенный [ElnNodeBlockEntity.java](src/main/java/mods/eln/node/ElnNodeBlockEntity.java) с расчётом `U / I / P / T` каждый серверный тик.
+  - 4 рабочих блока: генератор 50 В [DcGeneratorBlock.java](src/main/java/mods/eln/blocks/DcGeneratorBlock.java), 3D-кабель с автосоединением по 6 сторонам [CopperCableBlock.java](src/main/java/mods/eln/blocks/CopperCableBlock.java), рубильник [SwitchBlock.java](src/main/java/mods/eln/blocks/SwitchBlock.java) и лампа 50 В [LampBlock.java](src/main/java/mods/eln/blocks/LampBlock.java), а также обновлённый [MultimeterItem.java](src/main/java/mods/eln/items/MultimeterItem.java).
+  - Непрозрачные 16×16 текстуры, `multipart`-модель 3D-кабеля, blockstates и переводы `en_us.json` / `ru_ru.json`.
 - Сформирован первый запускаемый тестовый билд **0.1.0-alpha** (`build/libs/eln-1.20.1-0.1.0.jar`, задача [#16](https://github.com/Sadjek2/ElectricalAge1.20.1/issues/16)):
   - Реализованы каркас регистрации [ModRegistries.java](src/main/java/mods/eln/core/ModRegistries.java) (`BLOCKS`, `ITEMS`, `BLOCK_ENTITIES`, творческая вкладка `ElectricalAge`), сетевой канал [ElnNetwork.java](src/main/java/mods/eln/network/ElnNetwork.java) (`SimpleChannel`) и игровая команда [ElnCommand.java](src/main/java/mods/eln/core/ElnCommand.java) (`/eln info`, `/eln eval <expr>` поверх `mods.eln.solver.Equation`).
   - Добавлены базовый узел [ElnNodeBlockEntity.java](src/main/java/mods/eln/node/ElnNodeBlockEntity.java) (с сохранением параметров в NBT), тестовый блок узла [TestCableBlock.java](src/main/java/mods/eln/blocks/TestCableBlock.java) (`eln:test_cable`) и инструмент [MultimeterItem.java](src/main/java/mods/eln/items/MultimeterItem.java) (`eln:multimeter`).

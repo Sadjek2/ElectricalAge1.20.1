@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": { "model": "eln:block/lamp_off" },
+    "lit=true":  { "model": "eln:block/lamp_on" }
+  }
+}

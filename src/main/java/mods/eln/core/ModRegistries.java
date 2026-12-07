@@ -1,7 +1,10 @@
 package mods.eln.core;
 
 import mods.eln.ElnMod;
-import mods.eln.blocks.TestCableBlock;
+import mods.eln.blocks.CopperCableBlock;
+import mods.eln.blocks.DcGeneratorBlock;
+import mods.eln.blocks.LampBlock;
+import mods.eln.blocks.SwitchBlock;
 import mods.eln.items.MultimeterItem;
 import mods.eln.node.ElnNodeBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -33,17 +36,58 @@ public final class ModRegistries {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ElnMod.MOD_ID);
 
-    public static final RegistryObject<Block> TEST_CABLE_BLOCK = BLOCKS.register(
-            "test_cable",
-            () -> new TestCableBlock(BlockBehaviour.Properties.of()
+    public static final RegistryObject<Block> DC_GENERATOR_BLOCK = BLOCKS.register(
+            "dc_generator",
+            () -> new DcGeneratorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.0f, 5.0f)
+                    .sound(SoundType.METAL))
+    );
+
+    public static final RegistryObject<Block> COPPER_CABLE_BLOCK = BLOCKS.register(
+            "copper_cable",
+            () -> new CopperCableBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(1.0f, 2.0f)
+                    .sound(SoundType.COPPER)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Block> SWITCH_BLOCK = BLOCKS.register(
+            "switch_block",
+            () -> new SwitchBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(2.0f, 3.0f)
                     .sound(SoundType.METAL))
     );
 
-    public static final RegistryObject<Item> TEST_CABLE_ITEM = ITEMS.register(
-            "test_cable",
-            () -> new BlockItem(TEST_CABLE_BLOCK.get(), new Item.Properties())
+    public static final RegistryObject<Block> LAMP_BLOCK = BLOCKS.register(
+            "lamp",
+            () -> new LampBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .strength(1.5f, 2.0f)
+                    .sound(SoundType.GLASS)
+                    .lightLevel(state -> state.getValue(LampBlock.LIT) ? 15 : 0))
+    );
+
+    public static final RegistryObject<Item> DC_GENERATOR_ITEM = ITEMS.register(
+            "dc_generator",
+            () -> new BlockItem(DC_GENERATOR_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<Item> COPPER_CABLE_ITEM = ITEMS.register(
+            "copper_cable",
+            () -> new BlockItem(COPPER_CABLE_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<Item> SWITCH_ITEM = ITEMS.register(
+            "switch_block",
+            () -> new BlockItem(SWITCH_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<Item> LAMP_ITEM = ITEMS.register(
+            "lamp",
+            () -> new BlockItem(LAMP_BLOCK.get(), new Item.Properties())
     );
 
     public static final RegistryObject<Item> MULTIMETER = ITEMS.register(
@@ -54,7 +98,13 @@ public final class ModRegistries {
     public static final RegistryObject<BlockEntityType<ElnNodeBlockEntity>> NODE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register(
                     "node",
-                    () -> BlockEntityType.Builder.of(ElnNodeBlockEntity::new, TEST_CABLE_BLOCK.get()).build(null)
+                    () -> BlockEntityType.Builder.of(
+                            ElnNodeBlockEntity::new,
+                            DC_GENERATOR_BLOCK.get(),
+                            COPPER_CABLE_BLOCK.get(),
+                            SWITCH_BLOCK.get(),
+                            LAMP_BLOCK.get()
+                    ).build(null)
             );
 
     public static final RegistryObject<CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS.register(
@@ -64,7 +114,10 @@ public final class ModRegistries {
                     .icon(() -> new ItemStack(MULTIMETER.get()))
                     .displayItems((parameters, output) -> {
                         output.accept(MULTIMETER.get());
-                        output.accept(TEST_CABLE_ITEM.get());
+                        output.accept(DC_GENERATOR_ITEM.get());
+                        output.accept(COPPER_CABLE_ITEM.get());
+                        output.accept(SWITCH_ITEM.get());
+                        output.accept(LAMP_ITEM.get());
                     })
                     .build()
     );

@@ -1,10 +1,17 @@
 {
   "itemGroup.eln": "ElectricalAge",
   "item.eln.multimeter": "Мультиметр",
-  "block.eln.test_cable": "Электрический узел (тест)",
-  "message.eln.multimeter.reading": "[ELN] Узел (%s, %s, %s): %s В | %s А | %s °C",
+  "block.eln.dc_generator": "Генератор 50 В",
+  "block.eln.copper_cable": "Медный кабель",
+  "block.eln.switch_block": "Рубильник",
+  "block.eln.lamp": "Электрическая лампа 50 В",
+  "message.eln.multimeter.reading": "[ELN] %s В | %s А | %s Вт | %s °C",
   "message.eln.multimeter.no_node": "[ELN] Этот блок не является узлом ElectricalAge.",
-  "command.eln.info": "ElectricalAge 1.20.1 (0.1.0-alpha) — solver: OK, sim: в разработке",
+  "message.eln.generator.on": "[ELN] Генератор: ВКЛ (50 В)",
+  "message.eln.generator.off": "[ELN] Генератор: ВЫКЛ (0 В)",
+  "message.eln.switch.closed": "[ELN] Рубильник: ЗАМКНУТ",
+  "message.eln.switch.open": "[ELN] Рубильник: РАЗОМКНУТ",
+  "command.eln.info": "ElectricalAge 1.20.1 (0.1.0-alpha) — solver: OK, sim(DC): OK",
   "command.eln.eval.result": "[ELN Solver] %s = %s",
   "command.eln.eval.invalid": "[ELN Solver] Некорректное выражение: %s"
 }

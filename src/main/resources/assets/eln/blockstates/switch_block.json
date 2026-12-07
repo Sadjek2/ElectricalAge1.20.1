@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "closed=false": { "model": "eln:block/switch_open" },
+    "closed=true":  { "model": "eln:block/switch_closed" }
+  }
+}

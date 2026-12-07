@@ -1,10 +1,17 @@
 {
   "itemGroup.eln": "ElectricalAge",
   "item.eln.multimeter": "Multimeter",
-  "block.eln.test_cable": "Electrical Node (Test)",
-  "message.eln.multimeter.reading": "[ELN] Node (%s, %s, %s): %s V | %s A | %s °C",
+  "block.eln.dc_generator": "50V DC Generator",
+  "block.eln.copper_cable": "Copper Cable",
+  "block.eln.switch_block": "Electrical Switch",
+  "block.eln.lamp": "50V Electric Lamp",
+  "message.eln.multimeter.reading": "[ELN] %s V | %s A | %s W | %s °C",
   "message.eln.multimeter.no_node": "[ELN] Not an ElectricalAge node.",
-  "command.eln.info": "ElectricalAge 1.20.1 (0.1.0-alpha) — solver: OK, sim: pending",
+  "message.eln.generator.on": "[ELN] Generator: ON (50 V)",
+  "message.eln.generator.off": "[ELN] Generator: OFF (0 V)",
+  "message.eln.switch.closed": "[ELN] Switch: CLOSED",
+  "message.eln.switch.open": "[ELN] Switch: OPEN",
+  "command.eln.info": "ElectricalAge 1.20.1 (0.1.0-alpha) — solver: OK, sim(DC): OK",
   "command.eln.eval.result": "[ELN Solver] %s = %s",
   "command.eln.eval.invalid": "[ELN Solver] Invalid expression: %s"
 }

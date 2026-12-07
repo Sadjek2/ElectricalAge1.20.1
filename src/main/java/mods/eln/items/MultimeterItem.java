@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import java.util.Locale;
 
 /**
- * ElectricalAge Multimeter (Allmeter) tool for inspecting node electrical/thermal state.
+ * ElectricalAge Multimeter (Allmeter) tool for inspecting live node voltage, current, power, and temperature.
  */
 public class MultimeterItem extends Item {
     public MultimeterItem(Properties properties) {
@@ -36,11 +36,12 @@ public class MultimeterItem extends Item {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof ElnNodeBlockEntity node) {
             String voltage = String.format(Locale.ROOT, "%.1f", node.getVoltage());
-            String current = String.format(Locale.ROOT, "%.1f", node.getCurrent());
+            String current = String.format(Locale.ROOT, "%.2f", node.getCurrent());
+            String power = String.format(Locale.ROOT, "%.1f", node.getPower());
             String temp = String.format(Locale.ROOT, "%.1f", node.getTemperature());
             player.displayClientMessage(
                     Component.translatable("message.eln.multimeter.reading",
-                            pos.getX(), pos.getY(), pos.getZ(), voltage, current, temp),
+                            voltage, current, power, temp),
                     true
             );
             return InteractionResult.CONSUME;

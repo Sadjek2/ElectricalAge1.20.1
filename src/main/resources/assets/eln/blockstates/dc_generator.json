@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "powered=false": { "model": "eln:block/dc_generator_off" },
+    "powered=true":  { "model": "eln:block/dc_generator_on" }
+  }
+}
