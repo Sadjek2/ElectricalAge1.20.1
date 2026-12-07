@@ -8,6 +8,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -33,6 +34,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -167,7 +169,15 @@ public class FuelGeneratorBlock extends BaseEntityBlock implements IElnConnectab
             return InteractionResult.CONSUME;
         }
 
-        // Toggle ON/OFF
+        // Sneak + right-click quick-toggles ON/OFF; normal right-click opens GUI
+        if (!player.isShiftKeyDown()) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                NetworkHooks.openScreen(serverPlayer, gen, pos);
+            }
+            return InteractionResult.CONSUME;
+        }
+
+        // Toggle ON/OFF (Shift + Right-Click)
         boolean wasRunning = gen.isRunning();
         boolean nowRunning = gen.toggleRunning();
         level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.6f, nowRunning ? 1.1f : 0.8f);
@@ -212,6 +222,17 @@ public class FuelGeneratorBlock extends BaseEntityBlock implements IElnConnectab
 
     private static String formatPercent(double level) {
         return String.format(Locale.ROOT, "%.0f", level * 100.0);
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+        if (!state.is(newState.getBlock())) {
+            BlockEntity be = level.getBlockEntity(pos);
+            if (be instanceof FuelGeneratorBlockEntity gen) {
+                gen.dropInventory(level, pos);
+            }
+        }
+        super.onRemove(state, level, pos, newState, isMoving);
     }
 
     @Override

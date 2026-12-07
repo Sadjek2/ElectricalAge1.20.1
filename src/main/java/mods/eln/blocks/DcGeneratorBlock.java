@@ -5,6 +5,7 @@ import mods.eln.node.ElnNodeBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -83,6 +85,12 @@ public class DcGeneratorBlock extends BaseEntityBlock implements IElnConnectable
         }
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
+        }
+        if (!player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof ElnNodeBlockEntity node) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                NetworkHooks.openScreen(serverPlayer, node, pos);
+            }
+            return InteractionResult.CONSUME;
         }
         boolean next = !state.getValue(POWERED);
         level.setBlock(pos, state.setValue(POWERED, next), Block.UPDATE_ALL);

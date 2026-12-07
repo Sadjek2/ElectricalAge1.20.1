@@ -2,6 +2,7 @@ package mods.eln.network;
 
 import mods.eln.ElnMod;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
@@ -25,7 +26,18 @@ public final class ElnNetwork {
                 PROTOCOL_VERSION::equals,
                 PROTOCOL_VERSION::equals
         );
-        ElnMod.LOGGER.info("Registered ElectricalAge network channel (protocol {}).", PROTOCOL_VERSION);
+        int id = 0;
+        channel.messageBuilder(ToggleFuelGeneratorPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(ToggleFuelGeneratorPacket::encode)
+                .decoder(ToggleFuelGeneratorPacket::decode)
+                .consumerMainThread(ToggleFuelGeneratorPacket::handle)
+                .add();
+        channel.messageBuilder(UpdateDcGeneratorPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(UpdateDcGeneratorPacket::encode)
+                .decoder(UpdateDcGeneratorPacket::decode)
+                .consumerMainThread(UpdateDcGeneratorPacket::handle)
+                .add();
+        ElnMod.LOGGER.info("Registered ElectricalAge network channel (protocol {}, {} packets).", PROTOCOL_VERSION, id);
     }
 
     public static SimpleChannel getChannel() {

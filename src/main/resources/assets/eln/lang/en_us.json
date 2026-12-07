@@ -26,5 +26,12 @@
   "message.eln.switch.open": "[ELN] Switch: OPEN",
   "command.eln.info": "ElectricalAge 1.20.1 (0.1.0-alpha) — solver: OK, sim(DC): OK, FuelGenerator: OK",
   "command.eln.eval.result": "[ELN Solver] %s = %s",
-  "command.eln.eval.invalid": "[ELN Solver] Invalid expression: %s"
+  "command.eln.eval.invalid": "[ELN Solver] Invalid expression: %s",
+  "gui.eln.state.on": "Status: ON",
+  "gui.eln.state.off": "Status: OFF",
+  "gui.eln.apply": "Apply",
+  "gui.eln.dc_generator.voltage_input": "Voltage (V)",
+  "gui.eln.fuel_tank": "Fuel Tank: %s%%",
+  "gui.eln.voltage": "Voltage: %s V",
+  "gui.eln.power": "Power: %s W"
 }

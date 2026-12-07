@@ -1,7 +1,7 @@
 # Project Dependency Graph
 
 - **Files indexed:** 23
-- **Internal dependency edges:** 17
+- **Internal dependency edges:** 18
 - **Entry points / Rules / Skills:** 7
 
 ## Entry Points & Key Roots
@@ -31,6 +31,7 @@ flowchart LR
     N13["reference/eln-1.7.10/LICENSE.md"]
     N14["reference/eln-1.7.10/README.md"]
     N16["reference/eln-1.7.10/docs/credits.md"]
+    N22["scripts/port_obj_model.py"]
     N0 --> N1
     N0 --> N2
     N0 --> N3
@@ -40,6 +41,7 @@ flowchart LR
     N1 --> N3
     N1 --> N10
     N1 --> N11
+    N1 --> N22
     N3 --> N10
     N4 --> N5
     N7 --> N1
@@ -57,7 +59,7 @@ flowchart LR
 - **Used by:** `CHANGELOG.md`
 
 ### `CHANGELOG.md` (doc)
-- **Depends on:** `AGENTS.md`, `PROJECT_IDEA.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/CODE_ANALYSIS.md`
+- **Depends on:** `AGENTS.md`, `PROJECT_IDEA.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/CODE_ANALYSIS.md`, `scripts/port_obj_model.py`
 - **Used by:** `.agents/skills/git-feature-changelog/SKILL.md`, `.agents/skills/project-onboarding/SKILL.md`, `AGENTS.md`
 
 ### `PROJECT_IDEA.md` (doc)
@@ -121,4 +123,5 @@ flowchart LR
 
 ### `scripts/port_obj_model.py` (entry-point)
 - **Symbols:** `def to_snake_case`, `class ObjFace`, `class ObjData`, `def parse_obj`, `def rotate_y_around`, `def rotate_y_normal`, `def transform_point`, `def transform_normal`, `def convert_obj`, `def convert_mtl`, `def write_wrapper_json`, `def main`
+- **Used by:** `CHANGELOG.md`
 - **External:** `__future__`, `argparse`, `dataclasses`, `json`, `math`, `pathlib`, `re`, `shutil`

@@ -7,6 +7,8 @@ import mods.eln.blocks.FuelGeneratorBlock;
 import mods.eln.blocks.LampBlock;
 import mods.eln.blocks.SwitchBlock;
 import mods.eln.items.MultimeterItem;
+import mods.eln.menu.DcGeneratorMenu;
+import mods.eln.menu.FuelGeneratorMenu;
 import mods.eln.node.ElnNodeBlockEntity;
 import mods.eln.node.FuelGeneratorBlockEntity;
 import mods.eln.sim.FuelGeneratorLogic;
@@ -14,6 +16,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -23,6 +26,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -42,6 +46,18 @@ public final class ModRegistries {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ElnMod.MOD_ID);
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS =
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ElnMod.MOD_ID);
+    public static final DeferredRegister<MenuType<?>> MENUS =
+            DeferredRegister.create(ForgeRegistries.MENU_TYPES, ElnMod.MOD_ID);
+
+    public static final RegistryObject<MenuType<FuelGeneratorMenu>> FUEL_GENERATOR_MENU = MENUS.register(
+            "fuel_generator",
+            () -> IForgeMenuType.create(FuelGeneratorMenu::new)
+    );
+
+    public static final RegistryObject<MenuType<DcGeneratorMenu>> DC_GENERATOR_MENU = MENUS.register(
+            "dc_generator",
+            () -> IForgeMenuType.create(DcGeneratorMenu::new)
+    );
 
     public static final RegistryObject<SoundEvent> FUEL_GENERATOR_SOUND = SOUND_EVENTS.register(
             "fuel_generator",
@@ -192,5 +208,6 @@ public final class ModRegistries {
         BLOCK_ENTITIES.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
         SOUND_EVENTS.register(modEventBus);
+        MENUS.register(modEventBus);
     }
 }

@@ -26,5 +26,12 @@
   "message.eln.switch.open": "[ELN] Рубильник: РАЗОМКНУТ",
   "command.eln.info": "ElectricalAge 1.20.1 (0.1.0-alpha) — solver: OK, sim(DC): OK, FuelGenerator: OK",
   "command.eln.eval.result": "[ELN Solver] %s = %s",
-  "command.eln.eval.invalid": "[ELN Solver] Некорректное выражение: %s"
+  "command.eln.eval.invalid": "[ELN Solver] Некорректное выражение: %s",
+  "gui.eln.state.on": "Сост.: ВКЛ",
+  "gui.eln.state.off": "Сост.: ВЫКЛ",
+  "gui.eln.apply": "Применить",
+  "gui.eln.dc_generator.voltage_input": "Напряжение (В)",
+  "gui.eln.fuel_tank": "Топливный бак: %s%%",
+  "gui.eln.voltage": "Напряжение: %s В",
+  "gui.eln.power": "Мощность: %s Вт"
 }
