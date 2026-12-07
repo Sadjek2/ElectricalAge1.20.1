@@ -21,7 +21,9 @@ public enum ElnNodeKind {
     ),
     GENERATOR(0.5, 50.0, 0.5, 0.0, 25.0, 3.0, 0.0, 0.0, 0.0, Double.POSITIVE_INFINITY, false, false),
     SWITCH(0.0125, 0.0, 0.0, 0.0, 12.0, 1.8, 50.0, 0.0, 0.0, Double.POSITIVE_INFINITY, false, true),
-    LAMP(0.5, 0.0, 0.0, 25.0, 12.0, 2.0, 50.0, 0.0, 0.0, Double.POSITIVE_INFINITY, false, false);
+    LAMP(0.5, 0.0, 0.0, 25.0, 12.0, 2.0, 50.0, 0.0, 0.0, Double.POSITIVE_INFINITY, false, false),
+    TEST_TRANSFORMER(0.0125, 0.0, 0.0, 0.0, 20.0, 2.0, 250.0, 0.0, 0.0, Double.POSITIVE_INFINITY, false, false),
+    TEST_CAPACITOR(0.0125, 0.0, 0.0, 0.0, 15.0, 2.0, 250.0, 0.0, 0.0, Double.POSITIVE_INFINITY, false, false);
 
     public final double seriesResistance;
     public final double sourceVoltage;

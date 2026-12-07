@@ -237,7 +237,9 @@ public final class WorldCircuitManager {
             }
         }
 
-        CircuitNetwork.NodeResult[] results = network.solve();
+        CircuitNetwork.NodeResult[] results = MnaComponentBridge.requiresMnaSolver(component)
+                ? MnaComponentBridge.solve(component, indexMap, TICK_DT_SECONDS)
+                : network.solve();
         for (int i = 0; i < n; i++) {
             ElnNodeBlockEntity node = component.get(i);
             if (node.isRemoved()) {

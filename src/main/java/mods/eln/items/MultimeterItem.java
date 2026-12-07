@@ -53,6 +53,27 @@ public class MultimeterItem extends Item {
             String current = String.format(Locale.ROOT, "%.2f", node.getCurrent());
             String power = String.format(Locale.ROOT, "%.1f", node.getPower());
             String temp = String.format(Locale.ROOT, "%.1f", node.getTemperature());
+            if (node.getNodeKind() == ElnNodeKind.TEST_TRANSFORMER) {
+                String primaryV = String.format(Locale.ROOT, "%.1f", node.getVoltage());
+                String secondaryV = String.format(Locale.ROOT, "%.1f", node.getSecondaryVoltage());
+                String ratio = String.format(Locale.ROOT, "%.2fx", node.getTransformerRatio());
+                player.displayClientMessage(
+                        Component.translatable("message.eln.multimeter.test_transformer",
+                                primaryV, secondaryV, ratio),
+                        true
+                );
+                return InteractionResult.CONSUME;
+            }
+            if (node.getNodeKind() == ElnNodeKind.TEST_CAPACITOR) {
+                double energyJ = 0.5 * 0.1 * node.getVoltage() * node.getVoltage();
+                String energy = String.format(Locale.ROOT, "%.1f", energyJ);
+                player.displayClientMessage(
+                        Component.translatable("message.eln.multimeter.test_capacitor",
+                                voltage, energy),
+                        true
+                );
+                return InteractionResult.CONSUME;
+            }
             if (node.getNodeKind() == ElnNodeKind.LAMP) {
                 if (node.isLampBurnedOut()) {
                     player.displayClientMessage(

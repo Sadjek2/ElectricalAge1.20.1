@@ -1,0 +1,8 @@
+{
+  "loader": "forge:obj",
+  "model": "eln:models/block/test_transformer.obj",
+  "flip_v": true,
+  "textures": {
+    "particle": "eln:block/transformator"
+  }
+}

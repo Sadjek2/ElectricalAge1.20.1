@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/fuel_generator_200v_off"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/fuel_generator_200v"
+  }
 }

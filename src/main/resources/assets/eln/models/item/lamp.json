@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/lamp_off"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/lamp"
+  }
 }

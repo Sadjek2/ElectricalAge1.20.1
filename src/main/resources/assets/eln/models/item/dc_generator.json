@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/dc_generator_on"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/dc_generator"
+  }
 }

@@ -6,6 +6,8 @@ import mods.eln.blocks.DcGeneratorBlock;
 import mods.eln.blocks.FuelGeneratorBlock;
 import mods.eln.blocks.LampBlock;
 import mods.eln.blocks.SwitchBlock;
+import mods.eln.blocks.TestCapacitorBlock;
+import mods.eln.blocks.TestTransformerBlock;
 import mods.eln.items.MultimeterItem;
 import mods.eln.menu.DcGeneratorMenu;
 import mods.eln.menu.FuelGeneratorMenu;
@@ -125,6 +127,24 @@ public final class ModRegistries {
                     .lightLevel(state -> state.getValue(LampBlock.LIGHT_LEVEL)))
     );
 
+    public static final RegistryObject<Block> TEST_TRANSFORMER_BLOCK = BLOCKS.register(
+            "test_transformer",
+            () -> new TestTransformerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.0f, 5.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Block> TEST_CAPACITOR_BLOCK = BLOCKS.register(
+            "test_capacitor",
+            () -> new TestCapacitorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.5f, 4.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
     public static final RegistryObject<Item> FUEL_GENERATOR_50V_ITEM = ITEMS.register(
             "fuel_generator_50v",
             () -> new BlockItem(FUEL_GENERATOR_50V_BLOCK.get(), new Item.Properties())
@@ -155,6 +175,16 @@ public final class ModRegistries {
             () -> new BlockItem(LAMP_BLOCK.get(), new Item.Properties())
     );
 
+    public static final RegistryObject<Item> TEST_TRANSFORMER_ITEM = ITEMS.register(
+            "test_transformer",
+            () -> new BlockItem(TEST_TRANSFORMER_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<Item> TEST_CAPACITOR_ITEM = ITEMS.register(
+            "test_capacitor",
+            () -> new BlockItem(TEST_CAPACITOR_BLOCK.get(), new Item.Properties())
+    );
+
     public static final RegistryObject<Item> MULTIMETER = ITEMS.register(
             "multimeter",
             () -> new MultimeterItem(new Item.Properties().stacksTo(1))
@@ -168,7 +198,9 @@ public final class ModRegistries {
                             DC_GENERATOR_BLOCK.get(),
                             COPPER_CABLE_BLOCK.get(),
                             SWITCH_BLOCK.get(),
-                            LAMP_BLOCK.get()
+                            LAMP_BLOCK.get(),
+                            TEST_TRANSFORMER_BLOCK.get(),
+                            TEST_CAPACITOR_BLOCK.get()
                     ).build(null)
             );
 
@@ -195,6 +227,8 @@ public final class ModRegistries {
                         output.accept(COPPER_CABLE_ITEM.get());
                         output.accept(SWITCH_ITEM.get());
                         output.accept(LAMP_ITEM.get());
+                        output.accept(TEST_TRANSFORMER_ITEM.get());
+                        output.accept(TEST_CAPACITOR_ITEM.get());
                     })
                     .build()
     );

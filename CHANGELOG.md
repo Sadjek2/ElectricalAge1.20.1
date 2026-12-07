@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+### Added
+- Портированы 3D-модели тестовых MNA-блоков и оригинальные 2D-иконки инвентаря из 1.7.10 (`feat/test-blocks-models-and-icons`):
+  - Перенесены 3D OBJ-модели [test_transformer.obj](src/main/resources/assets/eln/models/block/test_transformer.obj) (`transformator`) и [test_capacitor.obj](src/main/resources/assets/eln/models/block/test_capacitor.obj) (`condo200`) с материалами `.mtl`, текстурами и `.noOcclusion()` в [ModRegistries.java](src/main/java/mods/eln/core/ModRegistries.java).
+  - Перенесены оригинальные 16×16 иконки из `textures/blocks/` 1.7.10 в `textures/item/` и переведены модели предметов (`copper_cable`, `fuel_generator_50v`, `fuel_generator_200v`, `dc_generator`, `switch_block`, `lamp`, `test_capacitor`, `test_transformer`) на `minecraft:item/generated`.
+
 ### Fixed
 - Выровнена электрическая и тепловая физика порта 1.20.1 с эталоном 1.7.10 (`fix/physics-1-7-10-parity`):
   - Добавлен [ThermalLoadInitializer.java](src/main/java/mods/eln/sim/ThermalLoadInitializer.java): сопротивление порта кабеля `R_s = 0.0125 Ω`, теплоёмкость `3.323 Дж/К`, охлаждение `0.111 Вт/К` ($\tau = 30\text{ с}$), ограничитель спайка `86.67 °C/с`, пределы `[-80, +150] °C` в [ThermalModel.java](src/main/java/mods/eln/sim/ThermalModel.java) и [ElnNodeKind.java](src/main/java/mods/eln/node/ElnNodeKind.java).
@@ -25,6 +30,10 @@
   - В [IElnConnectable.java](src/main/java/mods/eln/blocks/IElnConnectable.java) добавлен общий хелпер горизонтальных соединений (`CONN_NORTH/SOUTH/EAST/WEST`), а устройства [SwitchBlock.java](src/main/java/mods/eln/blocks/SwitchBlock.java), [LampBlock.java](src/main/java/mods/eln/blocks/LampBlock.java), [DcGeneratorBlock.java](src/main/java/mods/eln/blocks/DcGeneratorBlock.java) и [FuelGeneratorBlock.java](src/main/java/mods/eln/blocks/FuelGeneratorBlock.java) дополнены `multipart`-ответвлениями [copper_cable_stub.json](src/main/resources/assets/eln/models/block/copper_cable_stub.json) для бесшовного стыка с проводами без зазоров, а также компактными `VoxelShape`.
 
 ### Added
+- Добавлены игровые тестовые блоки для проверки MNA-ядра `sim/mna/` в мире (`feat/mna-test-blocks`):
+  - [TestTransformerBlock.java](src/main/java/mods/eln/blocks/TestTransformerBlock.java) (`eln:test_transformer`) — двухобмоточный трансформатор с переключением режима ПКМ между понижающим `4:1` (`0.25x`, например `200 В -> 50 В`) и повышающим `1:4` (`4.0x`, `50 В -> 200 В`).
+  - [TestCapacitorBlock.java](src/main/java/mods/eln/blocks/TestCapacitorBlock.java) (`eln:test_capacitor`) — конденсатор `0.1 Ф`, сохраняющий заряд между тиками и плавно питающий нагрузку (лампу) после размыкания цепи.
+  - Мост [MnaComponentBridge.java](src/main/java/mods/eln/node/MnaComponentBridge.java) и интеграция в [WorldCircuitManager.java](src/main/java/mods/eln/node/WorldCircuitManager.java), [ElnNodeBlockEntity.java](src/main/java/mods/eln/node/ElnNodeBlockEntity.java), [ModRegistries.java](src/main/java/mods/eln/core/ModRegistries.java), [MultimeterItem.java](src/main/java/mods/eln/items/MultimeterItem.java), blockstate/модели/текстуры и локализация `en_us`/`ru_ru`.
 - Портирован MNA-решатель `sim/mna/` и `PhysicalConstant` на чистую Java 17 (`feat/sim-mna-core`, задача [#2](https://github.com/Sadjek2/ElectricalAge1.20.1/issues/2)):
   - Добавлены [PhysicalConstant.java](src/main/java/mods/eln/sim/PhysicalConstant.java), константы/интерфейсы `sim/mna/misc/` (`MnaConst`, `IDestructor`, `IRootSystemPreStepProcess`, `ISubSystemProcessFlush`, `ISubSystemProcessI`) и состояния `sim/mna/state/` (`State`, `VoltageState`, `VoltageStateLineReady`, `CurrentState`).
   - Портированы все компоненты `sim/mna/component/` (`Component`, `Monopole`, `Bipole`, `Resistor`, `ResistorSwitch`, `VoltageSource`, `CurrentSource`, `PowerSource`, `Capacitor`, `Inductor`, `Delay`, `Transformer`, `IAbstractor`, `InterSystem`, `InterSystemAbstraction`, `Line`) и межсистемные процессы `sim/mna/process/` (`PowerSourceBipole`, `TransformerInterSystemProcess`) без зависимостей от Minecraft и `NBTTagCompound`.

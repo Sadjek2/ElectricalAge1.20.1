@@ -3,6 +3,8 @@ package mods.eln.node;
 import mods.eln.blocks.DcGeneratorBlock;
 import mods.eln.blocks.LampBlock;
 import mods.eln.blocks.SwitchBlock;
+import mods.eln.blocks.TestCapacitorBlock;
+import mods.eln.blocks.TestTransformerBlock;
 import mods.eln.core.ModRegistries;
 import mods.eln.menu.DcGeneratorMenu;
 import mods.eln.sim.LampPhysics;
@@ -38,8 +40,12 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
     private static final String TAG_TEMPERATURE = "ElnTemperature";
     private static final String TAG_CONFIGURED_VOLTAGE = "ElnConfiguredVoltage";
     private static final String TAG_LAMP_LIFE = "ElnLampLife";
+    private static final String TAG_TRANSFORMER_RATIO = "ElnTransformerRatio";
+    private static final String TAG_SECONDARY_VOLTAGE = "ElnSecondaryVoltage";
 
     private double voltage = 0.0;
+    private double secondaryVoltage = 0.0;
+    private double transformerRatio = 0.25;
     private double observedTerminalVoltage = 0.0;
     private double observedTerminalVoltageB = 0.0;
     private double current = 0.0;
@@ -71,6 +77,12 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (block instanceof LampBlock) {
             return ElnNodeKind.LAMP;
+        }
+        if (block instanceof TestTransformerBlock) {
+            return ElnNodeKind.TEST_TRANSFORMER;
+        }
+        if (block instanceof TestCapacitorBlock) {
+            return ElnNodeKind.TEST_CAPACITOR;
         }
         return ElnNodeKind.CABLE;
     }
@@ -160,9 +172,34 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         return getSourceVoltage();
     }
 
+    public double getTransformerRatio() {
+        return transformerRatio;
+    }
+
+    public double toggleTransformerRatio() {
+        this.transformerRatio = this.transformerRatio > 1.0 ? 0.25 : 4.0;
+        setChanged();
+        return this.transformerRatio;
+    }
+
+    public double getSecondaryVoltage() {
+        return secondaryVoltage;
+    }
+
+    public void setSecondaryVoltage(double secondaryVoltage) {
+        this.secondaryVoltage = secondaryVoltage;
+    }
+
     public boolean canConnectInDirection(Direction direction) {
         if (getNodeKind() == ElnNodeKind.SWITCH) {
             return direction == Direction.NORTH || direction == Direction.SOUTH;
+        }
+        if (getNodeKind() == ElnNodeKind.TEST_TRANSFORMER) {
+            BlockState state = getBlockState();
+            if (state.hasProperty(TestTransformerBlock.FACING)) {
+                Direction facing = state.getValue(TestTransformerBlock.FACING);
+                return direction == facing || direction == facing.getOpposite();
+            }
         }
         return true;
     }
@@ -382,6 +419,8 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         tag.putDouble(TAG_TEMPERATURE, temperature);
         tag.putDouble(TAG_CONFIGURED_VOLTAGE, configuredVoltage);
         tag.putDouble(TAG_LAMP_LIFE, lampLife);
+        tag.putDouble(TAG_TRANSFORMER_RATIO, transformerRatio);
+        tag.putDouble(TAG_SECONDARY_VOLTAGE, secondaryVoltage);
     }
 
     @Override
@@ -404,6 +443,12 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (tag.contains(TAG_LAMP_LIFE)) {
             this.lampLife = Math.max(0.0, Math.min(1.0, tag.getDouble(TAG_LAMP_LIFE)));
+        }
+        if (tag.contains(TAG_TRANSFORMER_RATIO)) {
+            this.transformerRatio = tag.getDouble(TAG_TRANSFORMER_RATIO) > 1.0 ? 4.0 : 0.25;
+        }
+        if (tag.contains(TAG_SECONDARY_VOLTAGE)) {
+            this.secondaryVoltage = tag.getDouble(TAG_SECONDARY_VOLTAGE);
         }
     }
 }
