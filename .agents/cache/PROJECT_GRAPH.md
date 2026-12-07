@@ -1,7 +1,7 @@
 # Project Dependency Graph
 
-- **Files indexed:** 23
-- **Internal dependency edges:** 18
+- **Files indexed:** 24
+- **Internal dependency edges:** 19
 - **Entry points / Rules / Skills:** 7
 
 ## Entry Points & Key Roots
@@ -27,11 +27,12 @@ flowchart LR
     N9[".agents/skills/project-onboarding/SKILL.md"]
     N10["docs/ARCHITECTURE.md"]
     N11["docs/CODE_ANALYSIS.md"]
-    N12["reference/eln-1.7.10/CONTRIBUTING.md"]
-    N13["reference/eln-1.7.10/LICENSE.md"]
-    N14["reference/eln-1.7.10/README.md"]
-    N16["reference/eln-1.7.10/docs/credits.md"]
-    N22["scripts/port_obj_model.py"]
+    N12["docs/PHYSICS_RULES.md"]
+    N13["reference/eln-1.7.10/CONTRIBUTING.md"]
+    N14["reference/eln-1.7.10/LICENSE.md"]
+    N15["reference/eln-1.7.10/README.md"]
+    N17["reference/eln-1.7.10/docs/credits.md"]
+    N23["scripts/port_obj_model.py"]
     N0 --> N1
     N0 --> N2
     N0 --> N3
@@ -41,15 +42,16 @@ flowchart LR
     N1 --> N3
     N1 --> N10
     N1 --> N11
-    N1 --> N22
+    N1 --> N12
+    N1 --> N23
     N3 --> N10
     N4 --> N5
     N7 --> N1
     N9 --> N1
     N9 --> N2
-    N14 --> N12
-    N14 --> N13
-    N14 --> N16
+    N15 --> N13
+    N15 --> N14
+    N15 --> N17
 ```
 
 ## Nodes & Chains
@@ -59,7 +61,7 @@ flowchart LR
 - **Used by:** `CHANGELOG.md`
 
 ### `CHANGELOG.md` (doc)
-- **Depends on:** `AGENTS.md`, `PROJECT_IDEA.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/CODE_ANALYSIS.md`, `scripts/port_obj_model.py`
+- **Depends on:** `AGENTS.md`, `PROJECT_IDEA.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/CODE_ANALYSIS.md`, `docs/PHYSICS_RULES.md`, `scripts/port_obj_model.py`
 - **Used by:** `.agents/skills/git-feature-changelog/SKILL.md`, `.agents/skills/project-onboarding/SKILL.md`, `AGENTS.md`
 
 ### `PROJECT_IDEA.md` (doc)
@@ -93,6 +95,9 @@ flowchart LR
 - **Used by:** `AGENTS.md`, `CHANGELOG.md`, `README.md`
 
 ### `docs/CODE_ANALYSIS.md` (doc)
+- **Used by:** `CHANGELOG.md`
+
+### `docs/PHYSICS_RULES.md` (doc)
 - **Used by:** `CHANGELOG.md`
 
 ### `reference/eln-1.7.10/CONTRIBUTING.md` (doc)
