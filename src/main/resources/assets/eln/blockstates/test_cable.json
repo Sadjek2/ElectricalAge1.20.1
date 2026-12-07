@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "eln:block/test_cable"
+    }
+  }
+}

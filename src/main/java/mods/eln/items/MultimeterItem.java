@@ -1,0 +1,55 @@
+package mods.eln.items;
+
+import mods.eln.node.ElnNodeBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+import java.util.Locale;
+
+/**
+ * ElectricalAge Multimeter (Allmeter) tool for inspecting node electrical/thermal state.
+ */
+public class MultimeterItem extends Item {
+    public MultimeterItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Level level = context.getLevel();
+        if (level.isClientSide()) {
+            return InteractionResult.SUCCESS;
+        }
+
+        Player player = context.getPlayer();
+        if (player == null) {
+            return InteractionResult.PASS;
+        }
+
+        BlockPos pos = context.getClickedPos();
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof ElnNodeBlockEntity node) {
+            String voltage = String.format(Locale.ROOT, "%.1f", node.getVoltage());
+            String current = String.format(Locale.ROOT, "%.1f", node.getCurrent());
+            String temp = String.format(Locale.ROOT, "%.1f", node.getTemperature());
+            player.displayClientMessage(
+                    Component.translatable("message.eln.multimeter.reading",
+                            pos.getX(), pos.getY(), pos.getZ(), voltage, current, temp),
+                    true
+            );
+            return InteractionResult.CONSUME;
+        }
+
+        player.displayClientMessage(
+                Component.translatable("message.eln.multimeter.no_node"),
+                true
+        );
+        return InteractionResult.CONSUME;
+    }
+}

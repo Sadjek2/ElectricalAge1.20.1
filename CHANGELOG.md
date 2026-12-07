@@ -7,6 +7,10 @@
 ## [Unreleased]
 
 ### Added
+- Сформирован первый запускаемый тестовый билд **0.1.0-alpha** (`build/libs/eln-1.20.1-0.1.0.jar`, задача [#16](https://github.com/Sadjek2/ElectricalAge1.20.1/issues/16)):
+  - Реализованы каркас регистрации [ModRegistries.java](src/main/java/mods/eln/core/ModRegistries.java) (`BLOCKS`, `ITEMS`, `BLOCK_ENTITIES`, творческая вкладка `ElectricalAge`), сетевой канал [ElnNetwork.java](src/main/java/mods/eln/network/ElnNetwork.java) (`SimpleChannel`) и игровая команда [ElnCommand.java](src/main/java/mods/eln/core/ElnCommand.java) (`/eln info`, `/eln eval <expr>` поверх `mods.eln.solver.Equation`).
+  - Добавлены базовый узел [ElnNodeBlockEntity.java](src/main/java/mods/eln/node/ElnNodeBlockEntity.java) (с сохранением параметров в NBT), тестовый блок узла [TestCableBlock.java](src/main/java/mods/eln/blocks/TestCableBlock.java) (`eln:test_cable`) и инструмент [MultimeterItem.java](src/main/java/mods/eln/items/MultimeterItem.java) (`eln:multimeter`).
+  - Добавлены модели, blockstate, текстуры из оригинала 1.7.10 (`multimeter.png`, `test_cable.png`) и локализация `en_us.json` / `ru_ru.json`.
 - Добавлен единый справочный документ [CODE_ANALYSIS.md](docs/CODE_ANALYSIS.md) с полным разбором каждой функции текущего порта 1.20.1 (`src/`, `scripts/`), подробным описанием подсистемы предметов 1.7.10 (`item/`, `ItemRegistration.kt`) и полным индексом всех 808 файлов, 1201 класса и 6628 функций референсного проекта.
 - Добавлены скрипты настройки окружения [setup.ps1](scripts/setup.ps1) (Windows) и [setup.sh](scripts/setup.sh) (Linux/macOS) для быстрой проверки и установки Git, JDK 17, Python 3, `gh`, клонирования референса 1.7.10 и запуска тестов.
 - Портирован модуль решателя уравнений `mods.eln.solver` на чистую Java 17 без зависимостей от Minecraft/Forge (`Equation`, `Constant`, `ConstSymbole`, `IValue`, `ISymbole`, `IOperator`, `IOperatorMapper`, `OperatorAB`, `OperatorMapperA`, `OperatorMapperAB`, `OperatorMapperBracket`, `OperatorMapperFunc`, а также чистые интерфейсы состояния и тиков `ISolverProcess` и `ISolverState`).

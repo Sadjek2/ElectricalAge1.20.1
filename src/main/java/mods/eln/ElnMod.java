@@ -1,9 +1,15 @@
 package mods.eln;
 
 import com.mojang.logging.LogUtils;
+import mods.eln.core.ElnCommand;
+import mods.eln.core.ModRegistries;
+import mods.eln.network.ElnNetwork;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
@@ -17,7 +23,18 @@ public final class ElnMod {
 
     public ElnMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModRegistries.register(modEventBus);
+        modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
         LOGGER.info("ElectricalAge 1.20.1 initialized.");
+    }
+
+    private void onCommonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(ElnNetwork::register);
+    }
+
+    @SubscribeEvent
+    public void onRegisterCommands(RegisterCommandsEvent event) {
+        ElnCommand.register(event.getDispatcher());
     }
 }
