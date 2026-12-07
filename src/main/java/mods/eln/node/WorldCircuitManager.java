@@ -1,6 +1,8 @@
 package mods.eln.node;
 
 import mods.eln.sim.CircuitNetwork;
+import mods.eln.sim.destruct.DestructionQueue;
+import mods.eln.sim.destruct.IDestructible;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -25,6 +27,18 @@ import java.util.WeakHashMap;
 public final class WorldCircuitManager {
     private static final double TICK_DT_SECONDS = 0.05;
     private static final Map<Level, Map<BlockPos, ElnNodeBlockEntity>> LEVEL_NODES = new WeakHashMap<>();
+    private static DestructionQueue activeDestructionQueue = null;
+
+    public static void queueDestruction(IDestructible destructible) {
+        if (destructible == null) {
+            return;
+        }
+        if (activeDestructionQueue != null) {
+            activeDestructionQueue.enqueue(destructible);
+        } else {
+            destructible.destruct();
+        }
+    }
 
     public static void register(Level level, ElnNodeBlockEntity node) {
         LEVEL_NODES.computeIfAbsent(level, ignored -> new HashMap<>())
@@ -59,63 +73,113 @@ public final class WorldCircuitManager {
         // Remove any stale entries before solving
         nodes.values().removeIf(ElnNodeBlockEntity::isRemoved);
 
-        Set<BlockPos> visited = new HashSet<>();
-        List<BlockPos> allPositions = new ArrayList<>(nodes.keySet());
-
-        for (BlockPos startPos : allPositions) {
-            if (visited.contains(startPos)) {
-                continue;
-            }
-            ElnNodeBlockEntity startNode = nodes.get(startPos);
-            if (startNode == null || startNode.isRemoved()) {
-                continue;
+        DestructionQueue tickQueue = new DestructionQueue();
+        activeDestructionQueue = tickQueue;
+        try {
+            // Snapshot temperatures at start of tick for symmetric inter-node thermal conduction
+            Map<BlockPos, Double> tempSnapshot = new HashMap<>(nodes.size());
+            for (Map.Entry<BlockPos, ElnNodeBlockEntity> entry : nodes.entrySet()) {
+                tempSnapshot.put(entry.getKey(), entry.getValue().getTemperature());
             }
 
-            if (!startNode.isConducting()) {
-                visited.add(startPos);
-                startNode.applySimulationResult(0.0, 0.0, 0.0, TICK_DT_SECONDS);
-                continue;
-            }
+            Set<BlockPos> visited = new HashSet<>();
+            List<BlockPos> allPositions = new ArrayList<>(nodes.keySet());
+            List<ElnNodeBlockEntity> openSwitches = new ArrayList<>();
 
-            // Collect connected component of conducting nodes via BFS
-            List<ElnNodeBlockEntity> component = new ArrayList<>();
-            Map<BlockPos, Integer> indexMap = new HashMap<>();
-            Queue<BlockPos> queue = new ArrayDeque<>();
-            queue.add(startPos);
-            visited.add(startPos);
-
-            while (!queue.isEmpty()) {
-                BlockPos pos = queue.poll();
-                ElnNodeBlockEntity node = nodes.get(pos);
-                if (node == null || node.isRemoved() || !node.isConducting()) {
+            for (BlockPos startPos : allPositions) {
+                if (visited.contains(startPos)) {
                     continue;
                 }
-                indexMap.put(pos, component.size());
-                component.add(node);
+                ElnNodeBlockEntity startNode = nodes.get(startPos);
+                if (startNode == null || startNode.isRemoved()) {
+                    continue;
+                }
 
-                for (Direction dir : Direction.values()) {
-                    BlockPos neighborPos = pos.relative(dir);
-                    if (!visited.contains(neighborPos)) {
-                        ElnNodeBlockEntity neighbor = nodes.get(neighborPos);
-                        if (neighbor != null && !neighbor.isRemoved() && neighbor.isConducting()) {
-                            visited.add(neighborPos);
-                            queue.add(neighborPos);
+                if (!startNode.isConducting()) {
+                    visited.add(startPos);
+                    if (startNode.getNodeKind() == ElnNodeKind.SWITCH) {
+                        openSwitches.add(startNode);
+                    } else {
+                        startNode.applySimulationResult(0.0, 0.0, 0.0, TICK_DT_SECONDS);
+                    }
+                    continue;
+                }
+
+                // Collect connected component of conducting nodes via BFS
+                List<ElnNodeBlockEntity> component = new ArrayList<>();
+                Map<BlockPos, Integer> indexMap = new HashMap<>();
+                Queue<BlockPos> queue = new ArrayDeque<>();
+                queue.add(startPos);
+                visited.add(startPos);
+
+                while (!queue.isEmpty()) {
+                    BlockPos pos = queue.poll();
+                    ElnNodeBlockEntity node = nodes.get(pos);
+                    if (node == null || node.isRemoved() || !node.isConducting()) {
+                        continue;
+                    }
+                    indexMap.put(pos, component.size());
+                    component.add(node);
+
+                    for (Direction dir : Direction.values()) {
+                        if (!node.canConnectInDirection(dir)) {
+                            continue;
+                        }
+                        BlockPos neighborPos = pos.relative(dir);
+                        if (!visited.contains(neighborPos)) {
+                            ElnNodeBlockEntity neighbor = nodes.get(neighborPos);
+                            if (neighbor != null
+                                    && !neighbor.isRemoved()
+                                    && neighbor.isConducting()
+                                    && neighbor.canConnectInDirection(dir.getOpposite())) {
+                                visited.add(neighborPos);
+                                queue.add(neighborPos);
+                            }
                         }
                     }
                 }
+
+                if (component.isEmpty()) {
+                    continue;
+                }
+
+                solveComponent(component, indexMap, nodes, tempSnapshot);
             }
 
-            if (component.isEmpty()) {
-                continue;
+            // Check open switches for dielectric overvoltage on adjacent energized terminals
+            for (ElnNodeBlockEntity sw : openSwitches) {
+                if (sw.isRemoved()) {
+                    continue;
+                }
+                double maxTerminalVoltage = 0.0;
+                BlockPos swPos = sw.getBlockPos();
+                for (Direction dir : Direction.values()) {
+                    if (!sw.canConnectInDirection(dir)) {
+                        continue;
+                    }
+                    ElnNodeBlockEntity neighbor = nodes.get(swPos.relative(dir));
+                    if (neighbor != null
+                            && !neighbor.isRemoved()
+                            && neighbor.isConducting()
+                            && neighbor.canConnectInDirection(dir.getOpposite())) {
+                        maxTerminalVoltage = Math.max(maxTerminalVoltage, Math.abs(neighbor.getVoltage()));
+                    }
+                }
+                sw.applyOpenSwitchTerminalVoltage(maxTerminalVoltage, TICK_DT_SECONDS);
             }
-
-            solveComponent(component, indexMap);
+        } finally {
+            activeDestructionQueue = null;
         }
+
+        // Batch-execute all tripped destructions at the end of the tick (matching 1.7.10 Simulator.destructableSet)
+        tickQueue.flush();
     }
 
     private static void solveComponent(
             List<ElnNodeBlockEntity> component,
-            Map<BlockPos, Integer> indexMap
+            Map<BlockPos, Integer> indexMap,
+            Map<BlockPos, ElnNodeBlockEntity> allNodes,
+            Map<BlockPos, Double> tempSnapshot
     ) {
         int n = component.size();
         CircuitNetwork network = new CircuitNetwork(n);
@@ -125,17 +189,29 @@ public final class WorldCircuitManager {
             ElnNodeKind kind = node.getNodeKind();
 
             if (kind == ElnNodeKind.GENERATOR && node.isSourceActive()) {
-                network.addVoltageSource(i, node.getSourceVoltage(), node.getSourceInternalResistance());
+                network.addVoltageSource(
+                        i,
+                        node.getSourceVoltage(),
+                        node.getSourceInternalResistance(),
+                        node.getSourceMaxCurrent()
+                );
             }
-            if (kind == ElnNodeKind.LAMP && kind.loadResistance > 0.0) {
+            if (kind == ElnNodeKind.LAMP && kind.loadResistance > 0.0 && !node.isLampBurnedOut()) {
                 network.addLoadToGround(i, kind.loadResistance);
             }
 
             BlockPos pos = node.getBlockPos();
             for (Direction dir : Direction.values()) {
+                if (!node.canConnectInDirection(dir)) {
+                    continue;
+                }
                 Integer neighborIdx = indexMap.get(pos.relative(dir));
                 if (neighborIdx != null && neighborIdx > i) {
-                    ElnNodeKind neighborKind = component.get(neighborIdx).getNodeKind();
+                    ElnNodeBlockEntity neighbor = component.get(neighborIdx);
+                    if (!neighbor.canConnectInDirection(dir.getOpposite())) {
+                        continue;
+                    }
+                    ElnNodeKind neighborKind = neighbor.getNodeKind();
                     double edgeResistance = 0.5 * (kind.seriesResistance + neighborKind.seriesResistance);
                     network.addResistor(i, neighborIdx, edgeResistance);
                 }
@@ -144,8 +220,45 @@ public final class WorldCircuitManager {
 
         CircuitNetwork.NodeResult[] results = network.solve();
         for (int i = 0; i < n; i++) {
+            ElnNodeBlockEntity node = component.get(i);
+            if (node.isRemoved()) {
+                continue;
+            }
+            double conductanceSum = 0.0;
+            double weightedTempSum = 0.0;
+            if (node.hasThermalLoad() && node.getNodeKind().thermalConductance > 0.0) {
+                double gA = node.getNodeKind().thermalConductance;
+                BlockPos pos = node.getBlockPos();
+                for (Direction dir : Direction.values()) {
+                    if (!node.canConnectInDirection(dir)) {
+                        continue;
+                    }
+                    BlockPos neighborPos = pos.relative(dir);
+                    ElnNodeBlockEntity neighbor = allNodes.get(neighborPos);
+                    if (neighbor != null
+                            && !neighbor.isRemoved()
+                            && neighbor.hasThermalLoad()
+                            && neighbor.canConnectInDirection(dir.getOpposite())) {
+                        double gB = neighbor.getNodeKind().thermalConductance;
+                        if (gB > 0.0) {
+                            double gPair = (gA * gB) / (gA + gB);
+                            double neighborTemp = tempSnapshot.getOrDefault(neighborPos, neighbor.getTemperature());
+                            conductanceSum += gPair;
+                            weightedTempSum += gPair * neighborTemp;
+                        }
+                    }
+                }
+            }
+
             CircuitNetwork.NodeResult r = results[i];
-            component.get(i).applySimulationResult(r.voltage(), r.current(), r.power(), TICK_DT_SECONDS);
+            node.applySimulationResult(
+                    r.voltage(),
+                    r.current(),
+                    r.power(),
+                    conductanceSum,
+                    weightedTempSum,
+                    TICK_DT_SECONDS
+            );
         }
     }
 }

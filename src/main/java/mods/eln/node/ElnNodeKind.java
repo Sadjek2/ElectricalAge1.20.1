@@ -1,13 +1,15 @@
 package mods.eln.node;
 
 /**
- * Electrical and thermal parameters for each supported node block type.
+ * Electrical, thermal, and watchdog protection parameters for each supported node block type,
+ * aligned with ElectricalAge 1.7.10 descriptors ({@code ElectricalCableDescriptor},
+ * {@code ElectricalSwitchDescriptor}, {@code LampDescriptor}, {@code FuelGeneratorDescriptor}).
  */
 public enum ElnNodeKind {
-    CABLE(0.25, 0.0, 0.0, 0.0, 10.0, 1.5),
-    GENERATOR(0.5, 50.0, 0.5, 0.0, 25.0, 3.0),
-    SWITCH(0.1, 0.0, 0.0, 0.0, 12.0, 1.8),
-    LAMP(0.5, 0.0, 0.0, 25.0, 12.0, 2.0);
+    CABLE(0.25, 0.0, 0.0, 0.0, 10.0, 1.5, 50.0, 100.0, 1.5, 40.0, true, true),
+    GENERATOR(0.5, 50.0, 0.5, 0.0, 25.0, 3.0, 0.0, 0.0, 0.0, Double.POSITIVE_INFINITY, false, false),
+    SWITCH(0.1, 0.0, 0.0, 0.0, 12.0, 1.8, 50.0, 0.0, 0.0, Double.POSITIVE_INFINITY, false, true),
+    LAMP(0.5, 0.0, 0.0, 25.0, 12.0, 2.0, 50.0, 120.0, 0.5, Double.POSITIVE_INFINITY, true, false);
 
     public final double seriesResistance;
     public final double sourceVoltage;
@@ -15,6 +17,12 @@ public enum ElnNodeKind {
     public final double loadResistance;
     public final double thermalMass;
     public final double coolingFactor;
+    public final double nominalVoltage;
+    public final double maxTemperatureC;
+    public final double thermalConductance;
+    public final double maxSelfHeatingRateCPerSec;
+    public final boolean hasThermalLoad;
+    public final boolean hasVoltageWatchdog;
 
     ElnNodeKind(
             double seriesResistance,
@@ -22,7 +30,13 @@ public enum ElnNodeKind {
             double sourceInternalResistance,
             double loadResistance,
             double thermalMass,
-            double coolingFactor
+            double coolingFactor,
+            double nominalVoltage,
+            double maxTemperatureC,
+            double thermalConductance,
+            double maxSelfHeatingRateCPerSec,
+            boolean hasThermalLoad,
+            boolean hasVoltageWatchdog
     ) {
         this.seriesResistance = seriesResistance;
         this.sourceVoltage = sourceVoltage;
@@ -30,5 +44,11 @@ public enum ElnNodeKind {
         this.loadResistance = loadResistance;
         this.thermalMass = thermalMass;
         this.coolingFactor = coolingFactor;
+        this.nominalVoltage = nominalVoltage;
+        this.maxTemperatureC = maxTemperatureC;
+        this.thermalConductance = thermalConductance;
+        this.maxSelfHeatingRateCPerSec = maxSelfHeatingRateCPerSec;
+        this.hasThermalLoad = hasThermalLoad;
+        this.hasVoltageWatchdog = hasVoltageWatchdog;
     }
 }

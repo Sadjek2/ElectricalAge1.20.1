@@ -14,27 +14,32 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * 50V Electric Lamp block. Emits light when supplied with sufficient voltage from the ELN circuit.
+ * 50V Electric Lamp block. Emits light proportional to applied voltage (0..15)
+ * and ages/burns out under sustained overvoltage, matching ElectricalAge 1.7.10.
  */
 public class LampBlock extends BaseEntityBlock implements IElnConnectable {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
+    public static final IntegerProperty LIGHT_LEVEL = IntegerProperty.create("light_level", 0, 15);
     private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 4.1, 12.0);
 
     public LampBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(IElnConnectable.defaultHorizontalConnections(
-                this.stateDefinition.any().setValue(LIT, false)
+                this.stateDefinition.any()
+                        .setValue(LIT, false)
+                        .setValue(LIGHT_LEVEL, 0)
         ));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT);
+        builder.add(LIT, LIGHT_LEVEL);
         IElnConnectable.addHorizontalConnectionProperties(builder);
     }
 

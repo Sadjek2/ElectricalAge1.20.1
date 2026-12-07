@@ -15,7 +15,11 @@ public final class CircuitNetwork {
 
     public record ResistorEdge(int nodeA, int nodeB, double resistance) {}
     public record LoadElement(int node, double resistance) {}
-    public record SourceElement(int node, double voltage, double internalResistance) {}
+    public record SourceElement(int node, double voltage, double internalResistance, double maxCurrent) {
+        public SourceElement(int node, double voltage, double internalResistance) {
+            this(node, voltage, internalResistance, Double.POSITIVE_INFINITY);
+        }
+    }
 
     public record NodeResult(double voltage, double current, double power) {}
 
@@ -46,8 +50,16 @@ public final class CircuitNetwork {
     }
 
     public void addVoltageSource(int node, double voltageVolts, double internalResistanceOhms) {
+        addVoltageSource(node, voltageVolts, internalResistanceOhms, Double.POSITIVE_INFINITY);
+    }
+
+    /**
+     * Adds a voltage source with an upper output current limit (modeling 1.7.10 {@code PowerSource.setMaximumCurrent}).
+     */
+    public void addVoltageSource(int node, double voltageVolts, double internalResistanceOhms, double maxCurrentAmps) {
         checkNode(node);
-        sources.add(new SourceElement(node, voltageVolts, Math.max(internalResistanceOhms, MIN_RESISTANCE)));
+        double clampedMaxI = maxCurrentAmps > 0.0 ? maxCurrentAmps : Double.POSITIVE_INFINITY;
+        sources.add(new SourceElement(node, voltageVolts, Math.max(internalResistanceOhms, MIN_RESISTANCE), clampedMaxI));
     }
 
     public NodeResult[] solve() {
@@ -56,33 +68,24 @@ public final class CircuitNetwork {
             return results;
         }
 
-        double[][] g = new double[nodeCount][nodeCount];
-        double[] rhs = new double[nodeCount];
+        boolean[] currentLimited = new boolean[sources.size()];
+        double[] voltages = solvePass(currentLimited);
 
-        // Tiny leakage to ground prevents singular matrices on floating islands.
-        for (int i = 0; i < nodeCount; i++) {
-            g[i][i] = LEAKAGE_CONDUCTANCE;
+        // Piecewise-linear pass: clamp any voltage source exceeding its maximum current limit
+        boolean anyNewlyLimited = false;
+        for (int idx = 0; idx < sources.size(); idx++) {
+            SourceElement s = sources.get(idx);
+            if (Double.isFinite(s.maxCurrent())) {
+                double i = (s.voltage() - voltages[s.node()]) / s.internalResistance();
+                if (i > s.maxCurrent() + 1e-6) {
+                    currentLimited[idx] = true;
+                    anyNewlyLimited = true;
+                }
+            }
         }
-
-        for (ResistorEdge e : edges) {
-            double cond = 1.0 / e.resistance();
-            g[e.nodeA()][e.nodeA()] += cond;
-            g[e.nodeB()][e.nodeB()] += cond;
-            g[e.nodeA()][e.nodeB()] -= cond;
-            g[e.nodeB()][e.nodeA()] -= cond;
+        if (anyNewlyLimited) {
+            voltages = solvePass(currentLimited);
         }
-
-        for (LoadElement l : loads) {
-            g[l.node()][l.node()] += 1.0 / l.resistance();
-        }
-
-        for (SourceElement s : sources) {
-            double cond = 1.0 / s.internalResistance();
-            g[s.node()][s.node()] += cond;
-            rhs[s.node()] += s.voltage() * cond;
-        }
-
-        double[] voltages = solveLinearSystem(g, rhs);
 
         double[] edgeCurrentSum = new double[nodeCount];
         double[] edgePowerSum = new double[nodeCount];
@@ -107,9 +110,12 @@ public final class CircuitNetwork {
 
         double[] sourceCurrent = new double[nodeCount];
         double[] sourcePower = new double[nodeCount];
-        for (SourceElement s : sources) {
+        for (int idx = 0; idx < sources.size(); idx++) {
+            SourceElement s = sources.get(idx);
             double v = voltages[s.node()];
-            double i = Math.abs(s.voltage() - v) / s.internalResistance();
+            double i = currentLimited[idx]
+                    ? s.maxCurrent()
+                    : Math.abs(s.voltage() - v) / s.internalResistance();
             sourceCurrent[s.node()] += i;
             sourcePower[s.node()] += Math.abs(v) * i;
         }
@@ -130,6 +136,41 @@ public final class CircuitNetwork {
         }
 
         return results;
+    }
+
+    private double[] solvePass(boolean[] currentLimited) {
+        double[][] g = new double[nodeCount][nodeCount];
+        double[] rhs = new double[nodeCount];
+
+        // Tiny leakage to ground prevents singular matrices on floating islands.
+        for (int i = 0; i < nodeCount; i++) {
+            g[i][i] = LEAKAGE_CONDUCTANCE;
+        }
+
+        for (ResistorEdge e : edges) {
+            double cond = 1.0 / e.resistance();
+            g[e.nodeA()][e.nodeA()] += cond;
+            g[e.nodeB()][e.nodeB()] += cond;
+            g[e.nodeA()][e.nodeB()] -= cond;
+            g[e.nodeB()][e.nodeA()] -= cond;
+        }
+
+        for (LoadElement l : loads) {
+            g[l.node()][l.node()] += 1.0 / l.resistance();
+        }
+
+        for (int idx = 0; idx < sources.size(); idx++) {
+            SourceElement s = sources.get(idx);
+            if (currentLimited[idx]) {
+                rhs[s.node()] += s.maxCurrent();
+            } else {
+                double cond = 1.0 / s.internalResistance();
+                g[s.node()][s.node()] += cond;
+                rhs[s.node()] += s.voltage() * cond;
+            }
+        }
+
+        return solveLinearSystem(g, rhs);
     }
 
     private void checkNode(int node) {

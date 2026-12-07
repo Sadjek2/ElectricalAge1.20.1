@@ -13,6 +13,8 @@
   "tooltip.eln.fuel_generator.power": "  Nominal power: %s W",
   "tooltip.eln.fuel_generator.fuel": "  Refuel: Lava Bucket (50%) or Coal (10%)",
   "message.eln.multimeter.reading": "[ELN] %s V | %s A | %s W | %s °C",
+  "message.eln.multimeter.lamp": "[ELN] %s V | %s A | %s W | %s °C | Life: %s%%",
+  "message.eln.multimeter.lamp_burned_out": "[ELN] %s V | %s °C | Lamp: BURNED OUT",
   "message.eln.multimeter.fuel_generator": "[ELN] U+: %s V | I+: %s A | P: %s W | Fuel: %s%%",
   "message.eln.multimeter.no_node": "[ELN] Not an ElectricalAge node.",
   "message.eln.fuel_generator.refueled": "[ELN] Refueled — Tank: %s%%",

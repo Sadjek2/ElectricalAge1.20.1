@@ -122,7 +122,7 @@ public final class ModRegistries {
                     .strength(1.5f, 2.0f)
                     .sound(SoundType.GLASS)
                     .noOcclusion()
-                    .lightLevel(state -> state.getValue(LampBlock.LIT) ? 15 : 0))
+                    .lightLevel(state -> state.getValue(LampBlock.LIGHT_LEVEL)))
     );
 
     public static final RegistryObject<Item> FUEL_GENERATOR_50V_ITEM = ITEMS.register(

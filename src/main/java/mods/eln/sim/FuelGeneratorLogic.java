@@ -68,6 +68,14 @@ public final class FuelGeneratorLogic {
         return tier;
     }
 
+    /**
+     * Maximum output current matching 1.7.10 {@code FuelGeneratorElement.initialize()}:
+     * {@code powerSource.setMaximumCurrent(descriptor.nominalPower * 5 / descriptor.maxVoltage)}.
+     */
+    public double getMaxCurrent() {
+        return tier.nominalPower * 5.0 / tier.maxVoltage;
+    }
+
     public double getTankLevel() {
         return tankLevel;
     }

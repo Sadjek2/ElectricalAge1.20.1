@@ -13,6 +13,8 @@
   "tooltip.eln.fuel_generator.power": "  Номинальная мощность: %s Вт",
   "tooltip.eln.fuel_generator.fuel": "  Заправка: ведро лавы (50%) или уголь (10%)",
   "message.eln.multimeter.reading": "[ELN] %s В | %s А | %s Вт | %s °C",
+  "message.eln.multimeter.lamp": "[ELN] %s В | %s А | %s Вт | %s °C | Ресурс: %s%%",
+  "message.eln.multimeter.lamp_burned_out": "[ELN] %s В | %s °C | Лампа: ПЕРЕГОРЕЛА",
   "message.eln.multimeter.fuel_generator": "[ELN] U+: %s В | I+: %s А | P: %s Вт | Топливо: %s%%",
   "message.eln.multimeter.no_node": "[ELN] Этот блок не является узлом ElectricalAge.",
   "message.eln.fuel_generator.refueled": "[ELN] Заправлено — Бак: %s%%",

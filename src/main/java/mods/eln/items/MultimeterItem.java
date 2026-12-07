@@ -1,6 +1,7 @@
 package mods.eln.items;
 
 import mods.eln.node.ElnNodeBlockEntity;
+import mods.eln.node.ElnNodeKind;
 import mods.eln.node.FuelGeneratorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -52,6 +53,22 @@ public class MultimeterItem extends Item {
             String current = String.format(Locale.ROOT, "%.2f", node.getCurrent());
             String power = String.format(Locale.ROOT, "%.1f", node.getPower());
             String temp = String.format(Locale.ROOT, "%.1f", node.getTemperature());
+            if (node.getNodeKind() == ElnNodeKind.LAMP) {
+                if (node.isLampBurnedOut()) {
+                    player.displayClientMessage(
+                            Component.translatable("message.eln.multimeter.lamp_burned_out", voltage, temp),
+                            true
+                    );
+                } else {
+                    String life = String.format(Locale.ROOT, "%.0f", node.getLampLife() * 100.0);
+                    player.displayClientMessage(
+                            Component.translatable("message.eln.multimeter.lamp",
+                                    voltage, current, power, temp, life),
+                            true
+                    );
+                }
+                return InteractionResult.CONSUME;
+            }
             player.displayClientMessage(
                     Component.translatable("message.eln.multimeter.reading",
                             voltage, current, power, temp),

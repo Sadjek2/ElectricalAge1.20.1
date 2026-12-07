@@ -5,10 +5,17 @@ import mods.eln.blocks.LampBlock;
 import mods.eln.blocks.SwitchBlock;
 import mods.eln.core.ModRegistries;
 import mods.eln.menu.DcGeneratorMenu;
+import mods.eln.sim.LampPhysics;
 import mods.eln.sim.ThermalModel;
+import mods.eln.sim.destruct.IDestructible;
+import mods.eln.sim.destruct.ThermalWatchdog;
+import mods.eln.sim.destruct.VoltageWatchdog;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -30,15 +37,19 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
     private static final String TAG_POWER = "ElnPower";
     private static final String TAG_TEMPERATURE = "ElnTemperature";
     private static final String TAG_CONFIGURED_VOLTAGE = "ElnConfiguredVoltage";
-
-    private static final double LAMP_LIT_THRESHOLD_V = 20.0;
+    private static final String TAG_LAMP_LIFE = "ElnLampLife";
 
     private double voltage = 0.0;
+    private double observedTerminalVoltage = 0.0;
     private double current = 0.0;
     private double power = 0.0;
     private double temperature = ThermalModel.AMBIENT_TEMP_C;
     private double configuredVoltage = ElnNodeKind.GENERATOR.sourceVoltage;
+    private double lampLife = 1.0;
     private ContainerData dcContainerData;
+    private ThermalWatchdog thermalWatchdog;
+    private VoltageWatchdog voltageWatchdog;
+    private boolean watchdogsInitialized = false;
 
     public ElnNodeBlockEntity(BlockPos pos, BlockState state) {
         this(ModRegistries.NODE_BLOCK_ENTITY.get(), pos, state);
@@ -135,6 +146,26 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         return getNodeKind().sourceInternalResistance;
     }
 
+    public double getSourceMaxCurrent() {
+        return Double.POSITIVE_INFINITY;
+    }
+
+    public boolean canConnectInDirection(Direction direction) {
+        return true;
+    }
+
+    public boolean hasThermalLoad() {
+        return getNodeKind().hasThermalLoad;
+    }
+
+    public double getLampLife() {
+        return lampLife;
+    }
+
+    public boolean isLampBurnedOut() {
+        return getNodeKind() == ElnNodeKind.LAMP && lampLife <= 0.0;
+    }
+
     public double getVoltage() {
         return voltage;
     }
@@ -151,18 +182,68 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         return temperature;
     }
 
-    public void applySimulationResult(double newVoltage, double newCurrent, double newPower, double dtSeconds) {
+    private void ensureWatchdogsInitialized() {
+        if (watchdogsInitialized || level == null || level.isClientSide()) {
+            return;
+        }
+        watchdogsInitialized = true;
         ElnNodeKind kind = getNodeKind();
-        double heatingPower = kind == ElnNodeKind.GENERATOR
-                ? newCurrent * newCurrent * kind.sourceInternalResistance
-                : newPower;
-        double newTemp = ThermalModel.step(
-                this.temperature,
-                heatingPower,
-                kind.coolingFactor,
-                kind.thermalMass,
-                dtSeconds
-        );
+        WorldExplosion explosion = new WorldExplosion(level, worldPosition, kind.name()).cableExplosion();
+        IDestructible deferredExplosion = new IDestructible() {
+            @Override
+            public void destruct() {
+                WorldCircuitManager.queueDestruction(explosion);
+            }
+
+            @Override
+            public String describe() {
+                return explosion.describe();
+            }
+        };
+
+        if (hasThermalLoad() && kind.maxTemperatureC > 0.0) {
+            thermalWatchdog = new ThermalWatchdog(this::getTemperature)
+                    .setMaximumTemperature(kind.maxTemperatureC);
+            thermalWatchdog.setDestroys(deferredExplosion);
+        }
+        if (kind.hasVoltageWatchdog && kind.nominalVoltage > 0.0) {
+            voltageWatchdog = new VoltageWatchdog(() -> observedTerminalVoltage)
+                    .setNominalVoltage(kind.nominalVoltage);
+            voltageWatchdog.setDestroys(deferredExplosion);
+        }
+    }
+
+    public void applySimulationResult(double newVoltage, double newCurrent, double newPower, double dtSeconds) {
+        applySimulationResult(newVoltage, newCurrent, newPower, 0.0, 0.0, dtSeconds);
+    }
+
+    public void applySimulationResult(
+            double newVoltage,
+            double newCurrent,
+            double newPower,
+            double neighborConductanceSum,
+            double neighborWeightedTempSum,
+            double dtSeconds
+    ) {
+        ElnNodeKind kind = getNodeKind();
+        double newTemp;
+        if (hasThermalLoad()) {
+            double heatingPower = kind == ElnNodeKind.GENERATOR
+                    ? newCurrent * newCurrent * kind.sourceInternalResistance
+                    : newPower;
+            newTemp = ThermalModel.stepWithConduction(
+                    this.temperature,
+                    heatingPower,
+                    kind.coolingFactor,
+                    kind.thermalMass,
+                    neighborConductanceSum,
+                    neighborWeightedTempSum,
+                    kind.maxSelfHeatingRateCPerSec,
+                    dtSeconds
+            );
+        } else {
+            newTemp = ThermalModel.AMBIENT_TEMP_C;
+        }
 
         boolean changed = Math.abs(this.voltage - newVoltage) > 1e-3
                 || Math.abs(this.current - newCurrent) > 1e-3
@@ -170,19 +251,74 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
                 || Math.abs(this.temperature - newTemp) > 1e-2;
 
         this.voltage = newVoltage;
+        this.observedTerminalVoltage = newVoltage;
         this.current = newCurrent;
         this.power = newPower;
         this.temperature = newTemp;
 
-        if (changed) {
-            setChanged();
+        if (level != null && !level.isClientSide()) {
+            ensureWatchdogsInitialized();
+            if (thermalWatchdog != null && thermalWatchdog.process(dtSeconds)) {
+                return;
+            }
+            if (voltageWatchdog != null && voltageWatchdog.process(dtSeconds)) {
+                return;
+            }
         }
 
         if (level != null && !level.isClientSide() && kind == ElnNodeKind.LAMP) {
+            boolean wasAlive = this.lampLife > 0.0;
+            double nextLife = LampPhysics.stepLife(
+                    this.lampLife,
+                    this.voltage,
+                    kind.nominalVoltage,
+                    LampPhysics.DEFAULT_NOMINAL_LIFE_SECONDS,
+                    dtSeconds
+            );
+            if (Math.abs(nextLife - this.lampLife) > 1e-6) {
+                this.lampLife = nextLife;
+                changed = true;
+            }
+            if (wasAlive && this.lampLife <= 0.0) {
+                level.playSound(null, worldPosition, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 0.7f, 1.4f);
+            }
+
             BlockState state = getBlockState();
-            boolean shouldBeLit = this.voltage >= LAMP_LIT_THRESHOLD_V;
-            if (state.hasProperty(LampBlock.LIT) && state.getValue(LampBlock.LIT) != shouldBeLit) {
-                level.setBlock(worldPosition, state.setValue(LampBlock.LIT, shouldBeLit), Block.UPDATE_ALL);
+            int targetLight = isLampBurnedOut()
+                    ? 0
+                    : LampPhysics.computeLightLevel(this.voltage, kind.nominalVoltage);
+            boolean shouldBeLit = targetLight > 0;
+            if (state.hasProperty(LampBlock.LIT) && state.hasProperty(LampBlock.LIGHT_LEVEL)) {
+                if (state.getValue(LampBlock.LIT) != shouldBeLit
+                        || state.getValue(LampBlock.LIGHT_LEVEL) != targetLight) {
+                    level.setBlock(
+                            worldPosition,
+                            state.setValue(LampBlock.LIT, shouldBeLit).setValue(LampBlock.LIGHT_LEVEL, targetLight),
+                            Block.UPDATE_ALL
+                    );
+                }
+            }
+        }
+
+        if (changed) {
+            setChanged();
+        }
+    }
+
+    /**
+     * Updates an open switch with the maximum voltage present on its adjacent terminals so
+     * {@link VoltageWatchdog} still detects dielectric breakdown when the switch is open,
+     * matching 1.7.10 {@code ElectricalSwitchElement} ({@code voltageWatchDogA} / {@code voltageWatchDogB}).
+     */
+    public void applyOpenSwitchTerminalVoltage(double terminalVoltage, double dtSeconds) {
+        this.voltage = 0.0;
+        this.current = 0.0;
+        this.power = 0.0;
+        this.observedTerminalVoltage = terminalVoltage;
+        if (level != null && !level.isClientSide()) {
+            ensureWatchdogsInitialized();
+            if (voltageWatchdog != null) {
+                voltageWatchdog.process(dtSeconds);
             }
         }
     }
@@ -219,6 +355,7 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         tag.putDouble(TAG_POWER, power);
         tag.putDouble(TAG_TEMPERATURE, temperature);
         tag.putDouble(TAG_CONFIGURED_VOLTAGE, configuredVoltage);
+        tag.putDouble(TAG_LAMP_LIFE, lampLife);
     }
 
     @Override
@@ -238,6 +375,9 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (tag.contains(TAG_CONFIGURED_VOLTAGE)) {
             this.configuredVoltage = Math.max(0.0, Math.min(1000.0, tag.getDouble(TAG_CONFIGURED_VOLTAGE)));
+        }
+        if (tag.contains(TAG_LAMP_LIFE)) {
+            this.lampLife = Math.max(0.0, Math.min(1.0, tag.getDouble(TAG_LAMP_LIFE)));
         }
     }
 }

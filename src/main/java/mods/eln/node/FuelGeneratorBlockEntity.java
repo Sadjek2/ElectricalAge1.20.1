@@ -5,6 +5,7 @@ import mods.eln.core.ModRegistries;
 import mods.eln.menu.FuelGeneratorMenu;
 import mods.eln.sim.FuelGeneratorLogic;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
@@ -183,11 +184,45 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
     }
 
     @Override
-    public void applySimulationResult(double newVoltage, double newCurrent, double newPower, double dtSeconds) {
+    public double getSourceMaxCurrent() {
+        return logic.getMaxCurrent();
+    }
+
+    @Override
+    public boolean canConnectInDirection(Direction direction) {
+        BlockState state = getBlockState();
+        if (state.hasProperty(FuelGeneratorBlock.FACING)) {
+            Direction front = state.getValue(FuelGeneratorBlock.FACING);
+            return direction == front || direction == front.getOpposite();
+        }
+        return super.canConnectInDirection(direction);
+    }
+
+    @Override
+    public boolean hasThermalLoad() {
+        return false;
+    }
+
+    @Override
+    public void applySimulationResult(
+            double newVoltage,
+            double newCurrent,
+            double newPower,
+            double neighborConductanceSum,
+            double neighborWeightedTempSum,
+            double dtSeconds
+    ) {
         consumeFuelSlot();
         boolean wasRunning = logic.isRunning();
         logic.tick(dtSeconds, newPower, newVoltage);
-        super.applySimulationResult(newVoltage, newCurrent, newPower, dtSeconds);
+        super.applySimulationResult(
+                newVoltage,
+                newCurrent,
+                newPower,
+                neighborConductanceSum,
+                neighborWeightedTempSum,
+                dtSeconds
+        );
 
         if (wasRunning != logic.isRunning()) {
             syncPoweredBlockState();
