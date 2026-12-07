@@ -22,7 +22,7 @@
    - Вместо статической регистрации и `CraftingRecipes.kt` — `DeferredRegister` + **Forge Data Generation** (`DataGenerator`) для JSON-рецептов, таблиц лута, моделей, блокстейтов и тегов.
    - Вместо `S3FPacketCustomPayload` + `DataInputStream` — типизированные пакеты через `SimpleChannel`.
    - Вместо `IInventory` + `GuiHandler` — `IItemHandler` (Forge Capabilities), `AbstractContainerMenu` (`MenuType`) и `AbstractContainerScreen`.
-   - Вместо прямого `GL11` и самописного `Obj3D` — `BlockEntityRenderer` с `PoseStack` и стандартные JSON/OBJ-модели Forge.
+   - Вместо прямого `GL11` и самописного `Obj3D` — `BlockEntityRenderer` с `PoseStack` и стандартные JSON/OBJ-модели Forge (`"loader": "forge:obj"`, автоматический перенос из 1.7.10 через `scripts/port_obj_model.py`).
 
 ---
 

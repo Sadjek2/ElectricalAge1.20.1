@@ -77,7 +77,8 @@ public final class ModRegistries {
             () -> new DcGeneratorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(3.0f, 5.0f)
-                    .sound(SoundType.METAL))
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
     );
 
     public static final RegistryObject<Block> COPPER_CABLE_BLOCK = BLOCKS.register(
@@ -94,7 +95,8 @@ public final class ModRegistries {
             () -> new SwitchBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(2.0f, 3.0f)
-                    .sound(SoundType.METAL))
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
     );
 
     public static final RegistryObject<Block> LAMP_BLOCK = BLOCKS.register(
@@ -103,6 +105,7 @@ public final class ModRegistries {
                     .mapColor(MapColor.COLOR_YELLOW)
                     .strength(1.5f, 2.0f)
                     .sound(SoundType.GLASS)
+                    .noOcclusion()
                     .lightLevel(state -> state.getValue(LampBlock.LIT) ? 15 : 0))
     );
 

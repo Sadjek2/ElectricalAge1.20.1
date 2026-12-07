@@ -1,7 +1,8 @@
 {
-  "parent": "eln:block/fuel_generator_base",
+  "loader": "forge:obj",
+  "model": "eln:models/block/fuel_generator_200v.obj",
+  "flip_v": true,
   "textures": {
-    "frame": "eln:block/fuel_gen_frame_200v",
-    "switch": "eln:block/fuel_gen_switch_off"
+    "particle": "eln:block/fuel_generator200_v"
   }
 }

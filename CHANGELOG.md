@@ -7,6 +7,10 @@
 ## [Unreleased]
 
 ### Added
+- Портированы оригинальные 3D-модели (`.obj`, `.mtl`, `.png`) из референса 1.7.10 на загрузчик `forge:obj` (`feat/port-3d-models`):
+  - Скрипт-конвертер [port_obj_model.py](scripts/port_obj_model.py) для очистки вспомогательных кубов `Minecraft_*`, переиндексации, трансформации координат в пространство блока 1.20.1, поворота подвижных частей (рукоятки рубильника), переписывания `.mtl` на `eln:block/*` и генерации JSON-обёрток с `"flip_v": true`.
+  - Перенесены 3D-модели и текстуры для `fuel_generator_50v` (`FuelGenerator50V`), `fuel_generator_200v` (`FuelGenerator200V`), `dc_generator` (`voltagesource`), `switch_block` (`LowVoltageSwitch` в состояниях `open`/`closed` с углом рукоятки `±20°`) и `lamp` (`SimpleLamp` с переключением видимости `socket_unlightable` / `socket_lightable`).
+  - Добавлен `.noOcclusion()` для `dc_generator`, `switch_block` и `lamp` в [ModRegistries.java](src/main/java/mods/eln/core/ModRegistries.java).
 - Портирован полноценный топливный генератор из оригинала 1.7.10 (`FuelGenerator.kt` -> Java 17, задача [#17](https://github.com/Sadjek2/ElectricalAge1.20.1/issues/17)):
   - Чистая логика [FuelGeneratorLogic.java](src/main/java/mods/eln/sim/FuelGeneratorLogic.java) (`50V / 1200W` и `200V / 6000W`, бак на 2 ведра, таблица КПД `efficiencyFactorVsLoadFactor`, минимальный расход 10% на холостом ходу, защита от просадки напряжения `< 50% maxVoltage` после 1.0 с стабилизации) и unit-тесты [FuelGeneratorLogicTest.java](src/test/java/mods/eln/sim/FuelGeneratorLogicTest.java).
   - Блок [FuelGeneratorBlock.java](src/main/java/mods/eln/blocks/FuelGeneratorBlock.java) (`eln:fuel_generator_50v`, `eln:fuel_generator_200v`) с поворотом по сторонам света, заправкой ведром лавы (50%) или углём (10%), тултипами и [FuelGeneratorBlockEntity.java](src/main/java/mods/eln/node/FuelGeneratorBlockEntity.java) с подключением к `WorldCircuitManager` и мультиметру.

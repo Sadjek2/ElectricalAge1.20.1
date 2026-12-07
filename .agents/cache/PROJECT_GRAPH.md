@@ -1,8 +1,8 @@
 # Project Dependency Graph
 
-- **Files indexed:** 22
+- **Files indexed:** 23
 - **Internal dependency edges:** 17
-- **Entry points / Rules / Skills:** 6
+- **Entry points / Rules / Skills:** 7
 
 ## Entry Points & Key Roots
 - `.agents/skills/codebase-graph/SKILL.md` (skill)
@@ -11,6 +11,7 @@
 - `.agents/skills/git-feature-changelog/scripts/check_release_ready.py` (entry-point)
 - `.agents/skills/project-onboarding/SKILL.md` (skill)
 - `AGENTS.md` (rule)
+- `scripts/port_obj_model.py` (entry-point)
 
 ## Dependency Map (Mermaid)
 
@@ -117,3 +118,7 @@ flowchart LR
 
 ### `reference/eln-1.7.10/script/desheet/sheetToSprites.py` (python-module)
 - **External:** `PIL`, `numpy`
+
+### `scripts/port_obj_model.py` (entry-point)
+- **Symbols:** `def to_snake_case`, `class ObjFace`, `class ObjData`, `def parse_obj`, `def rotate_y_around`, `def rotate_y_normal`, `def transform_point`, `def transform_normal`, `def convert_obj`, `def convert_mtl`, `def write_wrapper_json`, `def main`
+- **External:** `__future__`, `argparse`, `dataclasses`, `json`, `math`, `pathlib`, `re`, `shutil`

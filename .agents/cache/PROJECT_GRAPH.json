@@ -1,9 +1,9 @@
 {
   "root": "C:\\Users\\Heck43\\.gemini\\antigravity\\scratch\\project\\electrical-age-1.20.1",
   "stats": {
-    "files": 22,
+    "files": 23,
     "edges": 17,
-    "entry_points": 6
+    "entry_points": 7
   },
   "entry_points": [
     ".agents/skills/codebase-graph/SKILL.md",
@@ -11,7 +11,8 @@
     ".agents/skills/git-feature-changelog/SKILL.md",
     ".agents/skills/git-feature-changelog/scripts/check_release_ready.py",
     ".agents/skills/project-onboarding/SKILL.md",
-    "AGENTS.md"
+    "AGENTS.md",
+    "scripts/port_obj_model.py"
   ],
   "nodes": {
     "AGENTS.md": {
@@ -274,6 +275,36 @@
         "numpy"
       ],
       "is_entry": false,
+      "used_by": []
+    },
+    "scripts/port_obj_model.py": {
+      "role": "entry-point",
+      "symbols": [
+        "def to_snake_case",
+        "class ObjFace",
+        "class ObjData",
+        "def parse_obj",
+        "def rotate_y_around",
+        "def rotate_y_normal",
+        "def transform_point",
+        "def transform_normal",
+        "def convert_obj",
+        "def convert_mtl",
+        "def write_wrapper_json",
+        "def main"
+      ],
+      "depends_on": [],
+      "external_deps": [
+        "__future__",
+        "argparse",
+        "dataclasses",
+        "json",
+        "math",
+        "pathlib",
+        "re",
+        "shutil"
+      ],
+      "is_entry": true,
       "used_by": []
     }
   }
