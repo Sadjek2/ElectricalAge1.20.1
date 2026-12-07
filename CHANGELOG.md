@@ -7,6 +7,10 @@
 ## [Unreleased]
 
 ### Added
+- Портирован полноценный топливный генератор из оригинала 1.7.10 (`FuelGenerator.kt` -> Java 17, задача [#17](https://github.com/Sadjek2/ElectricalAge1.20.1/issues/17)):
+  - Чистая логика [FuelGeneratorLogic.java](src/main/java/mods/eln/sim/FuelGeneratorLogic.java) (`50V / 1200W` и `200V / 6000W`, бак на 2 ведра, таблица КПД `efficiencyFactorVsLoadFactor`, минимальный расход 10% на холостом ходу, защита от просадки напряжения `< 50% maxVoltage` после 1.0 с стабилизации) и unit-тесты [FuelGeneratorLogicTest.java](src/test/java/mods/eln/sim/FuelGeneratorLogicTest.java).
+  - Блок [FuelGeneratorBlock.java](src/main/java/mods/eln/blocks/FuelGeneratorBlock.java) (`eln:fuel_generator_50v`, `eln:fuel_generator_200v`) с поворотом по сторонам света, заправкой ведром лавы (50%) или углём (10%), тултипами и [FuelGeneratorBlockEntity.java](src/main/java/mods/eln/node/FuelGeneratorBlockEntity.java) с подключением к `WorldCircuitManager` и мультиметру.
+  - 3D-модели генераторов (`fuel_generator_base.json`, варианты `50v`/`200v`, состояния `on`/`off`), оригинальный звук `fuel_generator.ogg` + `sounds.json` и локализация `ru_ru` / `en_us`.
 - Реализован играбельный вертикальный срез электрической цепи (`feat/minimal-circuit-slice`, задача [#16](https://github.com/Sadjek2/ElectricalAge1.20.1/issues/16)):
   - Чистый Java 17 DC-решатель узловых потенциалов [CircuitNetwork.java](src/main/java/mods/eln/sim/CircuitNetwork.java) и тепловая модель [ThermalModel.java](src/main/java/mods/eln/sim/ThermalModel.java) с unit-тестами JUnit 5 [CircuitNetworkTest.java](src/test/java/mods/eln/sim/CircuitNetworkTest.java).
   - Менеджер мировых цепей [WorldCircuitManager.java](src/main/java/mods/eln/node/WorldCircuitManager.java) и расширенный [ElnNodeBlockEntity.java](src/main/java/mods/eln/node/ElnNodeBlockEntity.java) с расчётом `U / I / P / T` каждый серверный тик.

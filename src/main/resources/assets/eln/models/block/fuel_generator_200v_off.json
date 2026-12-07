@@ -1,0 +1,7 @@
+{
+  "parent": "eln:block/fuel_generator_base",
+  "textures": {
+    "frame": "eln:block/fuel_gen_frame_200v",
+    "switch": "eln:block/fuel_gen_switch_off"
+  }
+}

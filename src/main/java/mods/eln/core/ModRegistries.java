@@ -3,12 +3,17 @@ package mods.eln.core;
 import mods.eln.ElnMod;
 import mods.eln.blocks.CopperCableBlock;
 import mods.eln.blocks.DcGeneratorBlock;
+import mods.eln.blocks.FuelGeneratorBlock;
 import mods.eln.blocks.LampBlock;
 import mods.eln.blocks.SwitchBlock;
 import mods.eln.items.MultimeterItem;
 import mods.eln.node.ElnNodeBlockEntity;
+import mods.eln.node.FuelGeneratorBlockEntity;
+import mods.eln.sim.FuelGeneratorLogic;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -35,6 +40,37 @@ public final class ModRegistries {
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ElnMod.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ElnMod.MOD_ID);
+    public static final DeferredRegister<SoundEvent> SOUND_EVENTS =
+            DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ElnMod.MOD_ID);
+
+    public static final RegistryObject<SoundEvent> FUEL_GENERATOR_SOUND = SOUND_EVENTS.register(
+            "fuel_generator",
+            () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ElnMod.MOD_ID, "fuel_generator"))
+    );
+
+    public static final RegistryObject<Block> FUEL_GENERATOR_50V_BLOCK = BLOCKS.register(
+            "fuel_generator_50v",
+            () -> new FuelGeneratorBlock(
+                    FuelGeneratorLogic.Tier.LV_50V,
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .strength(3.5f, 6.0f)
+                            .sound(SoundType.METAL)
+                            .noOcclusion()
+            )
+    );
+
+    public static final RegistryObject<Block> FUEL_GENERATOR_200V_BLOCK = BLOCKS.register(
+            "fuel_generator_200v",
+            () -> new FuelGeneratorBlock(
+                    FuelGeneratorLogic.Tier.MV_200V,
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL)
+                            .strength(4.0f, 7.0f)
+                            .sound(SoundType.METAL)
+                            .noOcclusion()
+            )
+    );
 
     public static final RegistryObject<Block> DC_GENERATOR_BLOCK = BLOCKS.register(
             "dc_generator",
@@ -68,6 +104,16 @@ public final class ModRegistries {
                     .strength(1.5f, 2.0f)
                     .sound(SoundType.GLASS)
                     .lightLevel(state -> state.getValue(LampBlock.LIT) ? 15 : 0))
+    );
+
+    public static final RegistryObject<Item> FUEL_GENERATOR_50V_ITEM = ITEMS.register(
+            "fuel_generator_50v",
+            () -> new BlockItem(FUEL_GENERATOR_50V_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<Item> FUEL_GENERATOR_200V_ITEM = ITEMS.register(
+            "fuel_generator_200v",
+            () -> new BlockItem(FUEL_GENERATOR_200V_BLOCK.get(), new Item.Properties())
     );
 
     public static final RegistryObject<Item> DC_GENERATOR_ITEM = ITEMS.register(
@@ -107,6 +153,16 @@ public final class ModRegistries {
                     ).build(null)
             );
 
+    public static final RegistryObject<BlockEntityType<FuelGeneratorBlockEntity>> FUEL_GENERATOR_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register(
+                    "fuel_generator",
+                    () -> BlockEntityType.Builder.of(
+                            FuelGeneratorBlockEntity::new,
+                            FUEL_GENERATOR_50V_BLOCK.get(),
+                            FUEL_GENERATOR_200V_BLOCK.get()
+                    ).build(null)
+            );
+
     public static final RegistryObject<CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS.register(
             "main",
             () -> CreativeModeTab.builder()
@@ -114,6 +170,8 @@ public final class ModRegistries {
                     .icon(() -> new ItemStack(MULTIMETER.get()))
                     .displayItems((parameters, output) -> {
                         output.accept(MULTIMETER.get());
+                        output.accept(FUEL_GENERATOR_50V_ITEM.get());
+                        output.accept(FUEL_GENERATOR_200V_ITEM.get());
                         output.accept(DC_GENERATOR_ITEM.get());
                         output.accept(COPPER_CABLE_ITEM.get());
                         output.accept(SWITCH_ITEM.get());
@@ -130,5 +188,6 @@ public final class ModRegistries {
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
+        SOUND_EVENTS.register(modEventBus);
     }
 }

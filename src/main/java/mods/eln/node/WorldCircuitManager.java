@@ -125,7 +125,7 @@ public final class WorldCircuitManager {
             ElnNodeKind kind = node.getNodeKind();
 
             if (kind == ElnNodeKind.GENERATOR && node.isSourceActive()) {
-                network.addVoltageSource(i, kind.sourceVoltage, kind.sourceInternalResistance);
+                network.addVoltageSource(i, node.getSourceVoltage(), node.getSourceInternalResistance());
             }
             if (kind == ElnNodeKind.LAMP && kind.loadResistance > 0.0) {
                 network.addLoadToGround(i, kind.loadResistance);

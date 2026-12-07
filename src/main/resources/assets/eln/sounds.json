@@ -1,0 +1,11 @@
+{
+  "fuel_generator": {
+    "subtitle": "subtitle.eln.fuel_generator",
+    "sounds": [
+      {
+        "name": "eln:fuel_generator",
+        "stream": false
+      }
+    ]
+  }
+}

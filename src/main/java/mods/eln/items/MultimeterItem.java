@@ -1,6 +1,7 @@
 package mods.eln.items;
 
 import mods.eln.node.ElnNodeBlockEntity;
+import mods.eln.node.FuelGeneratorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -34,6 +35,18 @@ public class MultimeterItem extends Item {
 
         BlockPos pos = context.getClickedPos();
         BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (blockEntity instanceof FuelGeneratorBlockEntity gen) {
+            String voltage = String.format(Locale.ROOT, "%.1f", gen.getVoltage());
+            String current = String.format(Locale.ROOT, "%.2f", gen.getCurrent());
+            String power = String.format(Locale.ROOT, "%.1f", gen.getPower());
+            String fuel = String.format(Locale.ROOT, "%.0f", gen.getTankLevel() * 100.0);
+            player.displayClientMessage(
+                    Component.translatable("message.eln.multimeter.fuel_generator",
+                            voltage, current, power, fuel),
+                    true
+            );
+            return InteractionResult.CONSUME;
+        }
         if (blockEntity instanceof ElnNodeBlockEntity node) {
             String voltage = String.format(Locale.ROOT, "%.1f", node.getVoltage());
             String current = String.format(Locale.ROOT, "%.2f", node.getCurrent());

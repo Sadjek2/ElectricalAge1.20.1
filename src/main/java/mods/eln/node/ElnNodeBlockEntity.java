@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -29,7 +30,11 @@ public class ElnNodeBlockEntity extends BlockEntity {
     private double temperature = ThermalModel.AMBIENT_TEMP_C;
 
     public ElnNodeBlockEntity(BlockPos pos, BlockState state) {
-        super(ModRegistries.NODE_BLOCK_ENTITY.get(), pos, state);
+        this(ModRegistries.NODE_BLOCK_ENTITY.get(), pos, state);
+    }
+
+    protected ElnNodeBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     public ElnNodeKind getNodeKind() {
@@ -60,6 +65,14 @@ public class ElnNodeBlockEntity extends BlockEntity {
             return state.getValue(DcGeneratorBlock.POWERED);
         }
         return false;
+    }
+
+    public double getSourceVoltage() {
+        return getNodeKind().sourceVoltage;
+    }
+
+    public double getSourceInternalResistance() {
+        return getNodeKind().sourceInternalResistance;
     }
 
     public double getVoltage() {

@@ -1,0 +1,131 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "engine": "eln:block/fuel_gen_engine",
+    "tank": "eln:block/fuel_gen_tank",
+    "particle": "#frame"
+  },
+  "elements": [
+    {
+      "name": "base_frame",
+      "from": [1, 0, 1],
+      "to": [15, 2, 15],
+      "faces": {
+        "north": { "texture": "#frame" },
+        "south": { "texture": "#frame" },
+        "east":  { "texture": "#frame" },
+        "west":  { "texture": "#frame" },
+        "up":    { "texture": "#frame" },
+        "down":  { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "engine_block",
+      "from": [2, 2, 3],
+      "to": [14, 10, 13],
+      "faces": {
+        "north": { "texture": "#engine" },
+        "south": { "texture": "#engine" },
+        "east":  { "texture": "#engine" },
+        "west":  { "texture": "#engine" },
+        "up":    { "texture": "#engine" },
+        "down":  { "texture": "#engine" }
+      }
+    },
+    {
+      "name": "fuel_tank",
+      "from": [3, 10, 4],
+      "to": [13, 14, 12],
+      "faces": {
+        "north": { "texture": "#tank" },
+        "south": { "texture": "#tank" },
+        "east":  { "texture": "#tank" },
+        "west":  { "texture": "#tank" },
+        "up":    { "texture": "#tank" },
+        "down":  { "texture": "#tank" }
+      }
+    },
+    {
+      "name": "roll_cage_front_left",
+      "from": [1, 2, 1],
+      "to": [2, 15, 2],
+      "faces": {
+        "north": { "texture": "#frame" },
+        "south": { "texture": "#frame" },
+        "east":  { "texture": "#frame" },
+        "west":  { "texture": "#frame" },
+        "up":    { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "roll_cage_front_right",
+      "from": [14, 2, 1],
+      "to": [15, 15, 2],
+      "faces": {
+        "north": { "texture": "#frame" },
+        "south": { "texture": "#frame" },
+        "east":  { "texture": "#frame" },
+        "west":  { "texture": "#frame" },
+        "up":    { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "roll_cage_back_left",
+      "from": [1, 2, 14],
+      "to": [2, 15, 15],
+      "faces": {
+        "north": { "texture": "#frame" },
+        "south": { "texture": "#frame" },
+        "east":  { "texture": "#frame" },
+        "west":  { "texture": "#frame" },
+        "up":    { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "roll_cage_back_right",
+      "from": [14, 2, 14],
+      "to": [15, 15, 15],
+      "faces": {
+        "north": { "texture": "#frame" },
+        "south": { "texture": "#frame" },
+        "east":  { "texture": "#frame" },
+        "west":  { "texture": "#frame" },
+        "up":    { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "roll_cage_top_left",
+      "from": [1, 14, 2],
+      "to": [2, 15, 14],
+      "faces": {
+        "east": { "texture": "#frame" },
+        "west": { "texture": "#frame" },
+        "up":   { "texture": "#frame" },
+        "down": { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "roll_cage_top_right",
+      "from": [14, 14, 2],
+      "to": [15, 15, 14],
+      "faces": {
+        "east": { "texture": "#frame" },
+        "west": { "texture": "#frame" },
+        "up":   { "texture": "#frame" },
+        "down": { "texture": "#frame" }
+      }
+    },
+    {
+      "name": "switch_indicator",
+      "from": [6, 5, 2],
+      "to": [10, 8, 3],
+      "faces": {
+        "north": { "texture": "#switch" },
+        "east":  { "texture": "#switch" },
+        "west":  { "texture": "#switch" },
+        "up":    { "texture": "#switch" },
+        "down":  { "texture": "#switch" }
+      }
+    }
+  ]
+}

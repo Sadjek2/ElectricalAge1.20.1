@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,powered=false": { "model": "eln:block/fuel_generator_200v_off" },
+    "facing=east,powered=false":  { "model": "eln:block/fuel_generator_200v_off", "y": 90 },
+    "facing=south,powered=false": { "model": "eln:block/fuel_generator_200v_off", "y": 180 },
+    "facing=west,powered=false":  { "model": "eln:block/fuel_generator_200v_off", "y": 270 },
+    "facing=north,powered=true":  { "model": "eln:block/fuel_generator_200v_on" },
+    "facing=east,powered=true":   { "model": "eln:block/fuel_generator_200v_on", "y": 90 },
+    "facing=south,powered=true":  { "model": "eln:block/fuel_generator_200v_on", "y": 180 },
+    "facing=west,powered=true":   { "model": "eln:block/fuel_generator_200v_on", "y": 270 }
+  }
+}
