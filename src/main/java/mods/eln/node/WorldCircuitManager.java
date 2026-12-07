@@ -50,7 +50,7 @@ public final class WorldCircuitManager {
         }
     }
 
-    public WorldCircuitManager() {
+    private WorldCircuitManager() {
     }
 
     public static void register(Level level, IElnElectricalNode node) {

@@ -145,6 +145,12 @@ def convert_obj(
 
     cur_part = None
     cur_mtl = None
+    has_any_vt = any(
+        len(tok.split("/")) > 1 and tok.split("/")[1]
+        for face in kept_faces
+        for tok in face.tokens
+    )
+    fallback_vti = None
 
     for face in kept_faces:
         if face.part != cur_part:
@@ -180,6 +186,11 @@ def convert_obj(
                     out_vt.append(parsed.uvs[vti - 1])
                     vt_map[vti] = len(out_vt)
                 new_vti = str(vt_map[vti])
+            elif has_any_vt:
+                if fallback_vti is None:
+                    out_vt.append((0.0, 0.0))
+                    fallback_vti = str(len(out_vt))
+                new_vti = fallback_vti
 
             new_vni = ""
             if vni is not None:

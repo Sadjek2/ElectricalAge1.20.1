@@ -27,7 +27,7 @@ public final class ElnMod {
         ModRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
-        MinecraftForge.EVENT_BUS.register(new WorldCircuitManager());
+        MinecraftForge.EVENT_BUS.register(WorldCircuitManager.class);
         LOGGER.info("ElectricalAge 1.20.1 initialized.");
     }
 

@@ -103,7 +103,8 @@
     },
     {
       "when": {
-        "facing": "down"
+        "facing": "down",
+        "compact_corner": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_core"
@@ -112,7 +113,8 @@
     {
       "when": {
         "facing": "down",
-        "terminal": "true"
+        "terminal": "true",
+        "compact_corner": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_cap"
@@ -121,7 +123,8 @@
     {
       "when": {
         "facing": "north",
-        "south": "true"
+        "south": "true",
+        "floor_transition": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_up",
@@ -132,7 +135,18 @@
     {
       "when": {
         "facing": "north",
-        "east": "true"
+        "south": "true",
+        "floor_transition": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_floor"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "east": "true",
+        "side_floor_right": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm_east",
@@ -142,12 +156,33 @@
     {
       "when": {
         "facing": "north",
-        "west": "true"
+        "east": "true",
+        "side_floor_right": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_side_floor_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "west": "true",
+        "side_floor_left": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm_east",
         "x": 90,
         "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "west": "true",
+        "side_floor_left": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_side_floor_left"
       }
     },
     {
@@ -174,7 +209,8 @@
     {
       "when": {
         "facing": "south",
-        "north": "true"
+        "north": "true",
+        "floor_transition": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_up",
@@ -184,7 +220,19 @@
     {
       "when": {
         "facing": "south",
-        "east": "true"
+        "north": "true",
+        "floor_transition": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_floor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "east": "true",
+        "side_floor_left": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm_east",
@@ -194,11 +242,34 @@
     {
       "when": {
         "facing": "south",
-        "west": "true"
+        "east": "true",
+        "side_floor_left": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_side_floor_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "west": "true",
+        "side_floor_right": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm_east",
         "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "west": "true",
+        "side_floor_right": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_side_floor_right",
         "y": 180
       }
     },
@@ -226,7 +297,8 @@
     {
       "when": {
         "facing": "east",
-        "north": "true"
+        "north": "true",
+        "side_floor_left": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm_east",
@@ -237,7 +309,19 @@
     {
       "when": {
         "facing": "east",
-        "south": "true"
+        "north": "true",
+        "side_floor_left": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_side_floor_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "south": "true",
+        "side_floor_right": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm_east",
@@ -248,12 +332,35 @@
     {
       "when": {
         "facing": "east",
-        "west": "true"
+        "south": "true",
+        "side_floor_right": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_side_floor_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "west": "true",
+        "floor_transition": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_up",
         "x": 90,
         "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "west": "true",
+        "floor_transition": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_floor",
+        "y": 90
       }
     },
     {
@@ -281,7 +388,8 @@
     {
       "when": {
         "facing": "west",
-        "north": "true"
+        "north": "true",
+        "side_floor_right": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm_east",
@@ -292,7 +400,19 @@
     {
       "when": {
         "facing": "west",
-        "south": "true"
+        "north": "true",
+        "side_floor_right": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_side_floor_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "south": "true",
+        "side_floor_left": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm_east",
@@ -303,12 +423,35 @@
     {
       "when": {
         "facing": "west",
-        "east": "true"
+        "south": "true",
+        "side_floor_left": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_side_floor_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "east": "true",
+        "floor_transition": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_up",
         "x": 90,
         "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "east": "true",
+        "floor_transition": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_floor",
+        "y": 270
       }
     },
     {
@@ -389,7 +532,8 @@
     {
       "when": {
         "facing": "down",
-        "north": "true"
+        "north": "true",
+        "compact_corner": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm"
@@ -398,7 +542,8 @@
     {
       "when": {
         "facing": "down",
-        "south": "true"
+        "south": "true",
+        "compact_corner": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm",
@@ -408,7 +553,8 @@
     {
       "when": {
         "facing": "down",
-        "east": "true"
+        "east": "true",
+        "compact_corner": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm",
@@ -418,7 +564,8 @@
     {
       "when": {
         "facing": "down",
-        "west": "true"
+        "west": "true",
+        "compact_corner": "false"
       },
       "apply": {
         "model": "eln:block/copper_cable_arm",
@@ -475,6 +622,96 @@
       },
       "apply": {
         "model": "eln:block/copper_cable_wall_up",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "down": "true",
+        "down_align": "north",
+        "compact_corner": "false"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_arm"
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "down": "true",
+        "down_align": "east",
+        "compact_corner": "false"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "down": "true",
+        "down_align": "south",
+        "compact_corner": "false"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "down": "true",
+        "down_align": "west",
+        "compact_corner": "false"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "compact_corner": "true",
+        "down_align": "north"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_corner"
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "compact_corner": "true",
+        "down_align": "east"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_corner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "compact_corner": "true",
+        "down_align": "south"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_corner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "compact_corner": "true",
+        "down_align": "west"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_wall_corner",
         "y": 270
       }
     }
