@@ -6,9 +6,15 @@
 
 ## [Unreleased]
 
+### Fixed
+- Исправлен знак поворота по оси X в [copper_cable.json](src/main/resources/assets/eln/blockstates/copper_cable.json) (`fix/cable-wall-rotation`): настенные провода (`north`/`south`/`east`/`west`) теперь рендерятся на правильной грани, вплотную к стене, а не на противоположной стороне блока.
+- Исправлен угловой подъём провода со стены на пол (`fix/cable-wall-corner`):
+  - В [CopperCableBlock.java](src/main/java/mods/eln/blocks/CopperCableBlock.java) добавлено свойство `UP_ALIGN` и геометрия [copper_cable_wall_up.json](src/main/resources/assets/eln/models/block/copper_cable_wall_up.json): при переходе напольного кабеля к настенному сегменту сверху провод идёт по полу до стены и поднимается вплотную по стене, а не по центру блока.
+  - Белая клемма [copper_cable_cap.json](src/main/resources/assets/eln/models/block/copper_cable_cap.json) уменьшена до `2.5×1.5×2.5 px` для пропорционального вида.
+
 ### Changed
-- Переработаны 3D-модель и визуальные соединения кабелей (`feat/cable-3d-model`):
-  - [CopperCableBlock.java](src/main/java/mods/eln/blocks/CopperCableBlock.java) и его модели ([copper_cable_core.json](src/main/resources/assets/eln/models/block/copper_cable_core.json), [copper_cable_arm.json](src/main/resources/assets/eln/models/block/copper_cable_arm.json), [copper_cable_up.json](src/main/resources/assets/eln/models/block/copper_cable_up.json), `copper_cable.png`) переделаны в компактный напольный кабель 3×2 px на уровне `y = 0..2` с вертикальной ветвью вверх.
+- Переработаны провода под стиль оригинального ElectricalAge 1.7.10 (`feat/cable-surface-mounting` + `feat/cable-3d-model`):
+  - [CopperCableBlock.java](src/main/java/mods/eln/blocks/CopperCableBlock.java) теперь крепится к любой из 6 поверхностей (`FACING`: пол, потолок, стены) с тонким тёмным профилем 2×1.25 px ([copper_cable_core.json](src/main/resources/assets/eln/models/block/copper_cable_core.json), [copper_cable_arm.json](src/main/resources/assets/eln/models/block/copper_cable_arm.json), [copper_cable_arm_east.json](src/main/resources/assets/eln/models/block/copper_cable_arm_east.json), [copper_cable_up.json](src/main/resources/assets/eln/models/block/copper_cable_up.json)) и белыми керамическими клеммами-наконечниками ([copper_cable_cap.json](src/main/resources/assets/eln/models/block/copper_cable_cap.json), свойство `TERMINAL`).
   - В [IElnConnectable.java](src/main/java/mods/eln/blocks/IElnConnectable.java) добавлен общий хелпер горизонтальных соединений (`CONN_NORTH/SOUTH/EAST/WEST`), а устройства [SwitchBlock.java](src/main/java/mods/eln/blocks/SwitchBlock.java), [LampBlock.java](src/main/java/mods/eln/blocks/LampBlock.java), [DcGeneratorBlock.java](src/main/java/mods/eln/blocks/DcGeneratorBlock.java) и [FuelGeneratorBlock.java](src/main/java/mods/eln/blocks/FuelGeneratorBlock.java) дополнены `multipart`-ответвлениями [copper_cable_stub.json](src/main/resources/assets/eln/models/block/copper_cable_stub.json) для бесшовного стыка с проводами без зазоров, а также компактными `VoxelShape`.
 
 ### Added

@@ -5,14 +5,14 @@
   },
   "elements": [
     {
-      "from": [6.5, 0, 0],
-      "to": [9.5, 2, 5.5],
+      "from": [7, 0, 0],
+      "to": [9, 1.25, 5.5],
       "faces": {
-        "north": { "uv": [6, 0, 9, 2], "texture": "#cable" },
-        "east":  { "uv": [0, 0, 5.5, 2], "texture": "#cable" },
-        "west":  { "uv": [0, 0, 5.5, 2], "texture": "#cable" },
-        "up":    { "uv": [6, 0, 9, 5.5], "texture": "#cable" },
-        "down":  { "uv": [6, 0, 9, 5.5], "texture": "#cable" }
+        "north": { "uv": [7, 0, 9, 1.25], "texture": "#cable" },
+        "east":  { "uv": [0, 0, 5.5, 1.25], "texture": "#cable" },
+        "west":  { "uv": [0, 0, 5.5, 1.25], "texture": "#cable" },
+        "up":    { "uv": [7, 0, 9, 5.5], "texture": "#cable" },
+        "down":  { "uv": [7, 0, 9, 5.5], "texture": "#cable" }
       }
     }
   ]

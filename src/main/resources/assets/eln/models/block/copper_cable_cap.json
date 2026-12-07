@@ -1,0 +1,20 @@
+{
+  "textures": {
+    "cap": "eln:block/copper_cable_cap",
+    "particle": "eln:block/copper_cable_cap"
+  },
+  "elements": [
+    {
+      "from": [6.75, 0, 6.75],
+      "to": [9.25, 1.5, 9.25],
+      "faces": {
+        "north": { "uv": [0, 0, 2.5, 1.5], "texture": "#cap" },
+        "south": { "uv": [0, 0, 2.5, 1.5], "texture": "#cap" },
+        "east":  { "uv": [0, 0, 2.5, 1.5], "texture": "#cap" },
+        "west":  { "uv": [0, 0, 2.5, 1.5], "texture": "#cap" },
+        "up":    { "uv": [0, 0, 2.5, 2.5], "texture": "#cap" },
+        "down":  { "uv": [0, 0, 2.5, 2.5], "texture": "#cap" }
+      }
+    }
+  ]
+}

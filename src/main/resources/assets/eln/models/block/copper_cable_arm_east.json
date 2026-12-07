@@ -1,0 +1,19 @@
+{
+  "textures": {
+    "cable": "eln:block/copper_cable",
+    "particle": "eln:block/copper_cable"
+  },
+  "elements": [
+    {
+      "from": [9, 0, 7],
+      "to": [16, 1.25, 9],
+      "faces": {
+        "north": { "uv": [0, 0, 7, 1.25], "texture": "#cable" },
+        "south": { "uv": [0, 0, 7, 1.25], "texture": "#cable" },
+        "east":  { "uv": [7, 0, 9, 1.25], "texture": "#cable" },
+        "up":    { "uv": [0, 7, 7, 9], "texture": "#cable" },
+        "down":  { "uv": [0, 7, 7, 9], "texture": "#cable" }
+      }
+    }
+  ]
+}

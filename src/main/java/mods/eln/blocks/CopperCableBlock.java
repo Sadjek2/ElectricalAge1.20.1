@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -22,9 +23,17 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Map;
 
 /**
- * 3D Copper Cable block that automatically connects to adjacent ELN electrical blocks.
+ * Surface-mounted 3D Copper Cable block (inspired by ELN 1.7.10 SixNode cables)
+ * that attaches to floor, ceiling, or walls and connects to adjacent ELN blocks.
  */
 public class CopperCableBlock extends BaseEntityBlock implements IElnConnectable {
+    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final DirectionProperty UP_ALIGN = DirectionProperty.create(
+            "up_align",
+            Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST
+    );
+    public static final BooleanProperty TERMINAL = BooleanProperty.create("terminal");
+
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
     public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
     public static final BooleanProperty EAST = BlockStateProperties.EAST;
@@ -41,17 +50,37 @@ public class CopperCableBlock extends BaseEntityBlock implements IElnConnectable
             Direction.DOWN, DOWN
     );
 
-    private static final VoxelShape CORE = Block.box(6.5, 0.0, 6.5, 9.5, 2.0, 9.5);
-    private static final VoxelShape ARM_NORTH = Block.box(6.5, 0.0, 0.0, 9.5, 2.0, 6.5);
-    private static final VoxelShape ARM_SOUTH = Block.box(6.5, 0.0, 9.5, 9.5, 2.0, 16.0);
-    private static final VoxelShape ARM_WEST = Block.box(0.0, 0.0, 6.5, 6.5, 2.0, 9.5);
-    private static final VoxelShape ARM_EAST = Block.box(9.5, 0.0, 6.5, 16.0, 2.0, 9.5);
-    private static final VoxelShape ARM_DOWN = CORE;
-    private static final VoxelShape ARM_UP = Block.box(6.5, 2.0, 6.5, 9.5, 16.0, 9.5);
+    private static final Map<Direction, VoxelShape> CORE_SHAPES = Map.of(
+            Direction.DOWN, Block.box(6.75, 0.0, 6.75, 9.25, 1.5, 9.25),
+            Direction.UP, Block.box(6.75, 14.5, 6.75, 9.25, 16.0, 9.25),
+            Direction.NORTH, Block.box(6.75, 6.75, 0.0, 9.25, 9.25, 1.5),
+            Direction.SOUTH, Block.box(6.75, 6.75, 14.5, 9.25, 9.25, 16.0),
+            Direction.WEST, Block.box(0.0, 6.75, 6.75, 1.5, 9.25, 9.25),
+            Direction.EAST, Block.box(14.5, 6.75, 6.75, 16.0, 9.25, 9.25)
+    );
+
+    private static final Map<Direction, VoxelShape> ARM_SHAPES = Map.of(
+            Direction.NORTH, Block.box(7.0, 0.0, 0.0, 9.0, 1.5, 7.0),
+            Direction.SOUTH, Block.box(7.0, 0.0, 9.0, 9.0, 1.5, 16.0),
+            Direction.WEST, Block.box(0.0, 0.0, 7.0, 7.0, 1.5, 9.0),
+            Direction.EAST, Block.box(9.0, 0.0, 7.0, 16.0, 1.5, 9.0),
+            Direction.UP, Block.box(7.0, 1.25, 7.0, 9.0, 16.0, 9.0),
+            Direction.DOWN, Block.box(7.0, 0.0, 7.0, 9.0, 14.0, 9.0)
+    );
+
+    private static final Map<Direction, VoxelShape> WALL_UP_SHAPES = Map.of(
+            Direction.NORTH, Shapes.or(Block.box(7.0, 0.0, 0.0, 9.0, 1.5, 7.0), Block.box(7.0, 0.0, 0.0, 9.0, 16.0, 1.25)),
+            Direction.SOUTH, Shapes.or(Block.box(7.0, 0.0, 9.0, 9.0, 1.5, 16.0), Block.box(7.0, 0.0, 14.75, 9.0, 16.0, 16.0)),
+            Direction.WEST, Shapes.or(Block.box(0.0, 0.0, 7.0, 7.0, 1.5, 9.0), Block.box(0.0, 0.0, 7.0, 1.25, 16.0, 9.0)),
+            Direction.EAST, Shapes.or(Block.box(9.0, 0.0, 7.0, 16.0, 1.5, 9.0), Block.box(14.75, 0.0, 7.0, 16.0, 16.0, 9.0))
+    );
 
     public CopperCableBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any()
+                .setValue(FACING, Direction.DOWN)
+                .setValue(UP_ALIGN, Direction.DOWN)
+                .setValue(TERMINAL, true)
                 .setValue(NORTH, false)
                 .setValue(SOUTH, false)
                 .setValue(EAST, false)
@@ -62,18 +91,20 @@ public class CopperCableBlock extends BaseEntityBlock implements IElnConnectable
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(NORTH, SOUTH, EAST, WEST, UP, DOWN);
+        builder.add(FACING, UP_ALIGN, TERMINAL, NORTH, SOUTH, EAST, WEST, UP, DOWN);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockGetter level = context.getLevel();
         BlockPos pos = context.getClickedPos();
-        BlockState state = defaultBlockState();
+        Direction attachedFace = context.getClickedFace().getOpposite();
+        BlockState state = defaultBlockState().setValue(FACING, attachedFace);
         for (Direction dir : Direction.values()) {
             state = state.setValue(DIR_TO_PROP.get(dir), canConnectTo(level, pos.relative(dir)));
         }
-        return state;
+        state = state.setValue(UP_ALIGN, computeUpAlign(state, level.getBlockState(pos.above())));
+        return state.setValue(TERMINAL, countConnections(state) <= 1);
     }
 
     @Override
@@ -85,7 +116,33 @@ public class CopperCableBlock extends BaseEntityBlock implements IElnConnectable
             BlockPos pos,
             BlockPos neighborPos
     ) {
-        return state.setValue(DIR_TO_PROP.get(direction), neighborState.getBlock() instanceof IElnConnectable);
+        BlockState updated = state.setValue(DIR_TO_PROP.get(direction), neighborState.getBlock() instanceof IElnConnectable);
+        if (direction == Direction.UP) {
+            updated = updated.setValue(UP_ALIGN, computeUpAlign(updated, neighborState));
+        }
+        return updated.setValue(TERMINAL, countConnections(updated) <= 1);
+    }
+
+    private static Direction computeUpAlign(BlockState state, BlockState aboveState) {
+        if (state.getValue(FACING) == Direction.DOWN
+                && state.getValue(UP)
+                && aboveState.getBlock() instanceof CopperCableBlock) {
+            Direction aboveFacing = aboveState.getValue(FACING);
+            if (aboveFacing.getAxis().isHorizontal()) {
+                return aboveFacing;
+            }
+        }
+        return Direction.DOWN;
+    }
+
+    private static int countConnections(BlockState state) {
+        int count = 0;
+        for (BooleanProperty prop : DIR_TO_PROP.values()) {
+            if (state.getValue(prop)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private static boolean canConnectTo(BlockGetter level, BlockPos pos) {
@@ -94,13 +151,18 @@ public class CopperCableBlock extends BaseEntityBlock implements IElnConnectable
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        VoxelShape shape = CORE;
-        if (state.getValue(NORTH)) shape = Shapes.or(shape, ARM_NORTH);
-        if (state.getValue(SOUTH)) shape = Shapes.or(shape, ARM_SOUTH);
-        if (state.getValue(WEST)) shape = Shapes.or(shape, ARM_WEST);
-        if (state.getValue(EAST)) shape = Shapes.or(shape, ARM_EAST);
-        if (state.getValue(DOWN)) shape = Shapes.or(shape, ARM_DOWN);
-        if (state.getValue(UP)) shape = Shapes.or(shape, ARM_UP);
+        VoxelShape shape = CORE_SHAPES.getOrDefault(state.getValue(FACING), CORE_SHAPES.get(Direction.DOWN));
+        if (state.getValue(FACING) == Direction.DOWN) {
+            for (var entry : DIR_TO_PROP.entrySet()) {
+                if (state.getValue(entry.getValue())) {
+                    if (entry.getKey() == Direction.UP && state.getValue(UP_ALIGN) != Direction.DOWN) {
+                        shape = Shapes.or(shape, WALL_UP_SHAPES.get(state.getValue(UP_ALIGN)));
+                    } else {
+                        shape = Shapes.or(shape, ARM_SHAPES.get(entry.getKey()));
+                    }
+                }
+            }
+        }
         return shape;
     }
 
