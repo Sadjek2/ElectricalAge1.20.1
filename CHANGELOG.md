@@ -23,6 +23,10 @@
   - В [AGENTS.md](AGENTS.md) добавлен раздел «Правила параллельной работы нескольких агентов» (`docs/multi-agent-rules`) для исключения конфликтов по веткам, `ModRegistries.java`, локализации и `sim/`/`node/`.
 
 ### Changed
+- **Оптимизация `CopperCableBlock` и `ModelBakery` (`refactor/copper-cable-baked-model`):**
+  - Количество `BlockState` у [CopperCableBlock.java](src/main/java/mods/eln/blocks/CopperCableBlock.java) сокращено с **307 200** (`14` свойств) до **6** (`FACING`).
+  - Визуальные соединения, углы, вертикальные переходы, переходы пол/стена и терминалы перенесены в [CopperCableVisualState.java](src/main/java/mods/eln/blocks/CopperCableVisualState.java) (`ModelData`), [ElnNodeBlockEntity.java](src/main/java/mods/eln/node/ElnNodeBlockEntity.java) (`getModelData()`) и динамическую модель [CopperCableBakedModel.java](src/main/java/mods/eln/client/model/CopperCableBakedModel.java), собираемую из ограниченного набора предзапечённых частей в [ClientModEvents.java](src/main/java/mods/eln/client/ClientModEvents.java).
+  - [copper_cable.json](src/main/resources/assets/eln/blockstates/copper_cable.json) упрощён до `6` вариантов `facing=*` без `multipart`; добавлены тесты в [CopperCableModelTest.java](src/test/java/mods/eln/blocks/CopperCableModelTest.java).
 - **Очистка после аудита (`chore/audit-cleanup`):**
   - Температурные константы (`ambientTemperatureCelsius`, `minTemperatureCelsius`, `maxTemperatureCelsius`) консолидированы в [PhysicalConstant.java](src/main/java/mods/eln/sim/PhysicalConstant.java), ссылки в [ElnNodeBlockEntity.java](src/main/java/mods/eln/node/ElnNodeBlockEntity.java), [ThermalLoadInitializer.java](src/main/java/mods/eln/sim/ThermalLoadInitializer.java) и [PhysicsParityReferenceTest.java](src/test/java/mods/eln/sim/PhysicsParityReferenceTest.java) переведены на них.
   - В [SwitchBlock.java](src/main/java/mods/eln/blocks/SwitchBlock.java) и [TestTransformerBlock.java](src/main/java/mods/eln/blocks/TestTransformerBlock.java) добавлен вызов `WorldCircuitManager.refreshConnections(...)` при повороте блока (`rotate`).
@@ -44,6 +48,7 @@
 - Удалён устаревший решатель `CircuitNetwork.java` и `CircuitNetworkTest.java` (`fix/simulator-parity-cleanup`), все расчёты и эталонные тесты переведены на боевой `Simulator` + `RootSystem`.
 
 ### Fixed
+- Исправлен `NullPointerException` при запекании `CopperCableBakedModel` (`fix/copper-cable-geometry-loader`): запекание частей перенесено из `ModelEvent.ModifyBakingResult` в `ModelEvent.RegisterGeometryLoaders` (`IGeometryLoader` + `IUnbakedGeometry`, `"loader": "eln:copper_cable"` в [models/block/copper_cable.json](src/main/resources/assets/eln/models/block/copper_cable.json)), чтобы Forge передавал валидный `ModelBaker` и `spriteGetter` активного атласа.
 - Исправлено падение загрузчика `forge:obj` на [test_transformer.obj](src/main/resources/assets/eln/models/block/test_transformer.obj) (`fix/test-transformer-obj-uv`): в 32 гранях подставлен валидный UV-индекс `/1/` вместо пустого `//` (`IndexOutOfBoundsException: -1`), а в [port_obj_model.py](scripts/port_obj_model.py) добавлен автоматический fallback UV `(0.0, 0.0)` для граней формата `v//vn`.
 - Исправлены переходы настенного и напольного кабелей (`fix/cable-wall-floor-transitions`):
   - В [CopperCableBlock.java](src/main/java/mods/eln/blocks/CopperCableBlock.java), [copper_cable.json](src/main/resources/assets/eln/blockstates/copper_cable.json) и [copper_cable_wall_floor.json](src/main/resources/assets/eln/models/block/copper_cable_wall_floor.json) добавлено свойство `FLOOR_TRANSITION`: настенный кабель на уровне пола (`y=0`) теперь опускается по стене к полу (`0..1.25 px`) и стыкуется с напольным кабелем без висящего в воздухе сегмента.
@@ -105,6 +110,7 @@
 - Удалён устаревший решатель `CircuitNetwork.java` и `CircuitNetworkTest.java` (`fix/simulator-parity-cleanup`), все расчёты и эталонные тесты переведены на боевой `Simulator` + `RootSystem`.
 
 ### Fixed
+- Исправлен `NullPointerException` при запекании `CopperCableBakedModel` (`fix/copper-cable-geometry-loader`): запекание частей перенесено из `ModelEvent.ModifyBakingResult` в `ModelEvent.RegisterGeometryLoaders` (`IGeometryLoader` + `IUnbakedGeometry`, `"loader": "eln:copper_cable"` в [models/block/copper_cable.json](src/main/resources/assets/eln/models/block/copper_cable.json)), чтобы Forge передавал валидный `ModelBaker` и `spriteGetter` активного атласа.
 - Исправлено падение загрузчика `forge:obj` на [test_transformer.obj](src/main/resources/assets/eln/models/block/test_transformer.obj) (`fix/test-transformer-obj-uv`): в 32 гранях подставлен валидный UV-индекс `/1/` вместо пустого `//` (`IndexOutOfBoundsException: -1`), а в [port_obj_model.py](scripts/port_obj_model.py) добавлен автоматический fallback UV `(0.0, 0.0)` для граней формата `v//vn`.
 - Исправлены переходы настенного и напольного кабелей (`fix/cable-wall-floor-transitions`):
   - В [CopperCableBlock.java](src/main/java/mods/eln/blocks/CopperCableBlock.java), [copper_cable.json](src/main/resources/assets/eln/blockstates/copper_cable.json) и [copper_cable_wall_floor.json](src/main/resources/assets/eln/models/block/copper_cable_wall_floor.json) добавлено свойство `FLOOR_TRANSITION`: настенный кабель на уровне пола (`y=0`) теперь опускается по стене к полу (`0..1.25 px`) и стыкуется с напольным кабелем без висящего в воздухе сегмента.

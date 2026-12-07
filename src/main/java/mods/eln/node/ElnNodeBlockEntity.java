@@ -1,5 +1,7 @@
 package mods.eln.node;
 
+import mods.eln.blocks.CopperCableBlock;
+import mods.eln.blocks.CopperCableVisualState;
 import mods.eln.blocks.DcGeneratorBlock;
 import mods.eln.blocks.FuelGeneratorBlock;
 import mods.eln.blocks.LampBlock;
@@ -38,6 +40,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.client.model.data.ModelData;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -695,6 +699,17 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider, IEl
             return oldState.getValue(TestTransformerBlock.FACING) != newState.getValue(TestTransformerBlock.FACING);
         }
         return false;
+    }
+
+    @Override
+    public @NotNull ModelData getModelData() {
+        if (level != null && getBlockState().getBlock() instanceof CopperCableBlock) {
+            return ModelData.builder()
+                    .with(CopperCableVisualState.MODEL_PROPERTY,
+                            CopperCableVisualState.compute(level, worldPosition, getBlockState()))
+                    .build();
+        }
+        return super.getModelData();
     }
 
     @Override
