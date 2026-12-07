@@ -1,6 +1,10 @@
 {
-  "variants": {
-    "closed=false": { "model": "eln:block/switch_open" },
-    "closed=true":  { "model": "eln:block/switch_closed" }
-  }
+  "multipart": [
+    { "when": { "closed": "false" }, "apply": { "model": "eln:block/switch_open" } },
+    { "when": { "closed": "true" },  "apply": { "model": "eln:block/switch_closed" } },
+    { "when": { "north": "true" },   "apply": { "model": "eln:block/copper_cable_stub" } },
+    { "when": { "south": "true" },   "apply": { "model": "eln:block/copper_cable_stub", "y": 180 } },
+    { "when": { "east": "true" },    "apply": { "model": "eln:block/copper_cable_stub", "y": 90 } },
+    { "when": { "west": "true" },    "apply": { "model": "eln:block/copper_cable_stub", "y": 270 } }
+  ]
 }

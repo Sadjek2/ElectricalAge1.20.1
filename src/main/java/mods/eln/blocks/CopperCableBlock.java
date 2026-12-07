@@ -41,13 +41,13 @@ public class CopperCableBlock extends BaseEntityBlock implements IElnConnectable
             Direction.DOWN, DOWN
     );
 
-    private static final VoxelShape CORE = Block.box(5.0, 5.0, 5.0, 11.0, 11.0, 11.0);
-    private static final VoxelShape ARM_NORTH = Block.box(5.0, 5.0, 0.0, 11.0, 11.0, 5.0);
-    private static final VoxelShape ARM_SOUTH = Block.box(5.0, 5.0, 11.0, 11.0, 11.0, 16.0);
-    private static final VoxelShape ARM_WEST = Block.box(0.0, 5.0, 5.0, 5.0, 11.0, 11.0);
-    private static final VoxelShape ARM_EAST = Block.box(11.0, 5.0, 5.0, 16.0, 11.0, 11.0);
-    private static final VoxelShape ARM_DOWN = Block.box(5.0, 0.0, 5.0, 11.0, 5.0, 11.0);
-    private static final VoxelShape ARM_UP = Block.box(5.0, 11.0, 5.0, 11.0, 16.0, 11.0);
+    private static final VoxelShape CORE = Block.box(6.5, 0.0, 6.5, 9.5, 2.0, 9.5);
+    private static final VoxelShape ARM_NORTH = Block.box(6.5, 0.0, 0.0, 9.5, 2.0, 6.5);
+    private static final VoxelShape ARM_SOUTH = Block.box(6.5, 0.0, 9.5, 9.5, 2.0, 16.0);
+    private static final VoxelShape ARM_WEST = Block.box(0.0, 0.0, 6.5, 6.5, 2.0, 9.5);
+    private static final VoxelShape ARM_EAST = Block.box(9.5, 0.0, 6.5, 16.0, 2.0, 9.5);
+    private static final VoxelShape ARM_DOWN = CORE;
+    private static final VoxelShape ARM_UP = Block.box(6.5, 2.0, 6.5, 9.5, 16.0, 9.5);
 
     public CopperCableBlock(Properties properties) {
         super(properties);

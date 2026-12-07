@@ -1,6 +1,10 @@
 {
-  "variants": {
-    "lit=false": { "model": "eln:block/lamp_off" },
-    "lit=true":  { "model": "eln:block/lamp_on" }
-  }
+  "multipart": [
+    { "when": { "lit": "false" },   "apply": { "model": "eln:block/lamp_off" } },
+    { "when": { "lit": "true" },    "apply": { "model": "eln:block/lamp_on" } },
+    { "when": { "north": "true" },  "apply": { "model": "eln:block/copper_cable_stub" } },
+    { "when": { "south": "true" },  "apply": { "model": "eln:block/copper_cable_stub", "y": 180 } },
+    { "when": { "east": "true" },   "apply": { "model": "eln:block/copper_cable_stub", "y": 90 } },
+    { "when": { "west": "true" },   "apply": { "model": "eln:block/copper_cable_stub", "y": 270 } }
+  ]
 }

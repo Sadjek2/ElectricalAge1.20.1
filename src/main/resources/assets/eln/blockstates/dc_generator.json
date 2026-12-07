@@ -1,6 +1,10 @@
 {
-  "variants": {
-    "powered=false": { "model": "eln:block/dc_generator_off" },
-    "powered=true":  { "model": "eln:block/dc_generator_on" }
-  }
+  "multipart": [
+    { "when": { "powered": "false" }, "apply": { "model": "eln:block/dc_generator_off" } },
+    { "when": { "powered": "true" },  "apply": { "model": "eln:block/dc_generator_on" } },
+    { "when": { "north": "true" },    "apply": { "model": "eln:block/copper_cable_stub" } },
+    { "when": { "south": "true" },    "apply": { "model": "eln:block/copper_cable_stub", "y": 180 } },
+    { "when": { "east": "true" },     "apply": { "model": "eln:block/copper_cable_stub", "y": 90 } },
+    { "when": { "west": "true" },     "apply": { "model": "eln:block/copper_cable_stub", "y": 270 } }
+  ]
 }

@@ -19,6 +19,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -52,9 +53,11 @@ public class FuelGeneratorBlock extends BaseEntityBlock implements IElnConnectab
     public FuelGeneratorBlock(FuelGeneratorLogic.Tier tier, Properties properties) {
         super(properties);
         this.tier = tier;
-        this.registerDefaultState(this.stateDefinition.any()
-                .setValue(FACING, Direction.NORTH)
-                .setValue(POWERED, false));
+        this.registerDefaultState(IElnConnectable.defaultHorizontalConnections(
+                this.stateDefinition.any()
+                        .setValue(FACING, Direction.NORTH)
+                        .setValue(POWERED, false)
+        ));
     }
 
     public FuelGeneratorLogic.Tier getTier() {
@@ -64,13 +67,30 @@ public class FuelGeneratorBlock extends BaseEntityBlock implements IElnConnectab
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, POWERED);
+        IElnConnectable.addHorizontalConnectionProperties(builder);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState()
-                .setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(POWERED, false);
+        return IElnConnectable.withHorizontalConnections(
+                this.defaultBlockState()
+                        .setValue(FACING, context.getHorizontalDirection().getOpposite())
+                        .setValue(POWERED, false),
+                context.getLevel(),
+                context.getClickedPos()
+        );
+    }
+
+    @Override
+    public BlockState updateShape(
+            BlockState state,
+            Direction direction,
+            BlockState neighborState,
+            LevelAccessor level,
+            BlockPos pos,
+            BlockPos neighborPos
+    ) {
+        return IElnConnectable.updateHorizontalConnection(state, direction, neighborState);
     }
 
     @Override
