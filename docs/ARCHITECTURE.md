@@ -32,7 +32,7 @@
 |---|---|---|
 | `sim/` (`mna/`, `process/`, `Simulator`, `ElectricalLoad`, `ThermalLoad`) | Решатель цепей MNA, тепловая физика, процессы | `sim/` — чистое Java 17 ядро (без Minecraft API), покрытое JUnit 5 |
 | `solver/` (`Equation` и др.) | Парсер и вычислитель математических выражений | `solver/` — чистый Java 17 модуль без Minecraft API |
-| `node/` (`NodeBase`, `SixNode`, `TransparentNode`, `SimpleNode`, `GridNode`) | Базовая абстракция узлов в мире (6-сторонние настенные, прозрачные, блочные, ЛЭП) | `node/` + `blocks/` + `blockentities/` — интеграция с `Level`, `BlockEntity`, `VoxelShape`, `BlockState` |
+| `node/` (`NodeBase`, `SixNode`, `TransparentNode`, `SimpleNode`, `GridNode`) | Базовая абстракция узлов в мире (6-сторонние настенные, прозрачные, блочные, ЛЭП) | `node/` + `blocks/` — постоянный `Simulator` (`RootSystem`) на каждый `ServerLevel` в `WorldCircuitManager` через контракт `IElnElectricalNode` (развязка от `ElnNodeBlockEntity`/`ElnNodeKind`), визуальные стыки через `IElnConnectable` |
 | `sixnode/` (241 файл), `transparentnode/` (124 файла), `simplenode/` (16 файлов) | Конкретные устройства, кабели, реле, генераторы, лампы, машины | Модульные пакеты устройств (`blocks/`, `blockentities/`) с поэтапным вертикальным переносом |
 | `mechanical/` (`Clutch`, `ShaftNetwork`) | Механическая передача и крутящий момент | `mechanical/` — расчёт сети валов + `BlockEntity` |
 | `item/` | Инструменты (мультиметр, гаечный ключ, осциллограф), компоненты, электроинструмент | `items/` — `Item`, Forge Energy / внутренняя энергия в `ItemStack` |

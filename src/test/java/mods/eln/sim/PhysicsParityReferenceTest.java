@@ -3,6 +3,12 @@ package mods.eln.sim;
 import mods.eln.sim.destruct.IDestructible;
 import mods.eln.sim.destruct.ThermalWatchdog;
 import mods.eln.sim.destruct.VoltageWatchdog;
+import mods.eln.sim.heater.ElectricalLoadHeatThermalLoad;
+import mods.eln.sim.mna.component.Capacitor;
+import mods.eln.sim.mna.component.PowerSource;
+import mods.eln.sim.mna.component.Resistor;
+import mods.eln.sim.mna.component.ResistorSwitch;
+import mods.eln.sim.mna.component.VoltageSource;
 import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -11,122 +17,164 @@ import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * 8 mandatory 1.7.10 -> 1.20.1 physics parity reference tests from {@code docs/PHYSICS_RULES.md}.
+ * 8 mandatory 1.7.10 -> 1.20.1 physics parity reference tests from {@code docs/PHYSICS_RULES.md},
+ * executed directly on the production {@link Simulator} + {@code RootSystem} MNA solver.
  */
 class PhysicsParityReferenceTest {
     private static final double DT = 0.05;
     private static final double CABLE_RS = ThermalLoadInitializer.cableSeriesResistance(1000.0, 50.0, 0.01);
     private static final double CABLE_CONN_R = CABLE_RS + CABLE_RS; // 0.025 Ohm
 
+    private static Simulator newSimulator() {
+        Simulator sim = new Simulator(DT, DT, 1, DT);
+        sim.init();
+        return sim;
+    }
+
+    private static ElectricalLoad addCableLoad(Simulator sim) {
+        ElectricalLoad load = new ElectricalLoad();
+        load.setSerialResistance(CABLE_RS);
+        sim.addElectricalLoad(load);
+        return load;
+    }
+
+    private static ThermalLoad addCableThermal(Simulator sim, ElectricalLoad eLoad, ThermalLoadInitializer.ThermalParams params) {
+        ThermalLoad th = new ThermalLoad(
+                0.0,
+                1.0 / params.coolingFactor(),
+                1.0 / params.thermalConductance(),
+                params.thermalMass()
+        );
+        th.setAsSlow();
+        sim.addThermalLoad(th);
+        ElectricalLoadHeatThermalLoad heater = new ElectricalLoadHeatThermalLoad(eLoad, th);
+        heater.limitTemperatureRate(params.maxSelfHeatingRateCPerSec());
+        sim.addThermalSlowProcess(heater);
+        return th;
+    }
+
     @Test
     void scenario1SingleCableAndLamp() {
-        // Node 0: 50V ideal-ish source (R_int=0.0125), Node 1: cable (R_s=0.0125), Node 2: 25 Ohm lamp
-        CircuitNetwork net = new CircuitNetwork(3);
-        net.addVoltageSource(0, 50.0, CABLE_RS);
-        net.addResistor(0, 1, CABLE_CONN_R);
-        net.addResistor(1, 2, CABLE_CONN_R);
-        net.addLoadToGround(2, 25.0);
+        Simulator sim = newSimulator();
+        ElectricalLoad src = addCableLoad(sim);
+        ElectricalLoad cable = addCableLoad(sim);
+        cable.setCanBeSimplifiedByLine(true);
+        ElectricalLoad lamp = addCableLoad(sim);
 
-        CircuitNetwork.NodeResult[] res = net.solve();
-        double expectedI = 50.0 / (CABLE_RS + CABLE_CONN_R + CABLE_CONN_R + 25.0);
-        assertEquals(expectedI, res[2].current(), 1e-4);
-        assertEquals(expectedI * 25.0, res[2].voltage(), 1e-3);
-        assertEquals(expectedI * expectedI * 25.0, res[2].power(), 1e-3);
-        // Cable node 1 sees Joule losses I^2 * R_conn = 0.025 * I^2
-        assertEquals(expectedI * expectedI * CABLE_CONN_R, res[1].power(), 1e-3);
+        sim.addElectricalComponent(new VoltageSource("src", src, null).setVoltage(50.0));
+        sim.addElectricalComponent(new ElectricalConnection(src, cable));
+        sim.addElectricalComponent(new ElectricalConnection(cable, lamp));
+        Resistor lampRes = new Resistor(lamp, null).setResistance(25.0);
+        sim.addElectricalComponent(lampRes);
+
+        ThermalLoad cableTh = addCableThermal(sim, cable, ThermalLoadInitializer.lv50VCableThermal());
+        sim.step();
+
+        double expectedI = 50.0 / (CABLE_CONN_R + CABLE_CONN_R + 25.0);
+        assertEquals(expectedI, lamp.getCurrent(), 1e-4);
+        assertEquals(expectedI * 25.0, lamp.getVoltage(), 1e-3);
+        assertEquals(expectedI * expectedI * 25.0, lampRes.getPower(), 1e-3);
+        // Cable heats by 2 * I^2 * R_s = 0.025 * I^2
+        assertEquals(expectedI * expectedI * CABLE_CONN_R, cableTh.Pc, 1e-3);
     }
 
     @Test
     void scenario2FiveCableChainVoltageDropAndThermalTrajectory() {
-        ThermalLoadInitializer.ThermalParams cableTh = ThermalLoadInitializer.lv50VCableThermal();
-        // Node 0: 50V source -> Nodes 1..5: 5 cables -> Node 5 has 5 Ohm load (~10A)
-        CircuitNetwork net = new CircuitNetwork(6);
-        net.addVoltageSource(0, 50.0, 0.0125);
-        for (int i = 0; i < 5; i++) {
-            net.addResistor(i, i + 1, CABLE_CONN_R);
-        }
-        net.addLoadToGround(5, 5.0);
-        CircuitNetwork.NodeResult[] res = net.solve();
+        ThermalLoadInitializer.ThermalParams cableThParams = ThermalLoadInitializer.lv50VCableThermal();
+        Simulator sim = newSimulator();
+        ElectricalLoad src = addCableLoad(sim);
+        sim.addElectricalComponent(new VoltageSource("src", src, null).setVoltage(50.0));
 
-        // Monotonic voltage drop along the chain
+        ElectricalLoad[] cables = new ElectricalLoad[5];
+        ThermalLoad[] thermals = new ThermalLoad[5];
         for (int i = 0; i < 5; i++) {
-            assertTrue(res[i].voltage() > res[i + 1].voltage(), "Voltage must drop at node " + (i + 1));
-        }
-
-        double[] temps = new double[5];
-        for (int i = 0; i < 5; i++) {
-            temps[i] = ThermalModel.AMBIENT_TEMP_C;
-        }
-
-        // Simulate 40 ticks (2.0s) of thermal trajectory with conduction
-        for (int tick = 0; tick < 40; tick++) {
-            double[] prev = temps.clone();
-            for (int i = 0; i < 5; i++) {
-                double gSum = 0.0;
-                double wSum = 0.0;
-                double gPair = cableTh.thermalConductance() / 2.0;
-                if (i > 0) {
-                    gSum += gPair;
-                    wSum += gPair * prev[i - 1];
-                }
-                if (i < 4) {
-                    gSum += gPair;
-                    wSum += gPair * prev[i + 1];
-                }
-                temps[i] = ThermalModel.stepWithConduction(
-                        prev[i],
-                        res[i + 1].power(),
-                        cableTh.coolingFactor(),
-                        cableTh.thermalMass(),
-                        gSum,
-                        wSum,
-                        cableTh.maxSelfHeatingRateCPerSec(),
-                        DT
-                );
+            cables[i] = addCableLoad(sim);
+            cables[i].setCanBeSimplifiedByLine(true);
+            thermals[i] = addCableThermal(sim, cables[i], cableThParams);
+            if (i == 0) {
+                sim.addElectricalComponent(new ElectricalConnection(src, cables[0]));
+            } else {
+                sim.addElectricalComponent(new ElectricalConnection(cables[i - 1], cables[i]));
+                sim.addThermalConnection(new ThermalConnection(thermals[i - 1], thermals[i]));
             }
         }
+        sim.addElectricalComponent(new Resistor(cables[4], null).setResistance(5.0));
+
+        // Simulate 40 ticks (2.0s) of electrical + conductive thermal trajectory
+        for (int tick = 0; tick < 40; tick++) {
+            sim.step();
+        }
+
+        // Monotonic voltage drop along the chain
+        assertTrue(src.getVoltage() > cables[0].getVoltage());
+        for (int i = 0; i < 4; i++) {
+            assertTrue(cables[i].getVoltage() > cables[i + 1].getVoltage(), "Voltage must drop at cable " + (i + 1));
+        }
+
         for (int i = 0; i < 5; i++) {
-            assertTrue(temps[i] > ThermalModel.AMBIENT_TEMP_C, "Cable " + i + " should heat up");
-            assertTrue(temps[i] < 150.0, "10A on 20A cable should stay well below 150C");
+            double absTemp = PhysicalConstant.ambientTemperatureCelsius + thermals[i].getTemperature();
+            assertTrue(absTemp > PhysicalConstant.ambientTemperatureCelsius, "Cable " + i + " should heat up");
+            assertTrue(absTemp < 150.0, "10A on 20A cable should stay well below 150C");
         }
     }
 
     @Test
     void scenario3ThreeBranchLoadDistribution() {
-        // Node 0: 50V source -> Node 1: junction -> Branches to Node 2 (10 Ohm), Node 3 (25 Ohm), Node 4 (50 Ohm)
-        CircuitNetwork net = new CircuitNetwork(5);
-        net.addVoltageSource(0, 50.0, 0.0125);
-        net.addResistor(0, 1, CABLE_CONN_R);
-        net.addResistor(1, 2, CABLE_CONN_R);
-        net.addResistor(1, 3, CABLE_CONN_R);
-        net.addResistor(1, 4, CABLE_CONN_R);
-        net.addLoadToGround(2, 10.0);
-        net.addLoadToGround(3, 25.0);
-        net.addLoadToGround(4, 50.0);
+        Simulator sim = newSimulator();
+        ElectricalLoad src = addCableLoad(sim);
+        ElectricalLoad junction = addCableLoad(sim);
+        ElectricalLoad b1 = addCableLoad(sim);
+        ElectricalLoad b2 = addCableLoad(sim);
+        ElectricalLoad b3 = addCableLoad(sim);
 
-        CircuitNetwork.NodeResult[] res = net.solve();
-        double iSum = res[2].current() + res[3].current() + res[4].current();
-        assertEquals(res[0].current(), iSum, 1e-3);
-        assertTrue(res[2].current() > res[3].current());
-        assertTrue(res[3].current() > res[4].current());
+        VoltageSource vs = new VoltageSource("src", src, null).setVoltage(50.0);
+        sim.addElectricalComponent(vs);
+        sim.addElectricalComponent(new ElectricalConnection(src, junction));
+        sim.addElectricalComponent(new ElectricalConnection(junction, b1));
+        sim.addElectricalComponent(new ElectricalConnection(junction, b2));
+        sim.addElectricalComponent(new ElectricalConnection(junction, b3));
+        sim.addElectricalComponent(new Resistor(b1, null).setResistance(10.0));
+        sim.addElectricalComponent(new Resistor(b2, null).setResistance(25.0));
+        sim.addElectricalComponent(new Resistor(b3, null).setResistance(50.0));
+
+        sim.step();
+
+        double iSum = b1.getCurrent() + b2.getCurrent() + b3.getCurrent();
+        assertEquals(Math.abs(vs.getCurrent()), iSum, 1e-3);
+        assertTrue(b1.getCurrent() > b2.getCurrent());
+        assertTrue(b2.getCurrent() > b3.getCurrent());
     }
 
     @Test
     void scenario4TwoPowerSourceGeneratorsSharingLoad() {
-        // Two 50V/1200W FuelGenerator PowerSources connected to a shared 1.5 Ohm load (P ~ 1666W > 1200W)
-        CircuitNetwork net = new CircuitNetwork(3);
-        net.addPowerSource(0, 1200.0, 62.5, 0.25, 96.0);
-        net.addPowerSource(2, 1200.0, 62.5, 0.25, 96.0);
-        net.addResistor(0, 1, CABLE_CONN_R);
-        net.addResistor(2, 1, CABLE_CONN_R);
-        net.addLoadToGround(1, 1.5);
+        Simulator sim = newSimulator();
+        ElectricalLoad genA = addCableLoad(sim);
+        ElectricalLoad genB = addCableLoad(sim);
+        ElectricalLoad sharedLoad = addCableLoad(sim);
 
-        CircuitNetwork.NodeResult[] res = net.solve();
-        // Symmetric generators should share voltage and power equally
-        assertEquals(res[0].voltage(), res[2].voltage(), 1e-2);
-        assertEquals(res[0].power(), res[2].power(), 1.0);
-        assertTrue(res[1].power() > 1200.0, "Combined generators should deliver > 1200W");
-        assertTrue(res[1].power() <= 2400.0, "Combined generators should not exceed 2400W");
+        PowerSource psA = new PowerSource("genA", genA);
+        psA.setPower(1200.0);
+        psA.setMaximums(62.5, 96.0);
+        PowerSource psB = new PowerSource("genB", genB);
+        psB.setPower(1200.0);
+        psB.setMaximums(62.5, 96.0);
+
+        sim.addElectricalComponent(psA);
+        sim.addElectricalComponent(psB);
+        sim.addElectricalComponent(new ElectricalConnection(genA, sharedLoad));
+        sim.addElectricalComponent(new ElectricalConnection(genB, sharedLoad));
+        Resistor loadRes = new Resistor(sharedLoad, null).setResistance(1.5);
+        sim.addElectricalComponent(loadRes);
+
+        for (int i = 0; i < 60; i++) {
+            sim.step();
+        }
+
+        // Parallel PowerSources converge toward ~60V on 1.5 Ohm load and share > 1200W
+        assertEquals(genA.getVoltage(), genB.getVoltage(), 2.0);
+        assertTrue(psA.getEffectivePower() > 0.0 && psB.getEffectivePower() > 0.0);
+        assertTrue(loadRes.getPower() > 1200.0, "Combined generators should deliver > 1200W");
+        assertTrue(loadRes.getPower() <= 2400.0, "Combined generators should not exceed 2400W");
     }
 
     @Test
@@ -135,19 +183,24 @@ class PhysicsParityReferenceTest {
         gen.setTankLevel(1.0);
         gen.toggle();
 
-        // Near-short-circuit load (0.1 Ohm) -> voltage sags below 0.5 * 62.5 = 31.25V
-        CircuitNetwork net = new CircuitNetwork(2);
-        net.addPowerSource(0, gen.getTargetPower(), gen.getTier().maxVoltage, gen.getTier().internalResistance, gen.getMaxCurrent());
-        net.addResistor(0, 1, CABLE_CONN_R);
-        net.addLoadToGround(1, 0.1);
-        CircuitNetwork.NodeResult[] res = net.solve();
+        Simulator sim = newSimulator();
+        ElectricalLoad genLoad = addCableLoad(sim);
+        ElectricalLoad shortLoad = addCableLoad(sim);
 
-        assertTrue(res[0].voltage() < 31.25, "Short circuit must sag voltage below bailout threshold");
-        assertTrue(res[0].current() > 40.0, "Short circuit must produce high peak current");
+        PowerSource ps = new PowerSource("fuel_gen", genLoad);
+        ps.setPower(gen.getTargetPower());
+        ps.setMaximums(gen.getTier().maxVoltage, gen.getMaxCurrent());
+        sim.addElectricalComponent(ps);
+        sim.addElectricalComponent(new ElectricalConnection(genLoad, shortLoad));
+        sim.addElectricalComponent(new Resistor(shortLoad, null).setResistance(0.1));
+
+        sim.step();
+        assertTrue(genLoad.getVoltage() < 31.25, "Short circuit must sag voltage below bailout threshold");
+        assertTrue(Math.abs(ps.getCurrent()) > 40.0, "Short circuit must produce high peak current");
 
         int tripTick = -1;
         for (int tick = 1; tick <= 30; tick++) {
-            gen.tick(DT, res[0].power(), res[0].voltage());
+            gen.tick(DT, ps.getEffectivePower(), genLoad.getVoltage());
             if (!gen.isRunning()) {
                 tripTick = tick;
                 break;
@@ -193,26 +246,33 @@ class PhysicsParityReferenceTest {
 
     @Test
     void scenario7ThermalOverloadCurveAndExplosionTick() {
-        ThermalLoadInitializer.ThermalParams cableTh = ThermalLoadInitializer.lv50VCableThermal();
-        AtomicReference<Double> temp = new AtomicReference<>(ThermalModel.AMBIENT_TEMP_C);
+        ThermalLoadInitializer.ThermalParams cableThParams = ThermalLoadInitializer.lv50VCableThermal();
+        Simulator sim = newSimulator();
+        ElectricalLoad src = addCableLoad(sim);
+        ElectricalLoad cable = addCableLoad(sim);
+        sim.addElectricalComponent(new VoltageSource("src", src, null).setVoltage(50.0));
+        sim.addElectricalComponent(new ElectricalConnection(src, cable));
+        // Current ~ 77.5A -> cable heating ~ 0.025 * 77.5^2 = 150W
+        double loadR = (50.0 / 77.4596669) - CABLE_CONN_R;
+        sim.addElectricalComponent(new Resistor(cable, null).setResistance(loadR));
+
+        ThermalLoad cableTh = addCableThermal(sim, cable, cableThParams);
         AtomicBoolean exploded = new AtomicBoolean(false);
-
-        ThermalWatchdog watchdog = new ThermalWatchdog(temp::get, () -> 1.0)
-                .setMaximumTemperature(cableTh.maxTemperatureC()); // 150.0 C
+        ThermalWatchdog watchdog = new ThermalWatchdog(
+                () -> PhysicalConstant.ambientTemperatureCelsius + cableTh.getTemperature(),
+                () -> 1.0
+        ).setTemperatureLimits(cableThParams.maxTemperatureC(), -80.0, 130.0);
         watchdog.setDestroys(destructible(() -> exploded.set(true)));
+        sim.addSlowProcess(watchdog::process);
 
-        // Severe overload: 150W in a single cable
         int explodeTick = -1;
-        double prevTemp = temp.get();
+        double prevTemp = PhysicalConstant.ambientTemperatureCelsius + cableTh.getTemperature();
         for (int tick = 1; tick <= 400; tick++) {
-            double nextTemp = ThermalModel.stepWithConduction(
-                    prevTemp, 150.0, cableTh.coolingFactor(), cableTh.thermalMass(),
-                    0.0, 0.0, cableTh.maxSelfHeatingRateCPerSec(), DT
-            );
+            sim.step();
+            double nextTemp = PhysicalConstant.ambientTemperatureCelsius + cableTh.getTemperature();
             assertTrue(nextTemp >= prevTemp, "Temperature curve must rise monotonically under 150W overload");
-            temp.set(nextTemp);
             prevTemp = nextTemp;
-            if (watchdog.process(DT)) {
+            if (exploded.get()) {
                 explodeTick = tick;
                 break;
             }
@@ -223,25 +283,148 @@ class PhysicsParityReferenceTest {
 
     @Test
     void scenario8CircuitRecalculationOnOpenSwitch() {
-        // Closed switch: node 0 (50V) -> node 1 (switch) -> node 2 (25 Ohm lamp)
-        CircuitNetwork closed = new CircuitNetwork(3);
-        closed.addVoltageSource(0, 50.0, 0.0125);
-        closed.addResistor(0, 1, CABLE_CONN_R);
-        closed.addResistor(1, 2, CABLE_CONN_R);
-        closed.addLoadToGround(2, 25.0);
-        CircuitNetwork.NodeResult[] closedRes = closed.solve();
-        assertTrue(closedRes[2].voltage() > 49.0);
-        assertTrue(closedRes[2].current() > 1.9);
+        Simulator sim = newSimulator();
+        ElectricalLoad src = addCableLoad(sim);
+        ElectricalLoad swA = addCableLoad(sim);
+        ElectricalLoad swB = addCableLoad(sim);
+        ElectricalLoad lamp = addCableLoad(sim);
 
-        // Open switch: node 2 is disconnected from node 0
-        CircuitNetwork open = new CircuitNetwork(3);
-        open.addVoltageSource(0, 50.0, 0.0125);
-        open.addLoadToGround(2, 25.0);
-        CircuitNetwork.NodeResult[] openRes = open.solve();
-        assertEquals(50.0, openRes[0].voltage(), 1e-4);
-        assertEquals(0.0, openRes[0].current(), 1e-4);
-        assertEquals(0.0, openRes[2].voltage(), 1e-4);
-        assertEquals(0.0, openRes[2].current(), 1e-4);
+        VoltageSource vs = new VoltageSource("src", src, null).setVoltage(50.0);
+        ResistorSwitch sw = new ResistorSwitch("switch", swA, swB);
+        sw.setResistance(CABLE_RS);
+        sw.setState(true);
+
+        sim.addElectricalComponent(vs);
+        sim.addElectricalComponent(new ElectricalConnection(src, swA));
+        sim.addElectricalComponent(sw);
+        sim.addElectricalComponent(new ElectricalConnection(swB, lamp));
+        sim.addElectricalComponent(new Resistor(lamp, null).setResistance(25.0));
+
+        // Closed switch
+        sim.step();
+        assertTrue(lamp.getVoltage() > 49.0);
+        assertTrue(lamp.getCurrent() > 1.9);
+
+        // Open switch -> lamp is disconnected from source
+        sw.setState(false);
+        sim.step();
+        assertEquals(50.0, src.getVoltage(), 1e-4);
+        assertEquals(0.0, Math.abs(vs.getCurrent()), 1e-4);
+        assertEquals(0.0, lamp.getVoltage(), 1e-4);
+        assertEquals(0.0, lamp.getCurrent(), 1e-4);
+    }
+
+    @Test
+    void scenario9TimeSeriesVoltageCurrentThermalAndWatchdogTickParity() {
+        ThermalLoadInitializer.ThermalParams cableThParams = ThermalLoadInitializer.lv50VCableThermal();
+        Simulator sim = newSimulator();
+        ElectricalLoad src = addCableLoad(sim);
+        ElectricalLoad cable = addCableLoad(sim);
+        ElectricalLoad capNode = addCableLoad(sim);
+
+        sim.addElectricalComponent(new VoltageSource("src", src, null).setVoltage(50.0));
+        sim.addElectricalComponent(new ElectricalConnection(src, cable));
+        sim.addElectricalComponent(new ElectricalConnection(cable, capNode));
+        Capacitor cap = new Capacitor(capNode, null);
+        cap.setCoulombs(0.1);
+        sim.addElectricalComponent(cap);
+        Resistor load = new Resistor(capNode, null).setResistance(5.0);
+        sim.addElectricalComponent(load);
+
+        ThermalLoad cableTh = addCableThermal(sim, cable, cableThParams);
+
+        double rSeries = CABLE_CONN_R + CABLE_CONN_R; // 0.05 Ohm
+        double rLoad = 5.0;
+        double c = 0.1;
+        double expectedCapV = 0.0;
+        double expectedRelTemp = 0.0;
+        double rp = 1.0 / cableThParams.coolingFactor();
+        double cTh = cableThParams.thermalMass();
+
+        // Verify U(t), I(t), T(t) at every tick against discrete Backward-Euler MNA & Thermal equations
+        // Note: on tick 1 after init(), Simulator executes MNA at t=0.0 and t=0.05 (2 MNA steps), then 1 step/tick.
+        for (int tick = 1; tick <= 40; tick++) {
+            sim.step();
+
+            int mnaSteps = (tick == 1) ? 2 : 1;
+            for (int s = 0; s < mnaSteps; s++) {
+                expectedCapV = (50.0 / rSeries + (c / DT) * expectedCapV) / (1.0 / rSeries + 1.0 / rLoad + c / DT);
+            }
+            double expectedI = (50.0 - expectedCapV) / rSeries;
+            double expectedHeatPower = 2.0 * expectedI * expectedI * CABLE_RS;
+            expectedRelTemp += (expectedHeatPower - expectedRelTemp / rp) * DT / cTh;
+
+            assertEquals(expectedCapV, capNode.getVoltage(), 1e-4, "U(t) mismatch at tick " + tick);
+            assertEquals(expectedI, cable.getCurrent(), 1e-3, "I(t) mismatch at tick " + tick);
+            assertEquals(expectedRelTemp, cableTh.getTemperature(), 1e-3, "T(t) mismatch at tick " + tick);
+        }
+
+        // Exact Watchdog trip tick verification: 200V on 50V rating (timeoutReset=12.5, overflow=135 -> 2 ticks after joker)
+        AtomicBoolean tripped = new AtomicBoolean(false);
+        VoltageWatchdog vWd = new VoltageWatchdog(() -> 200.0, () -> 1.0).setNominalVoltage(50.0);
+        vWd.setDestroys(destructible(() -> tripped.set(true)));
+        int tripTick = -1;
+        for (int tick = 1; tick <= 5; tick++) {
+            if (vWd.process(DT)) {
+                tripTick = tick;
+                break;
+            }
+        }
+        assertEquals(3, tripTick, "VoltageWatchdog must trip on exact tick 3 (1 joker + 2 overflow ticks)");
+    }
+
+    @Test
+    void scenario10ChunkUnloadAndReloadPreservesCapacitorThermalAndLampState() {
+        ThermalLoadInitializer.ThermalParams cableThParams = ThermalLoadInitializer.lv50VCableThermal();
+
+        // Phase 1: Run circuit before chunk unload
+        Simulator simBefore = newSimulator();
+        ElectricalLoad src1 = addCableLoad(simBefore);
+        ElectricalLoad cable1 = addCableLoad(simBefore);
+        ElectricalLoad cap1 = addCableLoad(simBefore);
+        simBefore.addElectricalComponent(new VoltageSource("src", src1, null).setVoltage(50.0));
+        simBefore.addElectricalComponent(new ElectricalConnection(src1, cable1));
+        simBefore.addElectricalComponent(new ElectricalConnection(cable1, cap1));
+        Capacitor c1 = new Capacitor(cap1, null);
+        c1.setCoulombs(0.1);
+        simBefore.addElectricalComponent(c1);
+        simBefore.addElectricalComponent(new Resistor(cap1, null).setResistance(10.0));
+        ThermalLoad th1 = addCableThermal(simBefore, cable1, cableThParams);
+
+        double lampLife = 1.0;
+        for (int tick = 0; tick < 20; tick++) {
+            simBefore.step();
+            lampLife = LampPhysics.stepLife(lampLife, cap1.getVoltage(), 50.0, LampPhysics.DEFAULT_NOMINAL_LIFE_SECONDS, DT);
+        }
+
+        // Snapshot NBT-equivalent state on chunk unload
+        double savedCapVoltage = cap1.getVoltage();
+        double savedAbsTemp = PhysicalConstant.ambientTemperatureCelsius + th1.getTemperature();
+        double savedLampLife = lampLife;
+        simBefore.stop();
+
+        // Phase 2: Fresh Simulator after chunk reload, restoring saved state without source (capacitor discharging)
+        Simulator simAfter = newSimulator();
+        ElectricalLoad cable2 = addCableLoad(simAfter);
+        ElectricalLoad cap2 = addCableLoad(simAfter);
+        cap2.setVoltage(savedCapVoltage);
+        simAfter.addElectricalComponent(new ElectricalConnection(cable2, cap2));
+        Capacitor c2 = new Capacitor(cap2, null);
+        c2.setCoulombs(0.1);
+        simAfter.addElectricalComponent(c2);
+        simAfter.addElectricalComponent(new Resistor(cap2, null).setResistance(10.0));
+
+        ThermalLoad th2 = addCableThermal(simAfter, cable2, cableThParams);
+        th2.temperatureCelsius = savedAbsTemp - PhysicalConstant.ambientTemperatureCelsius;
+
+        // First tick after reload (2 MNA steps at t=0.0 and t=0.05) continues seamlessly from savedCapVoltage
+        simAfter.step();
+        double decayPerStep = (0.1 / DT) / (0.1 / DT + 1.0 / 10.0);
+        double expectedVAfter1Tick = savedCapVoltage * decayPerStep * decayPerStep;
+        assertEquals(expectedVAfter1Tick, cap2.getVoltage(), 1e-4, "Capacitor voltage must continue seamlessly after reload");
+        assertTrue(PhysicalConstant.ambientTemperatureCelsius + th2.getTemperature() > PhysicalConstant.ambientTemperatureCelsius,
+                "Restored thermal temperature must persist across chunk reload");
+        assertTrue(savedLampLife < 1.0 && savedLampLife > 0.99, "Lamp aging state must be preserved");
     }
 
     private static IDestructible destructible(Runnable onDestruct) {

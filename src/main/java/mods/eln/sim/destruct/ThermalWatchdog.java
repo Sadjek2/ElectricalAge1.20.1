@@ -44,7 +44,7 @@ public class ThermalWatchdog extends ValueWatchdog {
 
     public ThermalWatchdog setMaximumTemperature(double maximumTemperature) {
         this.max = maximumTemperature;
-        this.min = -40.0;
+        this.min = -80.0;
         this.timeoutReset = maximumTemperature * 0.1 * 10.0;
         return this;
     }
@@ -53,6 +53,17 @@ public class ThermalWatchdog extends ValueWatchdog {
         this.max = maximumTemperature;
         this.min = minimumTemperature;
         this.timeoutReset = maximumTemperature * 0.1 * 10.0;
+        return this;
+    }
+
+    public ThermalWatchdog setTemperatureLimits(
+            double maximumTemperature,
+            double minimumTemperature,
+            double timeoutReset
+    ) {
+        this.max = maximumTemperature;
+        this.min = minimumTemperature;
+        this.timeoutReset = timeoutReset;
         return this;
     }
 

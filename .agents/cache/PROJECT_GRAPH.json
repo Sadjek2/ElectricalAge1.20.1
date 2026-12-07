@@ -1,8 +1,8 @@
 {
-  "root": "C:\\Users\\Heck43\\.gemini\\antigravity\\scratch\\project\\electrical-age-1.20.1",
+  "root": "C:\\Users\\heck43\\projects\\ElectricalAge1.20.1",
   "stats": {
-    "files": 24,
-    "edges": 19,
+    "files": 25,
+    "edges": 20,
     "entry_points": 7
   },
   "entry_points": [
@@ -40,6 +40,7 @@
         "docs/ARCHITECTURE.md",
         "docs/CODE_ANALYSIS.md",
         "docs/PHYSICS_RULES.md",
+        "docs/SIMULATION_API.md",
         "scripts/port_obj_model.py"
       ],
       "external_deps": [],
@@ -184,6 +185,16 @@
       ]
     },
     "docs/PHYSICS_RULES.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "CHANGELOG.md"
+      ]
+    },
+    "docs/SIMULATION_API.md": {
       "role": "doc",
       "symbols": [],
       "depends_on": [],

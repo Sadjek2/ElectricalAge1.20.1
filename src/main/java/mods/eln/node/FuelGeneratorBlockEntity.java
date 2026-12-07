@@ -4,6 +4,8 @@ import mods.eln.blocks.FuelGeneratorBlock;
 import mods.eln.core.ModRegistries;
 import mods.eln.menu.FuelGeneratorMenu;
 import mods.eln.sim.FuelGeneratorLogic;
+import mods.eln.sim.Simulator;
+import mods.eln.sim.mna.component.PowerSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -39,6 +41,7 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
     private final ItemStackHandler fuelInventory;
     private final ContainerData containerData;
     private int soundCooldownTicks = 0;
+    private PowerSource powerSource;
 
     public FuelGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(ModRegistries.FUEL_GENERATOR_BLOCK_ENTITY.get(), pos, state);
@@ -214,25 +217,52 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
     }
 
     @Override
-    public void applySimulationResult(
-            double newVoltage,
-            double newCurrent,
-            double newPower,
-            double neighborConductanceSum,
-            double neighborWeightedTempSum,
-            double dtSeconds
-    ) {
+    protected void attachSourceToSimulator(Simulator sim) {
+        powerSource = new PowerSource("fuel_gen", primaryLoad);
+        sim.addElectricalComponent(powerSource);
+    }
+
+    @Override
+    protected void detachSourceFromSimulator(Simulator sim) {
+        if (powerSource != null) {
+            sim.removeElectricalComponent(powerSource);
+            powerSource = null;
+        }
+    }
+
+    @Override
+    protected void syncSourceParameters() {
+        if (powerSource == null) {
+            return;
+        }
+        if (logic.isRunning()) {
+            powerSource.setPower(logic.getTargetPower());
+            powerSource.setMaximums(logic.getTier().maxVoltage, logic.getMaxCurrent());
+        } else {
+            powerSource.setPower(0.0);
+            powerSource.setMaximums(0.0, 0.0);
+        }
+    }
+
+    @Override
+    protected double readSourceCurrent() {
+        return (logic.isRunning() && powerSource != null) ? Math.abs(powerSource.getCurrent()) : 0.0;
+    }
+
+    @Override
+    public void preSimulatorStep(double dtSeconds) {
         consumeFuelSlot();
+        syncSourceParameters();
+    }
+
+    @Override
+    public void postSimulatorStep(double dtSeconds) {
+        super.postSimulatorStep(dtSeconds);
         boolean wasRunning = logic.isRunning();
-        logic.tick(dtSeconds, newPower, newVoltage);
-        super.applySimulationResult(
-                newVoltage,
-                newCurrent,
-                newPower,
-                neighborConductanceSum,
-                neighborWeightedTempSum,
-                dtSeconds
-        );
+        double effectivePower = (logic.isRunning() && powerSource != null)
+                ? Math.max(0.0, powerSource.getEffectivePower())
+                : 0.0;
+        logic.tick(dtSeconds, effectivePower, getVoltage());
 
         if (wasRunning != logic.isRunning()) {
             syncPoweredBlockState();
@@ -243,7 +273,7 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
             soundCooldownTicks++;
             if (soundCooldownTicks >= SOUND_INTERVAL_TICKS) {
                 soundCooldownTicks = 0;
-                float pitch = (float) (0.85 + 0.35 * Math.min(1.0, newVoltage / logic.getTier().maxVoltage));
+                float pitch = (float) (0.85 + 0.35 * Math.min(1.0, getVoltage() / logic.getTier().maxVoltage));
                 level.playSound(
                         null,
                         worldPosition,

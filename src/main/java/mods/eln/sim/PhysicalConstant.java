@@ -9,6 +9,8 @@ public final class PhysicalConstant {
     public static final double zeroCelsiusInKelvin = 273.15;
     public static final double ambientTemperatureCelsius = 20.0;
     public static final double ambientTemperatureKelvin = zeroCelsiusInKelvin + ambientTemperatureCelsius;
+    public static final double minTemperatureCelsius = -80.0;
+    public static final double maxTemperatureCelsius = 1200.0;
 
     private PhysicalConstant() {
     }

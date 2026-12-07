@@ -2,6 +2,8 @@ package mods.eln.blocks;
 
 import mods.eln.items.MultimeterItem;
 import mods.eln.node.ElnNodeBlockEntity;
+import mods.eln.node.IElnElectricalNode;
+import mods.eln.node.WorldCircuitManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -72,6 +74,16 @@ public class TestTransformerBlock extends BaseEntityBlock implements IElnConnect
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, LevelAccessor level, BlockPos pos, Rotation direction) {
+        BlockState rotated = rotate(state, direction);
+        if (level instanceof Level lvl && !lvl.isClientSide()
+                && lvl.getBlockEntity(pos) instanceof IElnElectricalNode node) {
+            WorldCircuitManager.refreshConnections(lvl, node);
+        }
+        return rotated;
     }
 
     @Override

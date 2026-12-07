@@ -2,6 +2,8 @@ package mods.eln.blocks;
 
 import mods.eln.items.MultimeterItem;
 import mods.eln.node.ElnNodeBlockEntity;
+import mods.eln.node.IElnElectricalNode;
+import mods.eln.node.WorldCircuitManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -16,11 +18,15 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -30,25 +36,52 @@ import org.jetbrains.annotations.Nullable;
  * Electrical Switch block. Right-click (without Multimeter) opens or closes the circuit.
  */
 public class SwitchBlock extends BaseEntityBlock implements IElnConnectable {
+    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty CLOSED = BooleanProperty.create("closed");
-    private static final VoxelShape SHAPE = Block.box(3.5, 0.0, 2.7, 12.5, 5.5, 13.3);
+    private static final VoxelShape SHAPE_NS = Block.box(3.5, 0.0, 2.7, 12.5, 5.5, 13.3);
+    private static final VoxelShape SHAPE_EW = Block.box(2.7, 0.0, 3.5, 13.3, 5.5, 12.5);
 
     public SwitchBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(IElnConnectable.defaultHorizontalConnections(
-                this.stateDefinition.any().setValue(CLOSED, true)
+                this.stateDefinition.any()
+                        .setValue(FACING, Direction.NORTH)
+                        .setValue(CLOSED, true)
         ));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(CLOSED);
+        builder.add(FACING, CLOSED);
         IElnConnectable.addHorizontalConnectionProperties(builder);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return IElnConnectable.withHorizontalConnections(defaultBlockState(), context.getLevel(), context.getClickedPos());
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        BlockState base = defaultBlockState().setValue(FACING, facing);
+        return withAxialConnections(base, facing, context.getLevel(), context.getClickedPos());
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, LevelAccessor level, BlockPos pos, Rotation direction) {
+        BlockState rotated = rotate(state, direction);
+        rotated = withAxialConnections(rotated, rotated.getValue(FACING), level, pos);
+        if (level instanceof Level lvl && !lvl.isClientSide()
+                && lvl.getBlockEntity(pos) instanceof IElnElectricalNode node) {
+            WorldCircuitManager.refreshConnections(lvl, node);
+        }
+        return rotated;
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
     @Override
@@ -60,12 +93,28 @@ public class SwitchBlock extends BaseEntityBlock implements IElnConnectable {
             BlockPos pos,
             BlockPos neighborPos
     ) {
+        Direction facing = state.getValue(FACING);
+        if (direction != facing && direction != facing.getOpposite()) {
+            var prop = IElnConnectable.HORIZONTAL_CONN_PROPS.get(direction);
+            return prop != null ? state.setValue(prop, false) : state;
+        }
         return IElnConnectable.updateHorizontalConnection(state, direction, neighborState);
+    }
+
+    private static BlockState withAxialConnections(BlockState state, Direction facing, LevelAccessor level, BlockPos pos) {
+        for (var entry : IElnConnectable.HORIZONTAL_CONN_PROPS.entrySet()) {
+            Direction dir = entry.getKey();
+            boolean connected = (dir == facing || dir == facing.getOpposite())
+                    && level.getBlockState(pos.relative(dir)).getBlock() instanceof IElnConnectable;
+            state = state.setValue(entry.getValue(), connected);
+        }
+        return state;
     }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        Direction facing = state.getValue(FACING);
+        return (facing == Direction.EAST || facing == Direction.WEST) ? SHAPE_EW : SHAPE_NS;
     }
 
     @Override

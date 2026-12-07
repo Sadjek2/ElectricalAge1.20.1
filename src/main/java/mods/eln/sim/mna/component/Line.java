@@ -79,8 +79,10 @@ public class Line extends Resistor implements ISubSystemProcessFlush, IAbstracto
 
     @Override
     public void simProcessFlush() {
-        double current = (aPin.state - bPin.state) * getResistanceInverse();
-        double voltage = aPin.state;
+        double aV = aPin != null ? aPin.state : 0.0;
+        double bV = bPin != null ? bPin.state : 0.0;
+        double current = (aV - bV) * getResistanceInverse();
+        double voltage = aV;
         Iterator<Resistor> ir = resistors.iterator();
 
         for (State s : states) {
@@ -98,6 +100,9 @@ public class Line extends Resistor implements ISubSystemProcessFlush, IAbstracto
 
     @Override
     public void quitSubSystem() {
+        if (subSystem != null) {
+            subSystem.removeProcess((ISubSystemProcessFlush) this);
+        }
         super.quitSubSystem();
     }
 

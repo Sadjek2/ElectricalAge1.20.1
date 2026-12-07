@@ -4,6 +4,10 @@ import mods.eln.sim.destruct.DestructionQueue;
 import mods.eln.sim.destruct.IDestructible;
 import mods.eln.sim.destruct.ThermalWatchdog;
 import mods.eln.sim.destruct.VoltageWatchdog;
+import mods.eln.sim.heater.ElectricalLoadHeatThermalLoad;
+import mods.eln.sim.mna.component.PowerSource;
+import mods.eln.sim.mna.component.Resistor;
+import mods.eln.sim.mna.component.VoltageSource;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -93,34 +97,6 @@ class WatchdogAndPhysicsTest {
     }
 
     @Test
-    void thermalModelConductsHeatFromHotNeighborAndCapsSelfHeatingSpike() {
-        double coolerNext = ThermalModel.stepWithConduction(
-                20.0,
-                0.0,
-                1.5,
-                10.0,
-                0.75,
-                0.75 * 90.0,
-                Double.POSITIVE_INFINITY,
-                0.05
-        );
-        assertTrue(coolerNext > 20.0, "Heat must conduct from 90°C neighbor to 20°C node");
-
-        double cappedNext = ThermalModel.stepWithConduction(
-                20.0,
-                50000.0,
-                0.0,
-                10.0,
-                0.0,
-                0.0,
-                40.0,
-                0.05
-        );
-        // Max dT = 40°C/s * 0.05s = 2.0°C
-        assertEquals(22.0, cappedNext, 1e-6);
-    }
-
-    @Test
     void lampPhysicsProportionalLightAndOvervoltageBurnout() {
         assertEquals(0, LampPhysics.computeLightLevel(24.9, 50.0));
         assertEquals(7, LampPhysics.computeLightLevel(37.5, 50.0));
@@ -142,18 +118,26 @@ class WatchdogAndPhysicsTest {
     }
 
     @Test
-    void fuelGeneratorMaxCurrentClampsShortCircuitInCircuitNetwork() {
+    void fuelGeneratorMaxCurrentClampsShortCircuitInSimulator() {
         FuelGeneratorLogic gen = new FuelGeneratorLogic(FuelGeneratorLogic.Tier.LV_50V);
         double maxI = gen.getMaxCurrent();
         assertEquals(1200.0 * 5.0 / 62.5, maxI, 1e-6);
 
-        CircuitNetwork net = new CircuitNetwork(1);
-        net.addVoltageSource(0, 62.5, 0.25, maxI);
-        net.addLoadToGround(0, 0.1); // Heavy near-short-circuit load
+        Simulator sim = new Simulator(0.05, 0.05, 1, 0.05);
+        sim.init();
+        ElectricalLoad node = new ElectricalLoad();
+        node.setSerialResistance(0.0125);
+        sim.addElectricalLoad(node);
 
-        CircuitNetwork.NodeResult[] results = net.solve();
-        assertEquals(maxI, results[0].current(), 1e-3, "Source current must be clamped to maxCurrent");
-        assertEquals(maxI * 0.1, results[0].voltage(), 1e-3, "Node voltage should sag to I_max * R_load");
+        PowerSource ps = new PowerSource("gen", node);
+        ps.setPower(gen.getTargetPower() > 0 ? gen.getTargetPower() : 1200.0);
+        ps.setMaximums(62.5, maxI);
+        sim.addElectricalComponent(ps);
+        sim.addElectricalComponent(new Resistor(node, null).setResistance(0.1));
+
+        sim.step();
+        assertEquals(maxI, Math.abs(ps.getCurrent()), 1e-3, "Source current must be clamped to maxCurrent");
+        assertEquals(maxI * 0.1, node.getVoltage(), 1e-3, "Node voltage should sag to I_max * R_load");
     }
 
     @Test
@@ -205,5 +189,78 @@ class WatchdogAndPhysicsTest {
         queue.flush();
         assertEquals(List.of("cable-0", "cable-1", "cable-2", "cable-3"), destroyedOrder);
         assertTrue(queue.isEmpty());
+    }
+
+    @Test
+    void simulatorUsesOwnSeriesResistanceForJunctionAndNeighborIsolation() {
+        double cableRs = 0.0125;
+
+        // Junction test in Simulator: source -> junction -> 2 equal loads
+        Simulator sim = new Simulator(0.05, 0.05, 1, 0.05);
+        sim.init();
+        ElectricalLoad src = new ElectricalLoad();
+        ElectricalLoad junction = new ElectricalLoad();
+        ElectricalLoad loadA = new ElectricalLoad();
+        ElectricalLoad loadB = new ElectricalLoad();
+        src.setSerialResistance(cableRs);
+        junction.setSerialResistance(cableRs);
+        loadA.setSerialResistance(cableRs);
+        loadB.setSerialResistance(cableRs);
+        sim.addElectricalLoad(src);
+        sim.addElectricalLoad(junction);
+        sim.addElectricalLoad(loadA);
+        sim.addElectricalLoad(loadB);
+        sim.addElectricalComponent(new VoltageSource("src", src, null).setVoltage(50.0));
+        sim.addElectricalComponent(new ElectricalConnection(src, junction));
+        sim.addElectricalComponent(new ElectricalConnection(junction, loadA));
+        sim.addElectricalComponent(new ElectricalConnection(junction, loadB));
+        sim.addElectricalComponent(new Resistor(loadA, null).setResistance(5.0));
+        sim.addElectricalComponent(new Resistor(loadB, null).setResistance(5.0));
+
+        ThermalLoad junctionTh = new ThermalLoad(0.0, 9.028, 0.0752, 3.323);
+        junctionTh.setAsSlow();
+        sim.addThermalLoad(junctionTh);
+        sim.addThermalSlowProcess(new ElectricalLoadHeatThermalLoad(junction, junctionTh));
+        sim.step();
+
+        double iJunction = junction.getCurrent();
+        double expectedJunctionHeat = 2.0 * iJunction * iJunction * cableRs;
+        assertEquals(expectedJunctionHeat, junctionTh.Pc, 1e-4);
+
+        // Neighbor isolation: cable next to a 0.5 Ohm neighbor still heats only by its own R_s
+        Simulator neighborSim = new Simulator(0.05, 0.05, 1, 0.05);
+        neighborSim.init();
+        ElectricalLoad nSrc = new ElectricalLoad();
+        ElectricalLoad nCable = new ElectricalLoad();
+        ElectricalLoad nHeavy = new ElectricalLoad();
+        nSrc.setSerialResistance(cableRs);
+        nCable.setSerialResistance(cableRs);
+        nHeavy.setSerialResistance(0.5);
+        neighborSim.addElectricalLoad(nSrc);
+        neighborSim.addElectricalLoad(nCable);
+        neighborSim.addElectricalLoad(nHeavy);
+        neighborSim.addElectricalComponent(new VoltageSource("src", nSrc, null).setVoltage(50.0));
+        neighborSim.addElectricalComponent(new ElectricalConnection(nSrc, nCable));
+        neighborSim.addElectricalComponent(new ElectricalConnection(nCable, nHeavy));
+        neighborSim.addElectricalComponent(new Resistor(nHeavy, null).setResistance(25.0));
+
+        ThermalLoad cableTh = new ThermalLoad(0.0, 9.028, 0.0752, 3.323);
+        cableTh.setAsSlow();
+        neighborSim.addThermalLoad(cableTh);
+        neighborSim.addThermalSlowProcess(new ElectricalLoadHeatThermalLoad(nCable, cableTh));
+        neighborSim.step();
+
+        double iCable = nCable.getCurrent();
+        assertEquals(2.0 * iCable * iCable * cableRs, cableTh.Pc, 1e-4);
+    }
+
+    @Test
+    void thermalWatchdogSupportsAbsoluteLimitsAndCableTimeoutReset() {
+        AtomicReference<Double> temp = new AtomicReference<>(20.0);
+        ThermalWatchdog wd = new ThermalWatchdog(temp::get, () -> 1.0)
+                .setTemperatureLimits(150.0, -80.0, 130.0);
+        assertEquals(150.0, wd.getMax(), 1e-6);
+        assertEquals(-80.0, wd.getMin(), 1e-6);
+        assertEquals(130.0, wd.getTimeoutReset(), 1e-6);
     }
 }

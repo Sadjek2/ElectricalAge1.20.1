@@ -5,8 +5,11 @@ import mods.eln.sim.destruct.IDestructible;
 import mods.eln.sim.destruct.ResistorPowerWatchdog;
 import mods.eln.sim.heater.ElectricalLoadHeatThermalLoad;
 import mods.eln.sim.heater.ResistorHeatThermalLoad;
+import mods.eln.sim.mna.component.Capacitor;
+import mods.eln.sim.mna.component.PowerSource;
 import mods.eln.sim.mna.component.Resistor;
 import mods.eln.sim.mna.component.ResistorSwitch;
+import mods.eln.sim.mna.component.Transformer;
 import mods.eln.sim.mna.component.VoltageSource;
 import org.junit.jupiter.api.Test;
 
@@ -173,5 +176,118 @@ class SimulatorTest {
         assertEquals(50.0, tr.getPower(), 1e-9);
         assertEquals(-50.0, a.PcTemp, 1e-9);
         assertEquals(50.0, b.PcTemp, 1e-9);
+    }
+
+    @Test
+    void persistentSimulatorRetainsCapacitorChargeAcrossTicksWithoutManualTransfer() {
+        Simulator sim = new Simulator(0.05, 0.05, 1, 0.05);
+        sim.init();
+
+        ElectricalLoad srcNode = new ElectricalLoad();
+        ElectricalLoad capNode = new ElectricalLoad();
+        srcNode.setSerialResistance(0.0125);
+        capNode.setSerialResistance(0.0125);
+        sim.addElectricalLoad(srcNode);
+        sim.addElectricalLoad(capNode);
+
+        sim.addElectricalComponent(new VoltageSource("src", srcNode, null).setVoltage(50.0));
+        ResistorSwitch sw = new ResistorSwitch("sw", srcNode, capNode);
+        sw.setResistance(0.025);
+        sw.setState(true);
+        sim.addElectricalComponent(sw);
+
+        Capacitor cap = new Capacitor(capNode, null);
+        cap.setCoulombs(0.1);
+        sim.addElectricalComponent(cap);
+
+        Resistor lamp = new Resistor(capNode, null).setResistance(25.0);
+        sim.addElectricalComponent(lamp);
+
+        // Charge capacitor while switch is closed
+        for (int i = 0; i < 10; i++) {
+            sim.step();
+        }
+        assertTrue(capNode.getVoltage() > 49.0, "Capacitor must charge to ~50V");
+
+        // Open switch: persistent Simulator retains charge and discharges smoothly into 25 Ohm lamp (tau = 2.5s)
+        sw.setState(false);
+        sim.step();
+        double vAfter1Tick = capNode.getVoltage();
+        assertTrue(vAfter1Tick > 47.0 && vAfter1Tick < 50.0, "Capacitor must sustain load after switch opens");
+
+        for (int i = 0; i < 20; i++) {
+            sim.step();
+        }
+        double vAfter1Sec = capNode.getVoltage();
+        assertTrue(vAfter1Sec < vAfter1Tick && vAfter1Sec > 25.0,
+                "Capacitor should decay exponentially across ticks without manual setVoltage");
+    }
+
+    @Test
+    void persistentSimulatorDrivesPowerSourceTransformerAndBranchedCablesWithThermalParity() {
+        Simulator sim = new Simulator(0.05, 0.05, 1, 0.05);
+        sim.init();
+
+        double rs = 0.0125;
+        ThermalLoadInitializer.ThermalParams cableTh = ThermalLoadInitializer.lv50VCableThermal();
+
+        ElectricalLoad genInternal = new ElectricalLoad();
+        ElectricalLoad genOut = new ElectricalLoad();
+        ElectricalLoad txPri = new ElectricalLoad();
+        ElectricalLoad txSec = new ElectricalLoad();
+        ElectricalLoad junction = new ElectricalLoad();
+        ElectricalLoad branchA = new ElectricalLoad();
+        ElectricalLoad branchB = new ElectricalLoad();
+
+        genOut.setSerialResistance(rs);
+        txPri.setSerialResistance(rs);
+        txSec.setSerialResistance(rs);
+        junction.setSerialResistance(rs);
+        branchA.setSerialResistance(rs);
+        branchB.setSerialResistance(rs);
+
+        for (ElectricalLoad l : new ElectricalLoad[]{genInternal, genOut, txPri, txSec, junction, branchA, branchB}) {
+            sim.addElectricalLoad(l);
+            sim.addElectricalComponent(new Resistor(l, null).pullDown());
+        }
+
+        PowerSource ps = new PowerSource("fuel_200v", genInternal);
+        ps.setPower(6000.0);
+        ps.setMaximums(250.0, 120.0);
+        sim.addElectricalComponent(ps);
+        sim.addElectricalComponent(new Resistor(genInternal, genOut).setResistance(0.5));
+
+        sim.addElectricalComponent(new ElectricalConnection(genOut, txPri));
+        Transformer tx = new Transformer(txPri, txSec);
+        tx.setRatio(0.25); // 4:1 step-down: 200V -> 50V
+        sim.addElectricalComponent(tx);
+
+        sim.addElectricalComponent(new ElectricalConnection(txSec, junction));
+        sim.addElectricalComponent(new ElectricalConnection(junction, branchA));
+        sim.addElectricalComponent(new ElectricalConnection(junction, branchB));
+        sim.addElectricalComponent(new Resistor(branchA, null).setResistance(25.0));
+        sim.addElectricalComponent(new Resistor(branchB, null).setResistance(25.0));
+
+        ThermalLoad junctionThermal = new ThermalLoad(
+                0.0, 1.0 / cableTh.coolingFactor(), 1.0 / cableTh.thermalConductance(), cableTh.thermalMass()
+        );
+        junctionThermal.setAsSlow();
+        sim.addThermalLoad(junctionThermal);
+        sim.addThermalSlowProcess(
+                new ElectricalLoadHeatThermalLoad(junction, junctionThermal)
+                        .limitTemperatureRate(cableTh.maxSelfHeatingRateCPerSec())
+        );
+
+        for (int i = 0; i < 20; i++) {
+            sim.step();
+        }
+
+        // Secondary voltage ~ 0.25 * primary voltage (~62.5V from 250V PowerSource)
+        assertEquals(txPri.getVoltage() * 0.25, txSec.getVoltage(), 0.5);
+        assertTrue(branchA.getVoltage() > 50.0 && branchB.getVoltage() > 50.0);
+        // Junction current equals sum of both branches
+        assertEquals(junction.getCurrent(), branchA.getCurrent() + branchB.getCurrent(), 1e-2);
+        // Junction thermal load heats up using 2 * I^2 * R_s
+        assertTrue(junctionThermal.getTemperature() > 0.0, "Branched cable must heat up in Simulator");
     }
 }

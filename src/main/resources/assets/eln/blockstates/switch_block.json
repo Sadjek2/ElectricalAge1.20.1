@@ -1,7 +1,13 @@
 {
   "multipart": [
-    { "when": { "closed": "false" }, "apply": { "model": "eln:block/switch_open" } },
-    { "when": { "closed": "true" },  "apply": { "model": "eln:block/switch_closed" } },
+    { "when": { "facing": "north", "closed": "false" }, "apply": { "model": "eln:block/switch_open" } },
+    { "when": { "facing": "east",  "closed": "false" }, "apply": { "model": "eln:block/switch_open", "y": 90 } },
+    { "when": { "facing": "south", "closed": "false" }, "apply": { "model": "eln:block/switch_open", "y": 180 } },
+    { "when": { "facing": "west",  "closed": "false" }, "apply": { "model": "eln:block/switch_open", "y": 270 } },
+    { "when": { "facing": "north", "closed": "true" },  "apply": { "model": "eln:block/switch_closed" } },
+    { "when": { "facing": "east",  "closed": "true" },  "apply": { "model": "eln:block/switch_closed", "y": 90 } },
+    { "when": { "facing": "south", "closed": "true" },  "apply": { "model": "eln:block/switch_closed", "y": 180 } },
+    { "when": { "facing": "west",  "closed": "true" },  "apply": { "model": "eln:block/switch_closed", "y": 270 } },
     { "when": { "north": "true" },   "apply": { "model": "eln:block/copper_cable_stub" } },
     { "when": { "south": "true" },   "apply": { "model": "eln:block/copper_cable_stub", "y": 180 } },
     { "when": { "east": "true" },    "apply": { "model": "eln:block/copper_cable_stub", "y": 90 } },

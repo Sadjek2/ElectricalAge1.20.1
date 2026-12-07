@@ -1,17 +1,28 @@
 package mods.eln.node;
 
 import mods.eln.blocks.DcGeneratorBlock;
+import mods.eln.blocks.FuelGeneratorBlock;
 import mods.eln.blocks.LampBlock;
 import mods.eln.blocks.SwitchBlock;
 import mods.eln.blocks.TestCapacitorBlock;
 import mods.eln.blocks.TestTransformerBlock;
 import mods.eln.core.ModRegistries;
 import mods.eln.menu.DcGeneratorMenu;
+import mods.eln.sim.ElectricalLoad;
 import mods.eln.sim.LampPhysics;
-import mods.eln.sim.ThermalModel;
+import mods.eln.sim.PhysicalConstant;
+import mods.eln.sim.Simulator;
+import mods.eln.sim.ThermalLoad;
 import mods.eln.sim.destruct.IDestructible;
 import mods.eln.sim.destruct.ThermalWatchdog;
 import mods.eln.sim.destruct.VoltageWatchdog;
+import mods.eln.sim.heater.ElectricalLoadHeatThermalLoad;
+import mods.eln.sim.mna.component.Capacitor;
+import mods.eln.sim.mna.component.Resistor;
+import mods.eln.sim.mna.component.ResistorSwitch;
+import mods.eln.sim.mna.component.Transformer;
+import mods.eln.sim.mna.component.VoltageSource;
+import mods.eln.sim.mna.misc.MnaConst;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -31,9 +42,13 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * BlockEntity representing an electrical node in the Minecraft world.
- * Syncs electrical and thermal state with {@link WorldCircuitManager}.
+ * Owns native {@code sim/} components ({@link ElectricalLoad}, {@link ThermalLoad},
+ * {@link ResistorSwitch}, {@link Transformer}, {@link Capacitor}, {@link VoltageSource})
+ * registered into the per-level {@link Simulator}.
  */
-public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
+public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider, IElnElectricalNode {
+    public static final double TEST_CAPACITOR_FARADS = 0.1;
+
     private static final String TAG_VOLTAGE = "ElnVoltage";
     private static final String TAG_CURRENT = "ElnCurrent";
     private static final String TAG_POWER = "ElnPower";
@@ -50,7 +65,7 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
     private double observedTerminalVoltageB = 0.0;
     private double current = 0.0;
     private double power = 0.0;
-    private double temperature = ThermalModel.AMBIENT_TEMP_C;
+    private double temperature = PhysicalConstant.ambientTemperatureCelsius;
     private double configuredVoltage = ElnNodeKind.GENERATOR.sourceVoltage;
     private double lampLife = 1.0;
     private ContainerData dcContainerData;
@@ -58,6 +73,22 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
     private VoltageWatchdog voltageWatchdog;
     private VoltageWatchdog voltageWatchdogB;
     private boolean watchdogsInitialized = false;
+
+    // Native Simulator entities (active while registered in WorldCircuitManager)
+    protected Simulator attachedSimulator;
+    protected ElectricalLoad primaryLoad;
+    protected ElectricalLoad secondaryLoad;
+    protected ElectricalLoad internalLoad;
+    private Resistor pullDown;
+    private Resistor pullDownB;
+    private Resistor loadResistor;
+    private ResistorSwitch resistorSwitch;
+    private Transformer transformer;
+    private Capacitor capacitor;
+    private VoltageSource voltageSource;
+    protected Resistor sourceSeriesResistor;
+    private ThermalLoad thermalLoad;
+    private ElectricalLoadHeatThermalLoad heaterProcess;
 
     public ElnNodeBlockEntity(BlockPos pos, BlockState state) {
         this(ModRegistries.NODE_BLOCK_ENTITY.get(), pos, state);
@@ -178,6 +209,9 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
 
     public double toggleTransformerRatio() {
         this.transformerRatio = this.transformerRatio > 1.0 ? 0.25 : 4.0;
+        if (transformer != null) {
+            transformer.setRatio(this.transformerRatio);
+        }
         setChanged();
         return this.transformerRatio;
     }
@@ -190,8 +224,24 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         this.secondaryVoltage = secondaryVoltage;
     }
 
+    @Override
+    public BlockPos getNodePos() {
+        return getBlockPos();
+    }
+
+    @Override
+    public boolean isNodeRemoved() {
+        return isRemoved();
+    }
+
+    @Override
     public boolean canConnectInDirection(Direction direction) {
         if (getNodeKind() == ElnNodeKind.SWITCH) {
+            BlockState state = getBlockState();
+            if (state.hasProperty(SwitchBlock.FACING)) {
+                Direction facing = state.getValue(SwitchBlock.FACING);
+                return direction == facing || direction == facing.getOpposite();
+            }
             return direction == Direction.NORTH || direction == Direction.SOUTH;
         }
         if (getNodeKind() == ElnNodeKind.TEST_TRANSFORMER) {
@@ -232,73 +282,289 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         return temperature;
     }
 
-    private void ensureWatchdogsInitialized() {
-        if (watchdogsInitialized || level == null || level.isClientSide()) {
+    @Nullable
+    public ElectricalLoad getElectricalLoadForDirection(Direction direction) {
+        ElnNodeKind kind = getNodeKind();
+        if (kind == ElnNodeKind.SWITCH) {
+            BlockState state = getBlockState();
+            Direction facing = state.hasProperty(SwitchBlock.FACING)
+                    ? state.getValue(SwitchBlock.FACING)
+                    : Direction.NORTH;
+            if (direction == facing) {
+                return primaryLoad;
+            }
+            if (direction == facing.getOpposite()) {
+                return secondaryLoad;
+            }
+            return null;
+        }
+        if (kind == ElnNodeKind.TEST_TRANSFORMER) {
+            BlockState state = getBlockState();
+            Direction facing = state.hasProperty(TestTransformerBlock.FACING)
+                    ? state.getValue(TestTransformerBlock.FACING)
+                    : Direction.NORTH;
+            if (direction == facing) {
+                return secondaryLoad;
+            }
+            if (direction == facing.getOpposite()) {
+                return primaryLoad;
+            }
+            return null;
+        }
+        return primaryLoad;
+    }
+
+    @Nullable
+    public ThermalLoad getThermalLoad() {
+        return thermalLoad;
+    }
+
+    public void attachToSimulator(Simulator sim) {
+        if (attachedSimulator == sim) {
             return;
         }
-        watchdogsInitialized = true;
-        ElnNodeKind kind = getNodeKind();
-        WorldExplosion explosion = new WorldExplosion(level, worldPosition, kind.name()).cableExplosion();
-        IDestructible deferredExplosion = new IDestructible() {
-            @Override
-            public void destruct() {
-                WorldCircuitManager.queueDestruction(explosion);
-            }
-
-            @Override
-            public String describe() {
-                return explosion.describe();
-            }
-        };
-
-        if (hasThermalLoad() && kind.maxTemperatureC > 0.0) {
-            thermalWatchdog = new ThermalWatchdog(this::getTemperature)
-                    .setMaximumTemperature(kind.maxTemperatureC);
-            thermalWatchdog.setDestroys(deferredExplosion);
+        if (attachedSimulator != null) {
+            detachFromSimulator(attachedSimulator);
         }
-        if (kind.hasVoltageWatchdog && kind.nominalVoltage > 0.0) {
-            voltageWatchdog = new VoltageWatchdog(() -> observedTerminalVoltage)
-                    .setNominalVoltage(kind.nominalVoltage);
-            voltageWatchdog.setDestroys(deferredExplosion);
-            if (kind == ElnNodeKind.SWITCH) {
-                voltageWatchdogB = new VoltageWatchdog(() -> observedTerminalVoltageB)
-                        .setNominalVoltage(kind.nominalVoltage);
-                voltageWatchdogB.setDestroys(deferredExplosion);
-            }
-        }
-    }
+        attachedSimulator = sim;
 
-    public void applySimulationResult(double newVoltage, double newCurrent, double newPower, double dtSeconds) {
-        applySimulationResult(newVoltage, newCurrent, newPower, 0.0, 0.0, dtSeconds);
-    }
-
-    public void applySimulationResult(
-            double newVoltage,
-            double newCurrent,
-            double newPower,
-            double neighborConductanceSum,
-            double neighborWeightedTempSum,
-            double dtSeconds
-    ) {
         ElnNodeKind kind = getNodeKind();
-        double newTemp;
-        if (hasThermalLoad()) {
-            double heatingPower = kind == ElnNodeKind.GENERATOR
-                    ? newCurrent * newCurrent * kind.sourceInternalResistance
-                    : newPower;
-            newTemp = ThermalModel.stepWithConduction(
-                    this.temperature,
-                    heatingPower,
-                    kind.coolingFactor,
-                    kind.thermalMass,
-                    neighborConductanceSum,
-                    neighborWeightedTempSum,
-                    kind.maxSelfHeatingRateCPerSec,
-                    dtSeconds
+        primaryLoad = new ElectricalLoad();
+        primaryLoad.setSerialResistance(kind.seriesResistance);
+        if (kind == ElnNodeKind.TEST_CAPACITOR) {
+            primaryLoad.setVoltage(this.voltage);
+        }
+        sim.addElectricalLoad(primaryLoad);
+        pullDown = new Resistor(primaryLoad, null).pullDown();
+        sim.addElectricalComponent(pullDown);
+
+        if (hasThermalLoad() && kind.coolingFactor > 0.0 && kind.thermalConductance > 0.0 && kind.thermalMass > 0.0) {
+            double relTemp = this.temperature - PhysicalConstant.ambientTemperatureCelsius;
+            thermalLoad = new ThermalLoad(
+                    relTemp,
+                    1.0 / kind.coolingFactor,
+                    1.0 / kind.thermalConductance,
+                    kind.thermalMass
             );
-        } else {
-            newTemp = ThermalModel.AMBIENT_TEMP_C;
+            thermalLoad.setAsSlow();
+            sim.addThermalLoad(thermalLoad);
+
+            heaterProcess = new ElectricalLoadHeatThermalLoad(primaryLoad, thermalLoad);
+            if (Double.isFinite(kind.maxSelfHeatingRateCPerSec) && kind.maxSelfHeatingRateCPerSec > 0.0) {
+                heaterProcess.limitTemperatureRate(kind.maxSelfHeatingRateCPerSec);
+            }
+            sim.addThermalSlowProcess(heaterProcess);
         }
+
+        switch (kind) {
+            case SWITCH -> {
+                secondaryLoad = new ElectricalLoad();
+                secondaryLoad.setSerialResistance(kind.seriesResistance);
+                sim.addElectricalLoad(secondaryLoad);
+                pullDownB = new Resistor(secondaryLoad, null).pullDown();
+                sim.addElectricalComponent(pullDownB);
+
+                resistorSwitch = new ResistorSwitch("switch", primaryLoad, secondaryLoad);
+                resistorSwitch.setResistance(kind.seriesResistance);
+                resistorSwitch.setState(isConducting());
+                sim.addElectricalComponent(resistorSwitch);
+            }
+            case LAMP -> {
+                loadResistor = new Resistor(primaryLoad, null)
+                        .setResistance(isLampBurnedOut() ? MnaConst.highImpedance : kind.loadResistance);
+                sim.addElectricalComponent(loadResistor);
+            }
+            case GENERATOR -> {
+                attachSourceToSimulator(sim);
+                syncSourceParameters();
+            }
+            case TEST_TRANSFORMER -> {
+                secondaryLoad = new ElectricalLoad();
+                secondaryLoad.setSerialResistance(kind.seriesResistance);
+                sim.addElectricalLoad(secondaryLoad);
+                pullDownB = new Resistor(secondaryLoad, null).pullDown();
+                sim.addElectricalComponent(pullDownB);
+
+                transformer = new Transformer(primaryLoad, secondaryLoad);
+                transformer.setRatio(transformerRatio);
+                sim.addElectricalComponent(transformer);
+            }
+            case TEST_CAPACITOR -> {
+                capacitor = new Capacitor(primaryLoad, null);
+                capacitor.setCoulombs(TEST_CAPACITOR_FARADS);
+                sim.addElectricalComponent(capacitor);
+            }
+            case CABLE -> primaryLoad.setCanBeSimplifiedByLine(true);
+        }
+    }
+
+    protected void attachSourceToSimulator(Simulator sim) {
+        internalLoad = new ElectricalLoad();
+        sim.addElectricalLoad(internalLoad);
+        sourceSeriesResistor = new Resistor(internalLoad, primaryLoad);
+        sim.addElectricalComponent(sourceSeriesResistor);
+        voltageSource = new VoltageSource("dc_gen", internalLoad, null);
+        sim.addElectricalComponent(voltageSource);
+    }
+
+    protected void detachSourceFromSimulator(Simulator sim) {
+        if (voltageSource != null) {
+            sim.removeElectricalComponent(voltageSource);
+            voltageSource = null;
+        }
+    }
+
+    protected void syncSourceParameters() {
+        if (sourceSeriesResistor == null || voltageSource == null) {
+            return;
+        }
+        if (isSourceActive()) {
+            voltageSource.setVoltage(getSourceVoltage());
+            sourceSeriesResistor.setResistance(Math.max(1e-4, getSourceInternalResistance()));
+        } else {
+            voltageSource.setVoltage(0.0);
+            sourceSeriesResistor.setResistance(MnaConst.highImpedance);
+        }
+    }
+
+    public void detachFromSimulator(Simulator sim) {
+        if (sim != null) {
+            if (heaterProcess != null) {
+                sim.removeThermalSlowProcess(heaterProcess);
+            }
+            if (thermalLoad != null) {
+                sim.removeThermalLoad(thermalLoad);
+            }
+            detachSourceFromSimulator(sim);
+            if (sourceSeriesResistor != null) {
+                sim.removeElectricalComponent(sourceSeriesResistor);
+            }
+            if (resistorSwitch != null) {
+                sim.removeElectricalComponent(resistorSwitch);
+            }
+            if (loadResistor != null) {
+                sim.removeElectricalComponent(loadResistor);
+            }
+            if (transformer != null) {
+                sim.removeElectricalComponent(transformer);
+            }
+            if (capacitor != null) {
+                sim.removeElectricalComponent(capacitor);
+            }
+            if (pullDown != null) {
+                sim.removeElectricalComponent(pullDown);
+            }
+            if (pullDownB != null) {
+                sim.removeElectricalComponent(pullDownB);
+            }
+            if (internalLoad != null) {
+                sim.removeElectricalLoad(internalLoad);
+            }
+            if (secondaryLoad != null) {
+                sim.removeElectricalLoad(secondaryLoad);
+            }
+            if (primaryLoad != null) {
+                sim.removeElectricalLoad(primaryLoad);
+            }
+        }
+
+        heaterProcess = null;
+        thermalLoad = null;
+        sourceSeriesResistor = null;
+        resistorSwitch = null;
+        loadResistor = null;
+        transformer = null;
+        capacitor = null;
+        pullDown = null;
+        pullDownB = null;
+        internalLoad = null;
+        secondaryLoad = null;
+        primaryLoad = null;
+        attachedSimulator = null;
+    }
+
+    public void preSimulatorStep(double dtSeconds) {
+        ElnNodeKind kind = getNodeKind();
+        switch (kind) {
+            case SWITCH -> {
+                if (resistorSwitch != null) {
+                    boolean conducting = isConducting();
+                    if (resistorSwitch.getState() != conducting) {
+                        resistorSwitch.setState(conducting);
+                    }
+                }
+            }
+            case LAMP -> {
+                if (loadResistor != null) {
+                    double targetR = isLampBurnedOut() ? MnaConst.highImpedance : kind.loadResistance;
+                    if (Math.abs(loadResistor.getResistance() - targetR) > 1e-9) {
+                        loadResistor.setResistance(targetR);
+                    }
+                }
+            }
+            case GENERATOR -> syncSourceParameters();
+            case TEST_TRANSFORMER -> {
+                if (transformer != null && Math.abs(transformer.getRatio() - transformerRatio) > 1e-9) {
+                    transformer.setRatio(transformerRatio);
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    public void postSimulatorStep(double dtSeconds) {
+        if (primaryLoad == null) {
+            return;
+        }
+        ElnNodeKind kind = getNodeKind();
+
+        double newVoltage = cleanZero(primaryLoad.getVoltage());
+        double newCurrent;
+        double newPower;
+        double termA = Math.abs(newVoltage);
+        double termB = termA;
+
+        switch (kind) {
+            case SWITCH -> {
+                termB = secondaryLoad != null ? Math.abs(cleanZero(secondaryLoad.getVoltage())) : 0.0;
+                if (isConducting() && resistorSwitch != null) {
+                    newCurrent = cleanZero(Math.abs(resistorSwitch.getCurrent()));
+                    newPower = Math.abs(newVoltage) * newCurrent;
+                } else {
+                    newVoltage = 0.0;
+                    newCurrent = 0.0;
+                    newPower = 0.0;
+                }
+            }
+            case LAMP -> {
+                if (!isLampBurnedOut() && loadResistor != null) {
+                    newCurrent = cleanZero(Math.abs(loadResistor.getCurrent()));
+                    newPower = Math.abs(newVoltage) * newCurrent;
+                } else {
+                    newCurrent = 0.0;
+                    newPower = 0.0;
+                }
+            }
+            case GENERATOR -> {
+                newCurrent = cleanZero(readSourceCurrent());
+                newPower = Math.abs(newVoltage) * newCurrent;
+            }
+            case TEST_TRANSFORMER -> {
+                double secV = secondaryLoad != null ? cleanZero(secondaryLoad.getVoltage()) : 0.0;
+                this.secondaryVoltage = secV;
+                newCurrent = cleanZero(primaryLoad.getCurrent());
+                newPower = Math.abs(newVoltage) * newCurrent;
+            }
+            default -> {
+                newCurrent = cleanZero(primaryLoad.getCurrent());
+                newPower = 2.0 * newCurrent * newCurrent * kind.seriesResistance;
+            }
+        }
+
+        double newTemp = thermalLoad != null
+                ? PhysicalConstant.ambientTemperatureCelsius + thermalLoad.getTemperature()
+                : PhysicalConstant.ambientTemperatureCelsius;
 
         boolean changed = Math.abs(this.voltage - newVoltage) > 1e-3
                 || Math.abs(this.current - newCurrent) > 1e-3
@@ -306,8 +572,8 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
                 || Math.abs(this.temperature - newTemp) > 1e-2;
 
         this.voltage = newVoltage;
-        this.observedTerminalVoltage = newVoltage;
-        this.observedTerminalVoltageB = newVoltage;
+        this.observedTerminalVoltage = termA;
+        this.observedTerminalVoltageB = termB;
         this.current = newCurrent;
         this.power = newPower;
         this.temperature = newTemp;
@@ -364,26 +630,71 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         }
     }
 
-    /**
-     * Updates an open switch with independent voltages on its A (north) and B (south) terminals so
-     * {@code voltageWatchdog} and {@code voltageWatchdogB} detect dielectric breakdown independently,
-     * matching 1.7.10 {@code ElectricalSwitchElement} ({@code voltageWatchDogA} / {@code voltageWatchDogB}).
-     */
-    public void applyOpenSwitchTerminalVoltages(double terminalVoltageA, double terminalVoltageB, double dtSeconds) {
-        this.voltage = 0.0;
-        this.current = 0.0;
-        this.power = 0.0;
-        this.observedTerminalVoltage = terminalVoltageA;
-        this.observedTerminalVoltageB = terminalVoltageB;
-        if (level != null && !level.isClientSide()) {
-            ensureWatchdogsInitialized();
-            if (voltageWatchdog != null && voltageWatchdog.process(dtSeconds)) {
-                return;
+    protected double readSourceCurrent() {
+        return (isSourceActive() && voltageSource != null) ? Math.abs(voltageSource.getCurrent()) : 0.0;
+    }
+
+    private static double cleanZero(double v) {
+        return (Double.isNaN(v) || Math.abs(v) < 1e-6) ? 0.0 : v;
+    }
+
+    private void ensureWatchdogsInitialized() {
+        if (watchdogsInitialized || level == null || level.isClientSide()) {
+            return;
+        }
+        watchdogsInitialized = true;
+        ElnNodeKind kind = getNodeKind();
+        WorldExplosion explosion = new WorldExplosion(level, worldPosition, kind.name()).cableExplosion();
+        IDestructible deferredExplosion = new IDestructible() {
+            @Override
+            public void destruct() {
+                WorldCircuitManager.queueDestruction(level, explosion);
             }
-            if (voltageWatchdogB != null) {
-                voltageWatchdogB.process(dtSeconds);
+
+            @Override
+            public String describe() {
+                return explosion.describe();
+            }
+        };
+
+        if (hasThermalLoad() && kind.maxTemperatureC > 0.0) {
+            double timeoutReset = Math.max(1.0, kind.maxTemperatureC - PhysicalConstant.ambientTemperatureCelsius);
+            thermalWatchdog = new ThermalWatchdog(this::getTemperature)
+                    .setTemperatureLimits(kind.maxTemperatureC, PhysicalConstant.minTemperatureCelsius, timeoutReset);
+            thermalWatchdog.setDestroys(deferredExplosion);
+        }
+        if (kind.hasVoltageWatchdog && kind.nominalVoltage > 0.0) {
+            voltageWatchdog = new VoltageWatchdog(() -> observedTerminalVoltage)
+                    .setNominalVoltage(kind.nominalVoltage);
+            voltageWatchdog.setDestroys(deferredExplosion);
+            if (kind == ElnNodeKind.SWITCH) {
+                voltageWatchdogB = new VoltageWatchdog(() -> observedTerminalVoltageB)
+                        .setNominalVoltage(kind.nominalVoltage);
+                voltageWatchdogB.setDestroys(deferredExplosion);
             }
         }
+    }
+
+    @Override
+    public void setBlockState(BlockState newState) {
+        BlockState oldState = getBlockState();
+        super.setBlockState(newState);
+        if (level != null && !level.isClientSide() && attachedSimulator != null && hasFacingChanged(oldState, newState)) {
+            WorldCircuitManager.refreshConnections(level, this);
+        }
+    }
+
+    private static boolean hasFacingChanged(BlockState oldState, BlockState newState) {
+        if (oldState.hasProperty(SwitchBlock.FACING) && newState.hasProperty(SwitchBlock.FACING)) {
+            return oldState.getValue(SwitchBlock.FACING) != newState.getValue(SwitchBlock.FACING);
+        }
+        if (oldState.hasProperty(FuelGeneratorBlock.FACING) && newState.hasProperty(FuelGeneratorBlock.FACING)) {
+            return oldState.getValue(FuelGeneratorBlock.FACING) != newState.getValue(FuelGeneratorBlock.FACING);
+        }
+        if (oldState.hasProperty(TestTransformerBlock.FACING) && newState.hasProperty(TestTransformerBlock.FACING)) {
+            return oldState.getValue(TestTransformerBlock.FACING) != newState.getValue(TestTransformerBlock.FACING);
+        }
+        return false;
     }
 
     @Override
@@ -428,6 +739,9 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         super.load(tag);
         if (tag.contains(TAG_VOLTAGE)) {
             this.voltage = tag.getDouble(TAG_VOLTAGE);
+            if (primaryLoad != null && getNodeKind() == ElnNodeKind.TEST_CAPACITOR) {
+                primaryLoad.setVoltage(this.voltage);
+            }
         }
         if (tag.contains(TAG_CURRENT)) {
             this.current = tag.getDouble(TAG_CURRENT);
@@ -437,6 +751,9 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (tag.contains(TAG_TEMPERATURE)) {
             this.temperature = tag.getDouble(TAG_TEMPERATURE);
+            if (thermalLoad != null) {
+                thermalLoad.temperatureCelsius = this.temperature - PhysicalConstant.ambientTemperatureCelsius;
+            }
         }
         if (tag.contains(TAG_CONFIGURED_VOLTAGE)) {
             this.configuredVoltage = Math.max(0.0, Math.min(1000.0, tag.getDouble(TAG_CONFIGURED_VOLTAGE)));
@@ -446,6 +763,9 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (tag.contains(TAG_TRANSFORMER_RATIO)) {
             this.transformerRatio = tag.getDouble(TAG_TRANSFORMER_RATIO) > 1.0 ? 4.0 : 0.25;
+            if (transformer != null) {
+                transformer.setRatio(this.transformerRatio);
+            }
         }
         if (tag.contains(TAG_SECONDARY_VOLTAGE)) {
             this.secondaryVoltage = tag.getDouble(TAG_SECONDARY_VOLTAGE);

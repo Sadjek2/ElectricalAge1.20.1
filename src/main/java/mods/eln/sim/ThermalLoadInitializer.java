@@ -39,7 +39,7 @@ public final class ThermalLoadInitializer {
         double cTh = maxDissipationWatts * tauHeatSeconds / deltaTWarmC;
         double kCool = maxDissipationWatts / deltaTWarmC;
         double gTh = tauCondSeconds > 0.0 ? (2.0 * cTh / tauCondSeconds) : 0.0;
-        double maxTempAbsC = ThermalModel.AMBIENT_TEMP_C + deltaTWarmC;
+        double maxTempAbsC = PhysicalConstant.ambientTemperatureCelsius + deltaTWarmC;
         return new ThermalParams(cTh, kCool, gTh, maxTempAbsC, maxSelfHeatingRateCPerSec);
     }
 
