@@ -146,26 +146,15 @@ public final class WorldCircuitManager {
                 solveComponent(component, indexMap, nodes, tempSnapshot);
             }
 
-            // Check open switches for dielectric overvoltage on adjacent energized terminals
+            // Check open switches for dielectric overvoltage independently on terminal A (NORTH) and terminal B (SOUTH)
             for (ElnNodeBlockEntity sw : openSwitches) {
                 if (sw.isRemoved()) {
                     continue;
                 }
-                double maxTerminalVoltage = 0.0;
                 BlockPos swPos = sw.getBlockPos();
-                for (Direction dir : Direction.values()) {
-                    if (!sw.canConnectInDirection(dir)) {
-                        continue;
-                    }
-                    ElnNodeBlockEntity neighbor = nodes.get(swPos.relative(dir));
-                    if (neighbor != null
-                            && !neighbor.isRemoved()
-                            && neighbor.isConducting()
-                            && neighbor.canConnectInDirection(dir.getOpposite())) {
-                        maxTerminalVoltage = Math.max(maxTerminalVoltage, Math.abs(neighbor.getVoltage()));
-                    }
-                }
-                sw.applyOpenSwitchTerminalVoltage(maxTerminalVoltage, TICK_DT_SECONDS);
+                double voltageA = readTerminalVoltage(nodes, sw, swPos, Direction.NORTH);
+                double voltageB = readTerminalVoltage(nodes, sw, swPos, Direction.SOUTH);
+                sw.applyOpenSwitchTerminalVoltages(voltageA, voltageB, TICK_DT_SECONDS);
             }
         } finally {
             activeDestructionQueue = null;
@@ -173,6 +162,25 @@ public final class WorldCircuitManager {
 
         // Batch-execute all tripped destructions at the end of the tick (matching 1.7.10 Simulator.destructableSet)
         tickQueue.flush();
+    }
+
+    private static double readTerminalVoltage(
+            Map<BlockPos, ElnNodeBlockEntity> nodes,
+            ElnNodeBlockEntity sw,
+            BlockPos swPos,
+            Direction dir
+    ) {
+        if (!sw.canConnectInDirection(dir)) {
+            return 0.0;
+        }
+        ElnNodeBlockEntity neighbor = nodes.get(swPos.relative(dir));
+        if (neighbor != null
+                && !neighbor.isRemoved()
+                && neighbor.isConducting()
+                && neighbor.canConnectInDirection(dir.getOpposite())) {
+            return Math.abs(neighbor.getVoltage());
+        }
+        return 0.0;
     }
 
     private static void solveComponent(
@@ -189,12 +197,23 @@ public final class WorldCircuitManager {
             ElnNodeKind kind = node.getNodeKind();
 
             if (kind == ElnNodeKind.GENERATOR && node.isSourceActive()) {
-                network.addVoltageSource(
-                        i,
-                        node.getSourceVoltage(),
-                        node.getSourceInternalResistance(),
-                        node.getSourceMaxCurrent()
-                );
+                double targetPower = node.getSourceTargetPower();
+                if (targetPower > 0.0) {
+                    network.addPowerSource(
+                            i,
+                            targetPower,
+                            node.getSourceMaxVoltage(),
+                            node.getSourceInternalResistance(),
+                            node.getSourceMaxCurrent()
+                    );
+                } else {
+                    network.addVoltageSource(
+                            i,
+                            node.getSourceVoltage(),
+                            node.getSourceInternalResistance(),
+                            node.getSourceMaxCurrent()
+                    );
+                }
             }
             if (kind == ElnNodeKind.LAMP && kind.loadResistance > 0.0 && !node.isLampBurnedOut()) {
                 network.addLoadToGround(i, kind.loadResistance);
@@ -212,7 +231,7 @@ public final class WorldCircuitManager {
                         continue;
                     }
                     ElnNodeKind neighborKind = neighbor.getNodeKind();
-                    double edgeResistance = 0.5 * (kind.seriesResistance + neighborKind.seriesResistance);
+                    double edgeResistance = kind.seriesResistance + neighborKind.seriesResistance;
                     network.addResistor(i, neighborIdx, edgeResistance);
                 }
             }

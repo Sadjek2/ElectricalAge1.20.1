@@ -41,6 +41,7 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
 
     private double voltage = 0.0;
     private double observedTerminalVoltage = 0.0;
+    private double observedTerminalVoltageB = 0.0;
     private double current = 0.0;
     private double power = 0.0;
     private double temperature = ThermalModel.AMBIENT_TEMP_C;
@@ -49,6 +50,7 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
     private ContainerData dcContainerData;
     private ThermalWatchdog thermalWatchdog;
     private VoltageWatchdog voltageWatchdog;
+    private VoltageWatchdog voltageWatchdogB;
     private boolean watchdogsInitialized = false;
 
     public ElnNodeBlockEntity(BlockPos pos, BlockState state) {
@@ -150,7 +152,18 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
         return Double.POSITIVE_INFINITY;
     }
 
+    public double getSourceTargetPower() {
+        return 0.0;
+    }
+
+    public double getSourceMaxVoltage() {
+        return getSourceVoltage();
+    }
+
     public boolean canConnectInDirection(Direction direction) {
+        if (getNodeKind() == ElnNodeKind.SWITCH) {
+            return direction == Direction.NORTH || direction == Direction.SOUTH;
+        }
         return true;
     }
 
@@ -210,6 +223,11 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
             voltageWatchdog = new VoltageWatchdog(() -> observedTerminalVoltage)
                     .setNominalVoltage(kind.nominalVoltage);
             voltageWatchdog.setDestroys(deferredExplosion);
+            if (kind == ElnNodeKind.SWITCH) {
+                voltageWatchdogB = new VoltageWatchdog(() -> observedTerminalVoltageB)
+                        .setNominalVoltage(kind.nominalVoltage);
+                voltageWatchdogB.setDestroys(deferredExplosion);
+            }
         }
     }
 
@@ -252,6 +270,7 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
 
         this.voltage = newVoltage;
         this.observedTerminalVoltage = newVoltage;
+        this.observedTerminalVoltageB = newVoltage;
         this.current = newCurrent;
         this.power = newPower;
         this.temperature = newTemp;
@@ -262,6 +281,9 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
                 return;
             }
             if (voltageWatchdog != null && voltageWatchdog.process(dtSeconds)) {
+                return;
+            }
+            if (voltageWatchdogB != null && voltageWatchdogB.process(dtSeconds)) {
                 return;
             }
         }
@@ -306,19 +328,23 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     /**
-     * Updates an open switch with the maximum voltage present on its adjacent terminals so
-     * {@link VoltageWatchdog} still detects dielectric breakdown when the switch is open,
+     * Updates an open switch with independent voltages on its A (north) and B (south) terminals so
+     * {@code voltageWatchdog} and {@code voltageWatchdogB} detect dielectric breakdown independently,
      * matching 1.7.10 {@code ElectricalSwitchElement} ({@code voltageWatchDogA} / {@code voltageWatchDogB}).
      */
-    public void applyOpenSwitchTerminalVoltage(double terminalVoltage, double dtSeconds) {
+    public void applyOpenSwitchTerminalVoltages(double terminalVoltageA, double terminalVoltageB, double dtSeconds) {
         this.voltage = 0.0;
         this.current = 0.0;
         this.power = 0.0;
-        this.observedTerminalVoltage = terminalVoltage;
+        this.observedTerminalVoltage = terminalVoltageA;
+        this.observedTerminalVoltageB = terminalVoltageB;
         if (level != null && !level.isClientSide()) {
             ensureWatchdogsInitialized();
-            if (voltageWatchdog != null) {
-                voltageWatchdog.process(dtSeconds);
+            if (voltageWatchdog != null && voltageWatchdog.process(dtSeconds)) {
+                return;
+            }
+            if (voltageWatchdogB != null) {
+                voltageWatchdogB.process(dtSeconds);
             }
         }
     }

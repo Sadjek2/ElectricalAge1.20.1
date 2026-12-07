@@ -20,6 +20,13 @@ public final class CircuitNetwork {
             this(node, voltage, internalResistance, Double.POSITIVE_INFINITY);
         }
     }
+    public record PowerSourceElement(
+            int node,
+            double targetPower,
+            double maxVoltage,
+            double internalResistance,
+            double maxCurrent
+    ) {}
 
     public record NodeResult(double voltage, double current, double power) {}
 
@@ -27,6 +34,7 @@ public final class CircuitNetwork {
     private final List<ResistorEdge> edges = new ArrayList<>();
     private final List<LoadElement> loads = new ArrayList<>();
     private final List<SourceElement> sources = new ArrayList<>();
+    private final List<PowerSourceElement> powerSources = new ArrayList<>();
 
     public CircuitNetwork(int nodeCount) {
         if (nodeCount < 0) {
@@ -62,19 +70,42 @@ public final class CircuitNetwork {
         sources.add(new SourceElement(node, voltageVolts, Math.max(internalResistanceOhms, MIN_RESISTANCE), clampedMaxI));
     }
 
+    /**
+     * Adds a power-regulated voltage source using the 1.7.10 {@code PowerSource} Thevenin equivalent:
+     * {@code U = (sqrt(U_th^2 + 4 * P * R_th) + U_th) / 2}, clamped by {@code maxVoltage} and {@code maxCurrent}.
+     */
+    public void addPowerSource(
+            int node,
+            double targetPowerWatts,
+            double maxVoltageVolts,
+            double internalResistanceOhms,
+            double maxCurrentAmps
+    ) {
+        checkNode(node);
+        double clampedMaxI = maxCurrentAmps > 0.0 ? maxCurrentAmps : Double.POSITIVE_INFINITY;
+        powerSources.add(new PowerSourceElement(
+                node,
+                Math.max(0.0, targetPowerWatts),
+                Math.max(0.0, maxVoltageVolts),
+                Math.max(internalResistanceOhms, MIN_RESISTANCE),
+                clampedMaxI
+        ));
+    }
+
     public NodeResult[] solve() {
         NodeResult[] results = new NodeResult[nodeCount];
         if (nodeCount == 0) {
             return results;
         }
 
-        boolean[] currentLimited = new boolean[sources.size()];
-        double[] voltages = solvePass(currentLimited);
+        List<SourceElement> allSources = resolveAllSources();
+        boolean[] currentLimited = new boolean[allSources.size()];
+        double[] voltages = solvePass(allSources, currentLimited);
 
         // Piecewise-linear pass: clamp any voltage source exceeding its maximum current limit
         boolean anyNewlyLimited = false;
-        for (int idx = 0; idx < sources.size(); idx++) {
-            SourceElement s = sources.get(idx);
+        for (int idx = 0; idx < allSources.size(); idx++) {
+            SourceElement s = allSources.get(idx);
             if (Double.isFinite(s.maxCurrent())) {
                 double i = (s.voltage() - voltages[s.node()]) / s.internalResistance();
                 if (i > s.maxCurrent() + 1e-6) {
@@ -84,7 +115,7 @@ public final class CircuitNetwork {
             }
         }
         if (anyNewlyLimited) {
-            voltages = solvePass(currentLimited);
+            voltages = solvePass(allSources, currentLimited);
         }
 
         double[] edgeCurrentSum = new double[nodeCount];
@@ -110,8 +141,8 @@ public final class CircuitNetwork {
 
         double[] sourceCurrent = new double[nodeCount];
         double[] sourcePower = new double[nodeCount];
-        for (int idx = 0; idx < sources.size(); idx++) {
-            SourceElement s = sources.get(idx);
+        for (int idx = 0; idx < allSources.size(); idx++) {
+            SourceElement s = allSources.get(idx);
             double v = voltages[s.node()];
             double i = currentLimited[idx]
                     ? s.maxCurrent()
@@ -138,10 +169,90 @@ public final class CircuitNetwork {
         return results;
     }
 
-    private double[] solvePass(boolean[] currentLimited) {
+    private List<SourceElement> resolveAllSources() {
+        if (powerSources.isEmpty()) {
+            return sources;
+        }
+
+        double[] psVoltages = new double[powerSources.size()];
+        for (int i = 0; i < powerSources.size(); i++) {
+            psVoltages[i] = powerSources.get(i).maxVoltage();
+        }
+
+        int iterations = powerSources.size() > 1 ? 6 : 1;
+        for (int iter = 0; iter < iterations; iter++) {
+            for (int psIdx = 0; psIdx < powerSources.size(); psIdx++) {
+                PowerSourceElement ps = powerSources.get(psIdx);
+                List<SourceElement> otherSources = new ArrayList<>(sources.size() + powerSources.size() - 1);
+                otherSources.addAll(sources);
+                for (int j = 0; j < powerSources.size(); j++) {
+                    if (j != psIdx) {
+                        PowerSourceElement other = powerSources.get(j);
+                        otherSources.add(new SourceElement(
+                                other.node(), psVoltages[j], other.internalResistance(), other.maxCurrent()
+                        ));
+                    }
+                }
+
+                double[] openCircuit = solvePass(otherSources, new boolean[otherSources.size()]);
+                double uTh = openCircuit[ps.node()];
+
+                double rNet = computeTheveninResistance(ps.node(), otherSources);
+                double rTh = ps.internalResistance() + rNet;
+
+                double u = (Math.sqrt(uTh * uTh + 4.0 * ps.targetPower() * rTh) + uTh) / 2.0;
+                u = Math.min(Math.min(u, ps.maxVoltage()), uTh + rTh * ps.maxCurrent());
+                if (Double.isNaN(u)) {
+                    u = 0.0;
+                }
+                if (u < uTh) {
+                    u = uTh;
+                }
+                psVoltages[psIdx] = u;
+            }
+        }
+
+        List<SourceElement> resolved = new ArrayList<>(sources.size() + powerSources.size());
+        resolved.addAll(sources);
+        for (int i = 0; i < powerSources.size(); i++) {
+            PowerSourceElement ps = powerSources.get(i);
+            resolved.add(new SourceElement(ps.node(), psVoltages[i], ps.internalResistance(), ps.maxCurrent()));
+        }
+        return resolved;
+    }
+
+    private double computeTheveninResistance(int targetNode, List<SourceElement> otherSources) {
         double[][] g = new double[nodeCount][nodeCount];
         double[] rhs = new double[nodeCount];
+        populatePassiveConductances(g);
+        for (SourceElement s : otherSources) {
+            g[s.node()][s.node()] += 1.0 / s.internalResistance();
+        }
+        rhs[targetNode] = 1.0;
+        double[] v = solveLinearSystem(g, rhs);
+        return Math.max(0.0, v[targetNode]);
+    }
 
+    private double[] solvePass(List<SourceElement> activeSources, boolean[] currentLimited) {
+        double[][] g = new double[nodeCount][nodeCount];
+        double[] rhs = new double[nodeCount];
+        populatePassiveConductances(g);
+
+        for (int idx = 0; idx < activeSources.size(); idx++) {
+            SourceElement s = activeSources.get(idx);
+            if (currentLimited[idx]) {
+                rhs[s.node()] += s.maxCurrent();
+            } else {
+                double cond = 1.0 / s.internalResistance();
+                g[s.node()][s.node()] += cond;
+                rhs[s.node()] += s.voltage() * cond;
+            }
+        }
+
+        return solveLinearSystem(g, rhs);
+    }
+
+    private void populatePassiveConductances(double[][] g) {
         // Tiny leakage to ground prevents singular matrices on floating islands.
         for (int i = 0; i < nodeCount; i++) {
             g[i][i] = LEAKAGE_CONDUCTANCE;
@@ -158,19 +269,6 @@ public final class CircuitNetwork {
         for (LoadElement l : loads) {
             g[l.node()][l.node()] += 1.0 / l.resistance();
         }
-
-        for (int idx = 0; idx < sources.size(); idx++) {
-            SourceElement s = sources.get(idx);
-            if (currentLimited[idx]) {
-                rhs[s.node()] += s.maxCurrent();
-            } else {
-                double cond = 1.0 / s.internalResistance();
-                g[s.node()][s.node()] += cond;
-                rhs[s.node()] += s.voltage() * cond;
-            }
-        }
-
-        return solveLinearSystem(g, rhs);
     }
 
     private void checkNode(int node) {

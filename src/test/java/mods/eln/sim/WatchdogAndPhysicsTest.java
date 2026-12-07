@@ -127,18 +127,18 @@ class WatchdogAndPhysicsTest {
         assertEquals(15, LampPhysics.computeLightLevel(50.0, 50.0));
         assertEquals(15, LampPhysics.computeLightLevel(120.0, 50.0));
 
-        // At 50V nominal, 1 second barely changes life
+        // At 50V nominal, ageFactor(50)=9.4375 -> 16h nominal bulb burns out in ~1.70 real hours (6103s)
         double lifeAfterNominal = LampPhysics.stepLife(
                 1.0, 50.0, 50.0, LampPhysics.DEFAULT_NOMINAL_LIFE_SECONDS, 1.0
         );
-        assertTrue(lifeAfterNominal > 0.9999);
+        assertEquals(1.0 - (9.4375 / 3600.0) / 16.0, lifeAfterNominal, 1e-9);
 
-        // At 200V severe overvoltage, lamp burns out rapidly
+        // At 1000V severe overvoltage, ageFactor(1000)=5105 -> lamp burns out rapidly
         double life = 1.0;
-        for (int i = 0; i < 40; i++) {
-            life = LampPhysics.stepLife(life, 200.0, 50.0, LampPhysics.DEFAULT_NOMINAL_LIFE_SECONDS, 0.05);
+        for (int i = 0; i < 250; i++) {
+            life = LampPhysics.stepLife(life, 1000.0, 50.0, LampPhysics.DEFAULT_NOMINAL_LIFE_SECONDS, 0.05);
         }
-        assertEquals(0.0, life, 1e-9, "50V lamp must burn out quickly under 200V overvoltage");
+        assertEquals(0.0, life, 1e-9, "50V lamp must burn out quickly under severe overvoltage");
     }
 
     @Test

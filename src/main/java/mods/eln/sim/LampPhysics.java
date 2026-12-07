@@ -40,8 +40,8 @@ public final class LampPhysics {
     }
 
     /**
-     * Advances remaining normalized lamp life in {@code [0.0, 1.0]}.
-     * At severe overvoltage ({@code > 1.35 * nominalVoltage}), filament degrades rapidly and burns out.
+     * Advances remaining normalized lamp life in {@code [0.0, 1.0]} using the exact 1.7.10
+     * {@code LampSocketProcess} formula: {@code deltaLifeHours = ageFactor(U) * dt / 3600}.
      */
     public static double stepLife(
             double currentLife,
@@ -58,17 +58,9 @@ public final class LampPhysics {
             return currentLife;
         }
 
-        double nominalFactor = Math.max(1e-6, ageFactor(nominalVoltage));
-        double currentFactor = ageFactor(absV);
-        double relativeRate = currentFactor / nominalFactor;
-
-        // Overvoltage filament burnout acceleration (matches rapid bulb failure when overvolted)
-        if (absV > nominalVoltage * 1.35) {
-            double excessRatio = absV / nominalVoltage;
-            relativeRate *= Math.pow(excessRatio, 12.0);
-        }
-
-        double next = currentLife - (relativeRate * dtSeconds / Math.max(1.0, nominalLifeSeconds));
+        double nominalHours = Math.max(1e-6, nominalLifeSeconds / 3600.0);
+        double lifeLostHours = ageFactor(absV) * dtSeconds / 3600.0;
+        double next = currentLife - (lifeLostHours / nominalHours);
         return Math.max(0.0, next);
     }
 }

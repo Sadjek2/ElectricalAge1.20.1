@@ -7,6 +7,13 @@
 ## [Unreleased]
 
 ### Fixed
+- Выровнена электрическая и тепловая физика порта 1.20.1 с эталоном 1.7.10 (`fix/physics-1-7-10-parity`):
+  - Добавлен [ThermalLoadInitializer.java](src/main/java/mods/eln/sim/ThermalLoadInitializer.java): сопротивление порта кабеля `R_s = 0.0125 Ω`, теплоёмкость `3.323 Дж/К`, охлаждение `0.111 Вт/К` ($\tau = 30\text{ с}$), ограничитель спайка `86.67 °C/с`, пределы `[-80, +150] °C` в [ThermalModel.java](src/main/java/mods/eln/sim/ThermalModel.java) и [ElnNodeKind.java](src/main/java/mods/eln/node/ElnNodeKind.java).
+  - Исправлено сопротивление соединений в [WorldCircuitManager.java](src/main/java/mods/eln/node/WorldCircuitManager.java) (`R_conn = R_s,A + R_s,B = 0.025 Ω` вместо `0.5 * (...)`).
+  - Реализован регулируемый источник мощности `PowerSource` через эквивалент Тевенина $(U_{th}, R_{th})$ в [CircuitNetwork.java](src/main/java/mods/eln/sim/CircuitNetwork.java) для [FuelGeneratorBlockEntity.java](src/main/java/mods/eln/node/FuelGeneratorBlockEntity.java), а длительность бака в [FuelGeneratorLogic.java](src/main/java/mods/eln/sim/FuelGeneratorLogic.java) увеличена с `600` до `1200` с.
+  - На рубильнике ([ElnNodeBlockEntity.java](src/main/java/mods/eln/node/ElnNodeBlockEntity.java), [WorldCircuitManager.java](src/main/java/mods/eln/node/WorldCircuitManager.java)) ограничены порты по оси `NORTH`/`SOUTH` и добавлен второй независимый `VoltageWatchdog`.
+  - В [LampPhysics.java](src/main/java/mods/eln/sim/LampPhysics.java) и [ElnNodeKind.java](src/main/java/mods/eln/node/ElnNodeKind.java) старение лампы приведено к точному $\Delta Life = f(U) \cdot dt / 3600$ в часах без тепловой нагрузки (`hasThermalLoad = false`).
+  - Добавлен эталонный набор из 8 unit-тестов физики в [PhysicsParityReferenceTest.java](src/test/java/mods/eln/sim/PhysicsParityReferenceTest.java).
 - Исправлен знак поворота по оси X в [copper_cable.json](src/main/resources/assets/eln/blockstates/copper_cable.json) (`fix/cable-wall-rotation`): настенные провода (`north`/`south`/`east`/`west`) теперь рендерятся на правильной грани, вплотную к стене, а не на противоположной стороне блока.
 - Исправлен угловой подъём провода со стены на пол (`fix/cable-wall-corner`):
   - В [CopperCableBlock.java](src/main/java/mods/eln/blocks/CopperCableBlock.java) добавлено свойство `UP_ALIGN` и геометрия [copper_cable_wall_up.json](src/main/resources/assets/eln/models/block/copper_cable_wall_up.json): при переходе напольного кабеля к настенному сегменту сверху провод идёт по полу до стены и поднимается вплотную по стене, а не по центру блока.

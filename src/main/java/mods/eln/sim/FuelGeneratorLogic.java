@@ -9,7 +9,7 @@ public final class FuelGeneratorLogic {
     public static final double GENERATOR_BAIL_OUT_VOLTAGE_RATIO = 0.5;
     public static final double MINIMAL_LOAD_FRACTION_OF_NOMINAL_POWER = 0.1;
     public static final double VOLTAGE_STABILIZATION_GRACE_PERIOD = 1.0;
-    public static final double DEFAULT_TANK_DURATION_SECONDS = 600.0;
+    public static final double DEFAULT_TANK_DURATION_SECONDS = 1200.0;
 
     public enum Tier {
         LV_50V(50.0, 50.0 * 1.25, 1200.0, 0.25, DEFAULT_TANK_DURATION_SECONDS),

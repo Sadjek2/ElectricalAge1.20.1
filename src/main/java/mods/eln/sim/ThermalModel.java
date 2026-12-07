@@ -6,6 +6,8 @@ package mods.eln.sim;
  */
 public final class ThermalModel {
     public static final double AMBIENT_TEMP_C = 20.0;
+    public static final double MIN_TEMP_C = -80.0;
+    public static final double MAX_TEMP_C = 1200.0;
 
     private ThermalModel() {
     }
@@ -30,7 +32,7 @@ public final class ThermalModel {
         double coolingWatts = coolingFactor * (currentTempC - AMBIENT_TEMP_C);
         double deltaT = (powerWatts - coolingWatts) * dtSeconds / Math.max(thermalMass, 1e-3);
         double next = currentTempC + deltaT;
-        return Math.max(AMBIENT_TEMP_C, Math.min(next, 1200.0));
+        return Math.max(MIN_TEMP_C, Math.min(next, MAX_TEMP_C));
     }
 
     /**
@@ -81,6 +83,6 @@ public final class ThermalModel {
             double cond = neighborWeightedTempSum - neighborConductanceSum * temp;
             temp += (cappedHeatingWatts + cond - cool) * subDt / safeMass;
         }
-        return Math.max(AMBIENT_TEMP_C, Math.min(temp, 1200.0));
+        return Math.max(MIN_TEMP_C, Math.min(temp, MAX_TEMP_C));
     }
 }

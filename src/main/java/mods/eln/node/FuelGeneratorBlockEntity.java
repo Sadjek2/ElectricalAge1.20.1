@@ -189,6 +189,16 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
     }
 
     @Override
+    public double getSourceTargetPower() {
+        return logic.getTargetPower();
+    }
+
+    @Override
+    public double getSourceMaxVoltage() {
+        return logic.getTier().maxVoltage;
+    }
+
+    @Override
     public boolean canConnectInDirection(Direction direction) {
         BlockState state = getBlockState();
         if (state.hasProperty(FuelGeneratorBlock.FACING)) {
