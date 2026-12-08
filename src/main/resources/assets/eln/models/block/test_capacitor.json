@@ -2,6 +2,7 @@
   "loader": "forge:obj",
   "model": "eln:models/block/test_capacitor.obj",
   "flip_v": true,
+  "emissive_ambient": false,
   "textures": {
     "particle": "eln:block/test_capacitor_body"
   }

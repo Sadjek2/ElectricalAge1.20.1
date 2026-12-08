@@ -48,6 +48,7 @@
 - Удалён устаревший решатель `CircuitNetwork.java` и `CircuitNetworkTest.java` (`fix/simulator-parity-cleanup`), все расчёты и эталонные тесты переведены на боевой `Simulator` + `RootSystem`.
 
 ### Fixed
+- Исправлено свечение OBJ-моделей блоков в темноте (`fix/obj-emissive-ambient`): во все 12 моделей с `"loader": "forge:obj"` (`dc_generator_*`, `fuel_generator_*`, `lamp_*`, `switch_*`, `test_capacitor`, `test_transformer`) добавлено `"emissive_ambient": false`, чтобы Forge не трактовал `Ka 1.0 1.0 1.0` из `.mtl` как полную самосветящуюся яркость.
 - Исправлен `NullPointerException` при запекании `CopperCableBakedModel` (`fix/copper-cable-geometry-loader`): запекание частей перенесено из `ModelEvent.ModifyBakingResult` в `ModelEvent.RegisterGeometryLoaders` (`IGeometryLoader` + `IUnbakedGeometry`, `"loader": "eln:copper_cable"` в [models/block/copper_cable.json](src/main/resources/assets/eln/models/block/copper_cable.json)), чтобы Forge передавал валидный `ModelBaker` и `spriteGetter` активного атласа.
 - Исправлено падение загрузчика `forge:obj` на [test_transformer.obj](src/main/resources/assets/eln/models/block/test_transformer.obj) (`fix/test-transformer-obj-uv`): в 32 гранях подставлен валидный UV-индекс `/1/` вместо пустого `//` (`IndexOutOfBoundsException: -1`), а в [port_obj_model.py](scripts/port_obj_model.py) добавлен автоматический fallback UV `(0.0, 0.0)` для граней формата `v//vn`.
 - Исправлены переходы настенного и напольного кабелей (`fix/cable-wall-floor-transitions`):

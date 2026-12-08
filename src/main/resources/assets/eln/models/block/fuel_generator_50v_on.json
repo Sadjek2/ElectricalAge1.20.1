@@ -2,6 +2,7 @@
   "loader": "forge:obj",
   "model": "eln:models/block/fuel_generator_50v.obj",
   "flip_v": true,
+  "emissive_ambient": false,
   "textures": {
     "particle": "eln:block/fuel_generator50_v"
   }
