@@ -2,6 +2,7 @@
   "loader": "forge:obj",
   "model": "eln:models/block/switch_closed.obj",
   "flip_v": true,
+  "emissive_ambient": false,
   "textures": {
     "particle": "eln:block/low_voltage_switch_switch"
   }

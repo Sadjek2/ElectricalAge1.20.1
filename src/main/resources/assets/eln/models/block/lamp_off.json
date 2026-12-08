@@ -2,6 +2,7 @@
   "loader": "forge:obj",
   "model": "eln:models/block/lamp.obj",
   "flip_v": true,
+  "emissive_ambient": false,
   "textures": {
     "particle": "eln:block/simple_lamp"
   },
