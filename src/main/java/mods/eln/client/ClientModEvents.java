@@ -2,12 +2,14 @@ package mods.eln.client;
 
 import mods.eln.ElnMod;
 import mods.eln.client.model.CopperCableBakedModel;
+import mods.eln.client.renderer.SwitchBlockEntityRenderer;
 import mods.eln.client.screen.DcGeneratorScreen;
 import mods.eln.client.screen.FuelGeneratorScreen;
 import mods.eln.core.ModRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -34,6 +36,12 @@ public final class ClientModEvents {
         for (ResourceLocation id : CopperCableBakedModel.getPartModels()) {
             event.register(id);
         }
+        event.register(SwitchBlockEntityRenderer.SWITCH_LEVER_MODEL);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModRegistries.NODE_BLOCK_ENTITY.get(), SwitchBlockEntityRenderer::new);
     }
 
     @SubscribeEvent
