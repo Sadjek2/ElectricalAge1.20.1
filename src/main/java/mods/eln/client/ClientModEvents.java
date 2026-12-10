@@ -28,6 +28,8 @@ public final class ClientModEvents {
         event.enqueueWork(() -> {
             MenuScreens.register(ModRegistries.FUEL_GENERATOR_MENU.get(), FuelGeneratorScreen::new);
             MenuScreens.register(ModRegistries.DC_GENERATOR_MENU.get(), DcGeneratorScreen::new);
+            mods.eln.furnace.FurnaceRegistries.registerClient();
+            mods.eln.relaydiode.RelayDiodeRegistries.registerClient();
         });
     }
 

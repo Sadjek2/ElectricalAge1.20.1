@@ -1,0 +1,9 @@
+{
+  "loader": "forge:obj",
+  "model": "eln:models/block/electrical_relay.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "eln:block/electrical_relay_relay_big"
+  }
+}

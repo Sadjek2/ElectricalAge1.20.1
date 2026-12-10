@@ -25,6 +25,8 @@ public final class ElnMod {
     public ElnMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModRegistries.register(modEventBus);
+        mods.eln.furnace.FurnaceRegistries.register(modEventBus);
+        mods.eln.relaydiode.RelayDiodeRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(WorldCircuitManager.class);
