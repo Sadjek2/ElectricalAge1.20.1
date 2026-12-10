@@ -29,6 +29,8 @@ public final class ElnMod {
         mods.eln.relaydiode.RelayDiodeRegistries.register(modEventBus);
         mods.eln.solar.SolarRegistries.register(modEventBus);
         mods.eln.redstoneio.RedstoneIoRegistries.register(modEventBus);
+        mods.eln.capacitor.CapacitorRegistries.register(modEventBus);
+        mods.eln.wiki.WikiRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(WorldCircuitManager.class);

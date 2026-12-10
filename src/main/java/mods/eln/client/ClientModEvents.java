@@ -32,6 +32,7 @@ public final class ClientModEvents {
             mods.eln.relaydiode.RelayDiodeRegistries.registerClient();
             mods.eln.solar.SolarRegistries.registerClient();
             mods.eln.redstoneio.RedstoneIoRegistries.registerClient();
+            mods.eln.capacitor.CapacitorRegistries.registerClient();
         });
     }
 

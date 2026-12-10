@@ -1,0 +1,9 @@
+{
+  "loader": "forge:obj",
+  "model": "eln:models/block/power_capacitor.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "eln:block/power_capacitor_power_electric_primitives"
+  }
+}
