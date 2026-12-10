@@ -212,6 +212,19 @@ public class ElectricalRelayBlockEntity extends BlockEntity implements IElnElect
     }
 
     @Override
+    public void setBlockState(BlockState newState) {
+        BlockState oldState = getBlockState();
+        super.setBlockState(newState);
+        if (level != null && !level.isClientSide()
+                && oldState != null
+                && oldState.hasProperty(ElectricalRelayBlock.FACING)
+                && newState.hasProperty(ElectricalRelayBlock.FACING)
+                && oldState.getValue(ElectricalRelayBlock.FACING) != newState.getValue(ElectricalRelayBlock.FACING)) {
+            WorldCircuitManager.refreshConnections(level, this);
+        }
+    }
+
+    @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putBoolean(TAG_SWITCH_STATE, core.isSwitchState());

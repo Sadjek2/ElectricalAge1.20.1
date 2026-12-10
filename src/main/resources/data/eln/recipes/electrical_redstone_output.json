@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CTR"
+  ],
+  "key": {
+    "C": { "item": "eln:copper_cable" },
+    "T": { "item": "minecraft:redstone_torch" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "result": {
+    "item": "eln:electrical_redstone_output",
+    "count": 1
+  }
+}

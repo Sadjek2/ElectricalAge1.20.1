@@ -40,11 +40,29 @@ public interface IElnConnectable {
     }
 
     static BlockState withHorizontalConnections(BlockState state, BlockGetter level, BlockPos pos) {
+        IElnConnectable self = state.getBlock() instanceof IElnConnectable c ? c : null;
         for (var entry : HORIZONTAL_CONN_PROPS.entrySet()) {
-            boolean connected = level.getBlockState(pos.relative(entry.getKey())).getBlock() instanceof IElnConnectable;
-            state = state.setValue(entry.getValue(), connected);
+            Direction dir = entry.getKey();
+            BlockPos neighborPos = pos.relative(dir);
+            BlockState neighborState = level.getBlockState(neighborPos);
+            boolean selfOk = self == null || self.canConnectOnFace(state, level, pos, dir);
+            boolean neighborOk = neighborState.getBlock() instanceof IElnConnectable neighbor
+                    && neighbor.canConnectOnFace(neighborState, level, neighborPos, dir.getOpposite());
+            state = state.setValue(entry.getValue(), selfOk && neighborOk);
         }
         return state;
+    }
+
+    static BlockState updateHorizontalConnection(BlockState state, BlockGetter level, BlockPos pos,
+                                                 Direction dir, BlockPos neighborPos, BlockState neighborState) {
+        BooleanProperty prop = HORIZONTAL_CONN_PROPS.get(dir);
+        if (prop == null) {
+            return state;
+        }
+        boolean selfOk = !(state.getBlock() instanceof IElnConnectable self) || self.canConnectOnFace(state, level, pos, dir);
+        boolean neighborOk = neighborState.getBlock() instanceof IElnConnectable neighbor
+                && neighbor.canConnectOnFace(neighborState, level, neighborPos, dir.getOpposite());
+        return state.setValue(prop, selfOk && neighborOk);
     }
 
     static BlockState updateHorizontalConnection(BlockState state, Direction dir, BlockState neighborState) {
@@ -53,5 +71,12 @@ public interface IElnConnectable {
             return state;
         }
         return state.setValue(prop, neighborState.getBlock() instanceof IElnConnectable);
+    }
+
+    /**
+     * Returns {@code true} if this block exposes an electrical port on {@code face}.
+     */
+    default boolean canConnectOnFace(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+        return true;
     }
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "CQC",
+    "III"
+  ],
+  "key": {
+    "L": { "item": "minecraft:lapis_lazuli" },
+    "Q": { "item": "minecraft:quartz" },
+    "C": { "item": "eln:copper_cable" },
+    "I": { "item": "minecraft:iron_ingot" }
+  },
+  "result": {
+    "item": "eln:solar_panel_small",
+    "count": 1
+  }
+}

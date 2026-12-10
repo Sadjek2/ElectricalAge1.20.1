@@ -91,5 +91,18 @@
   "gui.eln.relay.normally_open": "Normally open",
   "gui.eln.relay.normally_closed": "Normally closed",
   "gui.eln.relay.state_closed": "State: Closed",
-  "gui.eln.relay.state_open": "State: Open"
+  "gui.eln.relay.state_open": "State: Open",
+  "block.eln.solar_panel_small": "Small Solar Panel",
+  "block.eln.solar_panel_small_rotating": "Small Rotating Solar Panel",
+  "block.eln.solar_panel_2x3": "2x3 Solar Panel",
+  "block.eln.solar_panel_2x3_rotating": "2x3 Rotating Solar Panel",
+  "block.eln.solar_panel_ghost": "Solar Panel",
+  "item.eln.solar_tracker": "Solar Tracker",
+  "tooltip.eln.solar_panel": "Produces power from solar radiation.",
+  "tooltip.eln.solar_tracker": "Solar panel upgrade: tracks the sun automatically.",
+  "gui.eln.solar.night": "It is night",
+  "block.eln.electrical_redstone_input": "Redstone-to-Voltage Converter",
+  "block.eln.electrical_redstone_output": "Voltage-to-Redstone Converter",
+  "tooltip.eln.electrical_redstone_input": "Converts Redstone signal to an electrical voltage.",
+  "tooltip.eln.electrical_redstone_output": "Converts electrical voltage into a Redstone signal."
 }

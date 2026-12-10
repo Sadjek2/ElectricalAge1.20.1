@@ -49,7 +49,10 @@ public record CopperCableVisualState(
         int mask = 0;
         int count = 0;
         for (Direction dir : Direction.values()) {
-            if (level.getBlockState(pos.relative(dir)).getBlock() instanceof IElnConnectable) {
+            BlockPos neighborPos = pos.relative(dir);
+            BlockState neighborState = level.getBlockState(neighborPos);
+            if (neighborState.getBlock() instanceof IElnConnectable conn
+                    && conn.canConnectOnFace(neighborState, level, neighborPos, dir.getOpposite())) {
                 mask |= (1 << dir.get3DDataValue());
                 count++;
             }

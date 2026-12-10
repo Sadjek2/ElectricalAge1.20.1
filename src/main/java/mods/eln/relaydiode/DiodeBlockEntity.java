@@ -131,6 +131,19 @@ public class DiodeBlockEntity extends BlockEntity implements IElnElectricalNode 
     }
 
     @Override
+    public void setBlockState(BlockState newState) {
+        BlockState oldState = getBlockState();
+        super.setBlockState(newState);
+        if (level != null && !level.isClientSide()
+                && oldState != null
+                && oldState.hasProperty(DiodeBlock.FACING)
+                && newState.hasProperty(DiodeBlock.FACING)
+                && oldState.getValue(DiodeBlock.FACING) != newState.getValue(DiodeBlock.FACING)) {
+            WorldCircuitManager.refreshConnections(level, this);
+        }
+    }
+
+    @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putDouble(TAG_TEMPERATURE, core.getTemperatureC());

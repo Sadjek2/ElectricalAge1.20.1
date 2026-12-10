@@ -65,6 +65,11 @@ public class ElectricalFurnaceBlock extends BaseEntityBlock implements IElnConne
     }
 
     @Override
+    public boolean canConnectOnFace(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+        return face == state.getValue(FACING).getOpposite();
+    }
+
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return IElnConnectable.withHorizontalConnections(
                 this.defaultBlockState()
@@ -84,7 +89,7 @@ public class ElectricalFurnaceBlock extends BaseEntityBlock implements IElnConne
             BlockPos pos,
             BlockPos neighborPos
     ) {
-        return IElnConnectable.updateHorizontalConnection(state, direction, neighborState);
+        return IElnConnectable.updateHorizontalConnection(state, level, pos, direction, neighborPos, neighborState);
     }
 
     @Override

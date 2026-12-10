@@ -30,6 +30,8 @@ public final class ClientModEvents {
             MenuScreens.register(ModRegistries.DC_GENERATOR_MENU.get(), DcGeneratorScreen::new);
             mods.eln.furnace.FurnaceRegistries.registerClient();
             mods.eln.relaydiode.RelayDiodeRegistries.registerClient();
+            mods.eln.solar.SolarRegistries.registerClient();
+            mods.eln.redstoneio.RedstoneIoRegistries.registerClient();
         });
     }
 
@@ -39,11 +41,17 @@ public final class ClientModEvents {
             event.register(id);
         }
         event.register(SwitchBlockEntityRenderer.SWITCH_LEVER_MODEL);
+        event.register(mods.eln.solar.SolarPanelBlockEntityRenderer.SMALL_ROTATING_PANEL_MODEL);
+        event.register(mods.eln.solar.SolarPanelBlockEntityRenderer.BIG_ROTATING_PANEL_MODEL);
     }
 
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModRegistries.NODE_BLOCK_ENTITY.get(), SwitchBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(
+                mods.eln.solar.SolarRegistries.SOLAR_PANEL_BLOCK_ENTITY.get(),
+                mods.eln.solar.SolarPanelBlockEntityRenderer::new
+        );
     }
 
     @SubscribeEvent

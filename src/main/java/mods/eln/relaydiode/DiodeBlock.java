@@ -36,7 +36,8 @@ import java.util.Locale;
  */
 public class DiodeBlock extends BaseEntityBlock implements IElnConnectable {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 6.0, 14.0);
+    private static final VoxelShape SHAPE_NS = Block.box(5.0, 0.0, 0.0, 11.0, 6.0, 16.0);
+    private static final VoxelShape SHAPE_EW = Block.box(0.0, 0.0, 5.0, 16.0, 6.0, 11.0);
 
     private final DiodeTier tier;
 
@@ -59,21 +60,37 @@ public class DiodeBlock extends BaseEntityBlock implements IElnConnectable {
     }
 
     @Override
+    public boolean canConnectOnFace(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+        Direction facing = state.getValue(FACING);
+        return face == facing || face == facing.getOpposite();
+    }
+
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction facing = context.getHorizontalDirection().getOpposite();
         BlockState base = defaultBlockState().setValue(FACING, facing);
-        return withAxialConnections(base, facing, context.getLevel(), context.getClickedPos());
+        return IElnConnectable.withHorizontalConnections(base, context.getLevel(), context.getClickedPos());
     }
 
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
-        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+        BlockState rotated = state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+        boolean n = state.getValue(CONN_NORTH);
+        boolean e = state.getValue(CONN_EAST);
+        boolean s = state.getValue(CONN_SOUTH);
+        boolean w = state.getValue(CONN_WEST);
+        return switch (rotation) {
+            case NONE -> rotated;
+            case CLOCKWISE_90 -> rotated.setValue(CONN_NORTH, w).setValue(CONN_EAST, n).setValue(CONN_SOUTH, e).setValue(CONN_WEST, s);
+            case CLOCKWISE_180 -> rotated.setValue(CONN_NORTH, s).setValue(CONN_EAST, w).setValue(CONN_SOUTH, n).setValue(CONN_WEST, e);
+            case COUNTERCLOCKWISE_90 -> rotated.setValue(CONN_NORTH, e).setValue(CONN_EAST, s).setValue(CONN_SOUTH, w).setValue(CONN_WEST, n);
+        };
     }
 
     @Override
     public BlockState rotate(BlockState state, LevelAccessor level, BlockPos pos, Rotation direction) {
         BlockState rotated = rotate(state, direction);
-        rotated = withAxialConnections(rotated, rotated.getValue(FACING), level, pos);
+        rotated = IElnConnectable.withHorizontalConnections(rotated, level, pos);
         if (level instanceof Level lvl && !lvl.isClientSide()
                 && lvl.getBlockEntity(pos) instanceof IElnElectricalNode node) {
             WorldCircuitManager.refreshConnections(lvl, node);
@@ -95,27 +112,12 @@ public class DiodeBlock extends BaseEntityBlock implements IElnConnectable {
             BlockPos pos,
             BlockPos neighborPos
     ) {
-        Direction facing = state.getValue(FACING);
-        if (direction != facing && direction != facing.getOpposite()) {
-            var prop = IElnConnectable.HORIZONTAL_CONN_PROPS.get(direction);
-            return prop != null ? state.setValue(prop, false) : state;
-        }
-        return IElnConnectable.updateHorizontalConnection(state, direction, neighborState);
-    }
-
-    private static BlockState withAxialConnections(BlockState state, Direction facing, LevelAccessor level, BlockPos pos) {
-        for (var entry : IElnConnectable.HORIZONTAL_CONN_PROPS.entrySet()) {
-            Direction dir = entry.getKey();
-            boolean connected = (dir == facing || dir == facing.getOpposite())
-                    && level.getBlockState(pos.relative(dir)).getBlock() instanceof IElnConnectable;
-            state = state.setValue(entry.getValue(), connected);
-        }
-        return state;
+        return IElnConnectable.updateHorizontalConnection(state, level, pos, direction, neighborPos, neighborState);
     }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return state.getValue(FACING).getAxis() == Direction.Axis.X ? SHAPE_EW : SHAPE_NS;
     }
 
     @Override

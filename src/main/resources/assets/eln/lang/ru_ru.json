@@ -91,5 +91,18 @@
   "gui.eln.relay.normally_open": "Нормально разомкнуто (NO)",
   "gui.eln.relay.normally_closed": "Нормально замкнуто (NC)",
   "gui.eln.relay.state_closed": "Состояние: Замкнуто",
-  "gui.eln.relay.state_open": "Состояние: Разомкнуто"
+  "gui.eln.relay.state_open": "Состояние: Разомкнуто",
+  "block.eln.solar_panel_small": "Малая солнечная панель",
+  "block.eln.solar_panel_small_rotating": "Малая поворотная солнечная панель",
+  "block.eln.solar_panel_2x3": "Солнечная панель 2x3",
+  "block.eln.solar_panel_2x3_rotating": "Поворотная солнечная панель 2x3",
+  "block.eln.solar_panel_ghost": "Солнечная панель",
+  "item.eln.solar_tracker": "Солнечный трекер",
+  "tooltip.eln.solar_panel": "Вырабатывает энергию из солнечного света.",
+  "tooltip.eln.solar_tracker": "Улучшение солнечной панели: автоматически следит за солнцем.",
+  "gui.eln.solar.night": "Сейчас ночь",
+  "block.eln.electrical_redstone_input": "Приемщик редстоун-сигнала",
+  "block.eln.electrical_redstone_output": "Испускатель редстоун-сигнала",
+  "tooltip.eln.electrical_redstone_input": "Конвертирует редстоун-сигнал в электрический сигнал.",
+  "tooltip.eln.electrical_redstone_output": "Конвертирует электрический сигнал в редстоун-сигнал."
 }

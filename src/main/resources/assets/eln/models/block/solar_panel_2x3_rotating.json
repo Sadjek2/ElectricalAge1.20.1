@@ -1,0 +1,9 @@
+{
+  "loader": "forge:obj",
+  "model": "eln:models/block/solar_panel_2x3_rotating.obj",
+  "flip_v": true,
+  "textures": {
+    "particle": "eln:block/solar_panel_2x3_big_solar_panel"
+  },
+  "emissive_ambient": false
+}
