@@ -14,6 +14,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraftforge.client.model.data.ModelData;
 
 import java.util.WeakHashMap;
@@ -66,14 +67,35 @@ public class SwitchBlockEntityRenderer implements BlockEntityRenderer<ElnNodeBlo
         boolean closed = state.getValue(SwitchBlock.CLOSED);
         float factor = stepAnimation(blockEntity, closed);
         Direction facing = state.getValue(SwitchBlock.FACING);
+        AttachFace face = state.hasProperty(SwitchBlock.FACE)
+                ? state.getValue(SwitchBlock.FACE)
+                : AttachFace.FLOOR;
+
+        int xDeg = switch (face) {
+            case FLOOR -> 0;
+            case WALL -> 90;
+            case CEILING -> 180;
+        };
+        int yDeg = switch (facing) {
+            case NORTH -> 0;
+            case EAST -> 90;
+            case SOUTH -> 180;
+            case WEST -> 270;
+            default -> 0;
+        };
 
         Minecraft mc = Minecraft.getInstance();
         BakedModel leverModel = mc.getModelManager().getModel(SWITCH_LEVER_MODEL);
 
         poseStack.pushPose();
-        // Match blockstate horizontal rotation around block center (0.5, 0.5, 0.5).
+        // Match blockstate rotation (x then y) around block center (0.5, 0.5, 0.5).
         poseStack.translate(0.5f, 0.5f, 0.5f);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0f - facing.toYRot()));
+        if (yDeg != 0) {
+            poseStack.mulPose(Axis.YP.rotationDegrees(-yDeg));
+        }
+        if (xDeg != 0) {
+            poseStack.mulPose(Axis.XP.rotationDegrees(-xDeg));
+        }
         poseStack.translate(-0.5f, -0.5f, -0.5f);
 
         // switch_lever is baked at alphaOff (+20 deg in 1.7.10); +40 deg around +X reaches alphaOn (-20 deg).

@@ -90,13 +90,21 @@ class OreResourcesIntegrityTest {
                     .get("model").getAsString();
             assertEquals("eln:block/" + id, variantModel, "Blockstate model mismatch for " + id);
 
-            // Block model
+            // Block model (2-layer overlay on vanilla 1.20.1 stone / deepslate)
             Path blockModelPath = ASSETS_ELN.resolve("models/block/" + id + ".json");
             assertFileExists(blockModelPath);
             JsonObject blockModel = readJsonObject(blockModelPath);
-            assertEquals("eln:block/" + id,
-                    blockModel.getAsJsonObject("textures").get("all").getAsString(),
-                    "Block model texture mismatch for " + id);
+            JsonObject textures = blockModel.getAsJsonObject("textures");
+            String baseOreId = id.startsWith("deepslate_") ? id.substring("deepslate_".length()) : id;
+            assertEquals("eln:block/" + baseOreId + "_overlay",
+                    textures.get("overlay").getAsString(),
+                    "Block model overlay texture mismatch for " + id);
+            if (id.startsWith("deepslate_")) {
+                assertEquals("minecraft:block/deepslate", textures.get("base_side").getAsString());
+                assertEquals("minecraft:block/deepslate_top", textures.get("base_top").getAsString());
+            } else {
+                assertEquals("minecraft:block/stone", textures.get("base").getAsString());
+            }
 
             // Item model for block
             Path itemModelPath = ASSETS_ELN.resolve("models/item/" + id + ".json");
@@ -105,10 +113,10 @@ class OreResourcesIntegrityTest {
             assertEquals("eln:block/" + id, itemModel.get("parent").getAsString(),
                     "Block item model parent mismatch for " + id);
 
-            // Block texture
-            Path texturePath = ASSETS_ELN.resolve("textures/block/" + id + ".png");
+            // Overlay texture
+            Path texturePath = ASSETS_ELN.resolve("textures/block/" + baseOreId + "_overlay.png");
             assertFileExists(texturePath);
-            assertTrue(Files.size(texturePath) > 0, "Block texture must not be empty: " + texturePath);
+            assertTrue(Files.size(texturePath) > 0, "Block overlay texture must not be empty: " + texturePath);
 
             // Loot table with silk_touch + ore_drops
             Path lootTablePath = DATA_ELN.resolve("loot_tables/blocks/" + id + ".json");

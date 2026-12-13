@@ -1,5 +1,6 @@
 package mods.eln.breaker;
 
+import mods.eln.blocks.SurfaceMountHelper;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.node.WorldCircuitManager;
 import mods.eln.sim.ElectricalLoad;
@@ -133,18 +134,19 @@ public class ElectricalBreakerBlockEntity extends BlockEntity implements IElnEle
 
     @Override
     public boolean canConnectInDirection(Direction direction) {
-        Direction facing = getBlockState().getValue(ElectricalBreakerBlock.FACING);
-        return direction == facing || direction == facing.getOpposite();
+        BlockState state = getBlockState();
+        return direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD)
+                || direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.BACK);
     }
 
     @Nullable
     @Override
     public ElectricalLoad getElectricalLoadForDirection(Direction direction) {
-        Direction facing = getBlockState().getValue(ElectricalBreakerBlock.FACING);
-        if (direction == facing) {
+        BlockState state = getBlockState();
+        if (direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD)) {
             return core.getALoad();
         }
-        if (direction == facing.getOpposite()) {
+        if (direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.BACK)) {
             return core.getBLoad();
         }
         return null;

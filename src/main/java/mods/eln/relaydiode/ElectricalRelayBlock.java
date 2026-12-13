@@ -1,6 +1,7 @@
 package mods.eln.relaydiode;
 
 import mods.eln.blocks.IElnConnectable;
+import mods.eln.blocks.SurfaceMountHelper;
 import mods.eln.items.MultimeterItem;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.node.WorldCircuitManager;
@@ -27,8 +28,10 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -46,12 +49,9 @@ import java.util.Locale;
  * Right-click opens the NO/NC configuration GUI.
  */
 public class ElectricalRelayBlock extends BaseEntityBlock implements IElnConnectable {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<AttachFace> FACE = SurfaceMountHelper.FACE;
+    public static final DirectionProperty FACING = SurfaceMountHelper.FACING;
     public static final BooleanProperty CLOSED = BooleanProperty.create("closed");
-    private static final VoxelShape SHAPE_LV_NS = Block.box(0.0, 0.0, 3.0, 16.0, 12.0, 13.0);
-    private static final VoxelShape SHAPE_LV_EW = Block.box(3.0, 0.0, 0.0, 13.0, 12.0, 16.0);
-    private static final VoxelShape SHAPE_SIGNAL_NS = Block.box(0.0, 0.0, 3.0, 16.0, 7.0, 13.0);
-    private static final VoxelShape SHAPE_SIGNAL_EW = Block.box(3.0, 0.0, 0.0, 13.0, 7.0, 16.0);
 
     private final ElectricalRelayTier tier;
 
@@ -60,6 +60,7 @@ public class ElectricalRelayBlock extends BaseEntityBlock implements IElnConnect
         this.tier = tier;
         this.registerDefaultState(IElnConnectable.defaultHorizontalConnections(
                 this.stateDefinition.any()
+                        .setValue(FACE, AttachFace.FLOOR)
                         .setValue(FACING, Direction.NORTH)
                         .setValue(CLOSED, false)
         ));
@@ -71,19 +72,20 @@ public class ElectricalRelayBlock extends BaseEntityBlock implements IElnConnect
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, CLOSED);
+        builder.add(FACE, FACING, CLOSED);
         IElnConnectable.addHorizontalConnectionProperties(builder);
     }
 
     @Override
     public boolean canConnectOnFace(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        return isPortDirection(state.getValue(FACING), face);
+        return face == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD)
+                || face == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.LEFT)
+                || face == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.RIGHT);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction facing = context.getHorizontalDirection().getOpposite();
-        BlockState base = defaultBlockState().setValue(FACING, facing).setValue(CLOSED, false);
+        BlockState base = SurfaceMountHelper.withPlacementOrientation(defaultBlockState(), context).setValue(CLOSED, false);
         return IElnConnectable.withHorizontalConnections(base, context.getLevel(), context.getClickedPos());
     }
 
@@ -160,11 +162,8 @@ public class ElectricalRelayBlock extends BaseEntityBlock implements IElnConnect
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        boolean ew = state.getValue(FACING).getAxis() == Direction.Axis.X;
-        if (tier == ElectricalRelayTier.SIGNAL) {
-            return ew ? SHAPE_SIGNAL_EW : SHAPE_SIGNAL_NS;
-        }
-        return ew ? SHAPE_LV_EW : SHAPE_LV_NS;
+        double height = tier == ElectricalRelayTier.SIGNAL ? 7.0 : 12.0;
+        return SurfaceMountHelper.rotateBox(3.0, 0.0, 0.0, 13.0, height, 16.0, state.getValue(FACE), state.getValue(FACING));
     }
 
     @Override

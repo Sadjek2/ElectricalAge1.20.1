@@ -1,6 +1,7 @@
 package mods.eln.breaker;
 
 import mods.eln.blocks.IElnConnectable;
+import mods.eln.blocks.SurfaceMountHelper;
 import mods.eln.items.MultimeterItem;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.node.WorldCircuitManager;
@@ -27,8 +28,10 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -46,15 +49,15 @@ import java.util.Locale;
  * Right-click opens the breaker control and threshold configuration GUI.
  */
 public class ElectricalBreakerBlock extends BaseEntityBlock implements IElnConnectable {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<AttachFace> FACE = SurfaceMountHelper.FACE;
+    public static final DirectionProperty FACING = SurfaceMountHelper.FACING;
     public static final BooleanProperty CLOSED = BooleanProperty.create("closed");
-    private static final VoxelShape SHAPE_NS = Block.box(3.0, 0.0, 0.0, 13.0, 10.0, 16.0);
-    private static final VoxelShape SHAPE_EW = Block.box(0.0, 0.0, 3.0, 16.0, 10.0, 13.0);
 
     public ElectricalBreakerBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(IElnConnectable.defaultHorizontalConnections(
                 this.stateDefinition.any()
+                        .setValue(FACE, AttachFace.FLOOR)
                         .setValue(FACING, Direction.NORTH)
                         .setValue(CLOSED, false)
         ));
@@ -62,20 +65,19 @@ public class ElectricalBreakerBlock extends BaseEntityBlock implements IElnConne
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, CLOSED);
+        builder.add(FACE, FACING, CLOSED);
         IElnConnectable.addHorizontalConnectionProperties(builder);
     }
 
     @Override
     public boolean canConnectOnFace(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        Direction facing = state.getValue(FACING);
-        return face == facing || face == facing.getOpposite();
+        return face == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD)
+                || face == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.BACK);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction facing = context.getHorizontalDirection().getOpposite();
-        BlockState base = defaultBlockState().setValue(FACING, facing).setValue(CLOSED, false);
+        BlockState base = SurfaceMountHelper.withPlacementOrientation(defaultBlockState(), context).setValue(CLOSED, false);
         return IElnConnectable.withHorizontalConnections(base, context.getLevel(), context.getClickedPos());
     }
 
@@ -146,7 +148,7 @@ public class ElectricalBreakerBlock extends BaseEntityBlock implements IElnConne
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(FACING).getAxis() == Direction.Axis.X ? SHAPE_EW : SHAPE_NS;
+        return SurfaceMountHelper.rotateBox(3.0, 0.0, 0.0, 13.0, 10.0, 16.0, state.getValue(FACE), state.getValue(FACING));
     }
 
     @Override

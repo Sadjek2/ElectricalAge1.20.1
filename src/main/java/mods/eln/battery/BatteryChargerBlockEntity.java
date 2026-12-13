@@ -1,5 +1,6 @@
 package mods.eln.battery;
 
+import mods.eln.blocks.SurfaceMountHelper;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.node.WorldCircuitManager;
 import mods.eln.node.WorldExplosion;
@@ -176,13 +177,13 @@ public class BatteryChargerBlockEntity extends BlockEntity implements IElnElectr
 
     @Override
     public boolean canConnectInDirection(Direction direction) {
-        return direction == getBlockState().getValue(BatteryChargerBlock.FACING);
+        return direction == SurfaceMountHelper.getPortDirection(getBlockState(), SurfaceMountHelper.LocalDir.FORWARD);
     }
 
     @Nullable
     @Override
     public ElectricalLoad getElectricalLoadForDirection(Direction direction) {
-        if (direction == getBlockState().getValue(BatteryChargerBlock.FACING)) {
+        if (direction == SurfaceMountHelper.getPortDirection(getBlockState(), SurfaceMountHelper.LocalDir.FORWARD)) {
             return core.getElectricalLoad();
         }
         return null;

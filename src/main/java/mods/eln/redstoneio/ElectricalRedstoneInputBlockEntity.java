@@ -1,5 +1,6 @@
 package mods.eln.redstoneio;
 
+import mods.eln.blocks.SurfaceMountHelper;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.node.WorldCircuitManager;
 import mods.eln.sim.ElectricalLoad;
@@ -64,13 +65,13 @@ public class ElectricalRedstoneInputBlockEntity extends BlockEntity implements I
 
     @Override
     public boolean canConnectInDirection(Direction direction) {
-        return direction == getBlockState().getValue(ElectricalRedstoneInputBlock.FACING);
+        return direction == SurfaceMountHelper.getPortDirection(getBlockState(), SurfaceMountHelper.LocalDir.FORWARD);
     }
 
     @Nullable
     @Override
     public ElectricalLoad getElectricalLoadForDirection(Direction direction) {
-        if (direction == getBlockState().getValue(ElectricalRedstoneInputBlock.FACING)) {
+        if (direction == SurfaceMountHelper.getPortDirection(getBlockState(), SurfaceMountHelper.LocalDir.FORWARD)) {
             return core.getOutputLoad();
         }
         return null;

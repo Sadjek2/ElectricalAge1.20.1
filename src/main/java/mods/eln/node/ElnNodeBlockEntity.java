@@ -5,6 +5,7 @@ import mods.eln.blocks.CopperCableVisualState;
 import mods.eln.blocks.DcGeneratorBlock;
 import mods.eln.blocks.FuelGeneratorBlock;
 import mods.eln.blocks.LampBlock;
+import mods.eln.blocks.SurfaceMountHelper;
 import mods.eln.blocks.SwitchBlock;
 import mods.eln.blocks.TestCapacitorBlock;
 import mods.eln.blocks.TestTransformerBlock;
@@ -243,8 +244,8 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider, IEl
         if (getNodeKind() == ElnNodeKind.SWITCH) {
             BlockState state = getBlockState();
             if (state.hasProperty(SwitchBlock.FACING)) {
-                Direction facing = state.getValue(SwitchBlock.FACING);
-                return direction == facing || direction == facing.getOpposite();
+                return direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD)
+                        || direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.BACK);
             }
             return direction == Direction.NORTH || direction == Direction.SOUTH;
         }
@@ -291,13 +292,19 @@ public class ElnNodeBlockEntity extends BlockEntity implements MenuProvider, IEl
         ElnNodeKind kind = getNodeKind();
         if (kind == ElnNodeKind.SWITCH) {
             BlockState state = getBlockState();
-            Direction facing = state.hasProperty(SwitchBlock.FACING)
-                    ? state.getValue(SwitchBlock.FACING)
-                    : Direction.NORTH;
-            if (direction == facing) {
+            if (state.hasProperty(SwitchBlock.FACING)) {
+                if (direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD)) {
+                    return primaryLoad;
+                }
+                if (direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.BACK)) {
+                    return secondaryLoad;
+                }
+                return null;
+            }
+            if (direction == Direction.NORTH) {
                 return primaryLoad;
             }
-            if (direction == facing.getOpposite()) {
+            if (direction == Direction.SOUTH) {
                 return secondaryLoad;
             }
             return null;

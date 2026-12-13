@@ -1,6 +1,7 @@
 package mods.eln.relaydiode;
 
 import mods.eln.blocks.IElnConnectable;
+import mods.eln.blocks.SurfaceMountHelper;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.node.WorldCircuitManager;
 import net.minecraft.ChatFormatting;
@@ -22,7 +23,9 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
@@ -35,9 +38,8 @@ import java.util.Locale;
  * Conducts current from Anode ({@code FACING}) to Cathode ({@code FACING.getOpposite()}).
  */
 public class DiodeBlock extends BaseEntityBlock implements IElnConnectable {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    private static final VoxelShape SHAPE_NS = Block.box(5.0, 0.0, 0.0, 11.0, 6.0, 16.0);
-    private static final VoxelShape SHAPE_EW = Block.box(0.0, 0.0, 5.0, 16.0, 6.0, 11.0);
+    public static final EnumProperty<AttachFace> FACE = SurfaceMountHelper.FACE;
+    public static final DirectionProperty FACING = SurfaceMountHelper.FACING;
 
     private final DiodeTier tier;
 
@@ -45,7 +47,9 @@ public class DiodeBlock extends BaseEntityBlock implements IElnConnectable {
         super(properties);
         this.tier = tier;
         this.registerDefaultState(IElnConnectable.defaultHorizontalConnections(
-                this.stateDefinition.any().setValue(FACING, Direction.NORTH)
+                this.stateDefinition.any()
+                        .setValue(FACE, AttachFace.FLOOR)
+                        .setValue(FACING, Direction.NORTH)
         ));
     }
 
@@ -55,20 +59,19 @@ public class DiodeBlock extends BaseEntityBlock implements IElnConnectable {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACE, FACING);
         IElnConnectable.addHorizontalConnectionProperties(builder);
     }
 
     @Override
     public boolean canConnectOnFace(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        Direction facing = state.getValue(FACING);
-        return face == facing || face == facing.getOpposite();
+        return face == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD)
+                || face == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.BACK);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction facing = context.getHorizontalDirection().getOpposite();
-        BlockState base = defaultBlockState().setValue(FACING, facing);
+        BlockState base = SurfaceMountHelper.withPlacementOrientation(defaultBlockState(), context);
         return IElnConnectable.withHorizontalConnections(base, context.getLevel(), context.getClickedPos());
     }
 
@@ -117,7 +120,7 @@ public class DiodeBlock extends BaseEntityBlock implements IElnConnectable {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(FACING).getAxis() == Direction.Axis.X ? SHAPE_EW : SHAPE_NS;
+        return SurfaceMountHelper.rotateBox(5.0, 0.0, 0.0, 11.0, 6.0, 16.0, state.getValue(FACE), state.getValue(FACING));
     }
 
     @Override

@@ -1,6 +1,7 @@
 package mods.eln.battery;
 
 import mods.eln.blocks.IElnConnectable;
+import mods.eln.blocks.SurfaceMountHelper;
 import mods.eln.items.MultimeterItem;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.node.WorldCircuitManager;
@@ -28,7 +29,9 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -44,31 +47,32 @@ import java.util.List;
  * Single-port electrical consumer: {@code FACING} is the electrical input port.
  */
 public class BatteryChargerBlock extends BaseEntityBlock implements IElnConnectable {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 12.0, 15.0);
+    public static final EnumProperty<AttachFace> FACE = SurfaceMountHelper.FACE;
+    public static final DirectionProperty FACING = SurfaceMountHelper.FACING;
 
     public BatteryChargerBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(IElnConnectable.defaultHorizontalConnections(
-                this.stateDefinition.any().setValue(FACING, Direction.NORTH)
+                this.stateDefinition.any()
+                        .setValue(FACE, AttachFace.FLOOR)
+                        .setValue(FACING, Direction.NORTH)
         ));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACE, FACING);
         IElnConnectable.addHorizontalConnectionProperties(builder);
     }
 
     @Override
     public boolean canConnectOnFace(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        return face == state.getValue(FACING);
+        return face == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction facing = context.getHorizontalDirection().getOpposite();
-        BlockState base = defaultBlockState().setValue(FACING, facing);
+        BlockState base = SurfaceMountHelper.withPlacementOrientation(defaultBlockState(), context);
         return IElnConnectable.withHorizontalConnections(base, context.getLevel(), context.getClickedPos());
     }
 
@@ -155,7 +159,7 @@ public class BatteryChargerBlock extends BaseEntityBlock implements IElnConnecta
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return SurfaceMountHelper.rotateBox(1.0, 0.0, 1.0, 15.0, 12.0, 15.0, state.getValue(FACE), state.getValue(FACING));
     }
 
     @Override

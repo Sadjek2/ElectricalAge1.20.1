@@ -1,5 +1,6 @@
 package mods.eln.relaydiode;
 
+import mods.eln.blocks.SurfaceMountHelper;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.node.WorldCircuitManager;
 import mods.eln.node.WorldExplosion;
@@ -135,23 +136,23 @@ public class ElectricalRelayBlockEntity extends BlockEntity implements IElnElect
 
     @Override
     public boolean canConnectInDirection(Direction direction) {
-        Direction facing = getBlockState().getValue(ElectricalRelayBlock.FACING);
-        return direction == facing
-                || direction == facing.getCounterClockWise()
-                || direction == facing.getClockWise();
+        BlockState state = getBlockState();
+        return direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD)
+                || direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.LEFT)
+                || direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.RIGHT);
     }
 
     @Nullable
     @Override
     public ElectricalLoad getElectricalLoadForDirection(Direction direction) {
-        Direction facing = getBlockState().getValue(ElectricalRelayBlock.FACING);
-        if (direction == facing) {
+        BlockState state = getBlockState();
+        if (direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD)) {
             return core.getGateLoad();
         }
-        if (direction == facing.getCounterClockWise()) {
+        if (direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.LEFT)) {
             return core.getALoad();
         }
-        if (direction == facing.getClockWise()) {
+        if (direction == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.RIGHT)) {
             return core.getBLoad();
         }
         return null;

@@ -1,6 +1,7 @@
 package mods.eln.redstoneio;
 
 import mods.eln.blocks.IElnConnectable;
+import mods.eln.blocks.SurfaceMountHelper;
 import mods.eln.items.MultimeterItem;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.node.WorldCircuitManager;
@@ -26,8 +27,10 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -43,14 +46,15 @@ import java.util.Locale;
  * through the electrical port on {@code FACING}.
  */
 public class ElectricalRedstoneInputBlock extends BaseEntityBlock implements IElnConnectable {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<AttachFace> FACE = SurfaceMountHelper.FACE;
+    public static final DirectionProperty FACING = SurfaceMountHelper.FACING;
     public static final IntegerProperty POWER = BlockStateProperties.POWER;
-    private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 3.0, 13.0);
 
     public ElectricalRedstoneInputBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(IElnConnectable.defaultHorizontalConnections(
                 this.stateDefinition.any()
+                        .setValue(FACE, AttachFace.FLOOR)
                         .setValue(FACING, Direction.NORTH)
                         .setValue(POWER, 0)
         ));
@@ -58,20 +62,20 @@ public class ElectricalRedstoneInputBlock extends BaseEntityBlock implements IEl
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, POWER);
+        builder.add(FACE, FACING, POWER);
         IElnConnectable.addHorizontalConnectionProperties(builder);
     }
 
     @Override
     public boolean canConnectOnFace(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
-        return face == state.getValue(FACING);
+        return face == SurfaceMountHelper.getPortDirection(state, SurfaceMountHelper.LocalDir.FORWARD);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction facing = context.getHorizontalDirection().getOpposite();
-        BlockState base = defaultBlockState().setValue(FACING, facing).setValue(POWER, 0);
-        return withSinglePortConnection(base, facing, context.getLevel(), context.getClickedPos());
+        BlockState base = SurfaceMountHelper.withPlacementOrientation(defaultBlockState(), context).setValue(POWER, 0);
+        Direction portDir = SurfaceMountHelper.getPortDirection(base, SurfaceMountHelper.LocalDir.FORWARD);
+        return withSinglePortConnection(base, portDir, context.getLevel(), context.getClickedPos());
     }
 
     @Override
@@ -184,7 +188,7 @@ public class ElectricalRedstoneInputBlock extends BaseEntityBlock implements IEl
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return SurfaceMountHelper.rotateBox(3.0, 0.0, 3.0, 13.0, 3.0, 13.0, state.getValue(FACE), state.getValue(FACING));
     }
 
     @Override
