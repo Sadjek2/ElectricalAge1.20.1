@@ -6,6 +6,13 @@
 
 ## [Unreleased]
 
+### [2026-12-13] — Разработчик: `heck43`
+#### Added
+- **Руды и генерация мира (`mods.eln.ore`, задача #9):**
+  - Портированы рудные блоки и материалы из `ore/` 1.7.10 (с использованием ванильной меди через Forge-теги): [ElnOreType.java](src/main/java/mods/eln/ore/ElnOreType.java), [ElnOreBlock.java](src/main/java/mods/eln/ore/ElnOreBlock.java), [OreRegistries.java](src/main/java/mods/eln/ore/OreRegistries.java) (`lead_ore`, `deepslate_lead_ore`, `tungsten_ore`, `deepslate_tungsten_ore`, `cinnabar_ore`, `deepslate_cinnabar_ore`; `raw_lead`, `lead_ingot`, `lead_dust`, `lead_plate`, `raw_tungsten`, `tungsten_ingot`, `tungsten_dust`, `tungsten_plate`, `cinnabar_dust`, `mercury`).
+  - Добавлены worldgen (`configured_feature`, `placed_feature`, `biome_modifier` для Overworld), таблицы лута (Silk Touch / Fortune), 22 рецепта плавки/обжига, теги `minecraft:mineable/pickaxe`, `needs_iron_tool`/`needs_diamond_tool`, Forge-теги `forge:ores/*`, `forge:ingots/*`, `forge:dusts/*`, `forge:plates/*`, `forge:raw_materials/*`, текстуры и локализация `en_us`/`ru_ru`.
+  - Добавлены независимые тесты [OreSpecTest.java](src/test/java/mods/eln/ore/OreSpecTest.java) (`6` тестов) и [OreResourcesIntegrityTest.java](src/test/java/mods/eln/ore/OreResourcesIntegrityTest.java) (`4` теста).
+
 ### [2026-12-10] — Разработчик: `FMMAWR`
 #### Added
 - **Силовой конденсатор (`mods.eln.capacitor`, `14:18`):**

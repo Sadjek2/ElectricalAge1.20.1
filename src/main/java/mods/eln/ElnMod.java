@@ -31,6 +31,7 @@ public final class ElnMod {
         mods.eln.redstoneio.RedstoneIoRegistries.register(modEventBus);
         mods.eln.capacitor.CapacitorRegistries.register(modEventBus);
         mods.eln.wiki.WikiRegistries.register(modEventBus);
+        mods.eln.ore.OreRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(WorldCircuitManager.class);

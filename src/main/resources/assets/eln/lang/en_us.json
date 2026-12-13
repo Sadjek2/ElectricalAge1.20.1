@@ -217,5 +217,21 @@
   "wiki.eln.page.solar_tracker.summary": "Upgrade module that automatically aims rotating Solar Panels toward the sun.",
   "wiki.eln.page.solar_tracker.specs": "Compatible with: Small Rotating Solar Panel, 2x3 Rotating Solar Panel.",
   "wiki.eln.page.solar_tracker.ports": "Inserted into the Solar Panel's internal upgrade slot via its GUI.",
-  "wiki.eln.page.solar_tracker.guide": "1. Right-click a Rotating Solar Panel to open its GUI.\n2. Place the Solar Tracker into the tracker slot to enable automatic sun tracking."
+  "wiki.eln.page.solar_tracker.guide": "1. Right-click a Rotating Solar Panel to open its GUI.\n2. Place the Solar Tracker into the tracker slot to enable automatic sun tracking.",
+  "block.eln.lead_ore": "Lead Ore",
+  "block.eln.deepslate_lead_ore": "Deepslate Lead Ore",
+  "block.eln.tungsten_ore": "Tungsten Ore",
+  "block.eln.deepslate_tungsten_ore": "Deepslate Tungsten Ore",
+  "block.eln.cinnabar_ore": "Cinnabar Ore",
+  "block.eln.deepslate_cinnabar_ore": "Deepslate Cinnabar Ore",
+  "item.eln.raw_lead": "Raw Lead",
+  "item.eln.lead_ingot": "Lead Ingot",
+  "item.eln.lead_dust": "Lead Dust",
+  "item.eln.lead_plate": "Lead Plate",
+  "item.eln.raw_tungsten": "Raw Tungsten",
+  "item.eln.tungsten_ingot": "Tungsten Ingot",
+  "item.eln.tungsten_dust": "Tungsten Dust",
+  "item.eln.tungsten_plate": "Tungsten Plate",
+  "item.eln.cinnabar_dust": "Cinnabar Dust",
+  "item.eln.mercury": "Mercury"
 }

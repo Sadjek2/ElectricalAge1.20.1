@@ -217,5 +217,21 @@
   "wiki.eln.page.solar_tracker.summary": "Модуль улучшения для автоматического наведения поворотных солнечных панелей на солнце.",
   "wiki.eln.page.solar_tracker.specs": "Совместим с: Small Rotating Solar Panel, 2x3 Rotating Solar Panel.",
   "wiki.eln.page.solar_tracker.ports": "Устанавливается во внутренний слот улучшения через GUI солнечной панели.",
-  "wiki.eln.page.solar_tracker.guide": "1. Откройте интерфейс поворотной солнечной панели (ПКМ).\n2. Поместите Солнечный трекер в соответствующий слот."
+  "wiki.eln.page.solar_tracker.guide": "1. Откройте интерфейс поворотной солнечной панели (ПКМ).\n2. Поместите Солнечный трекер в соответствующий слот.",
+  "block.eln.lead_ore": "Свинцовая руда",
+  "block.eln.deepslate_lead_ore": "Глубинносланцевая свинцовая руда",
+  "block.eln.tungsten_ore": "Вольфрамовая руда",
+  "block.eln.deepslate_tungsten_ore": "Глубинносланцевая вольфрамовая руда",
+  "block.eln.cinnabar_ore": "Киноварная руда",
+  "block.eln.deepslate_cinnabar_ore": "Глубинносланцевая киноварная руда",
+  "item.eln.raw_lead": "Необработанный свинец",
+  "item.eln.lead_ingot": "Свинцовый слиток",
+  "item.eln.lead_dust": "Свинцовая пыль",
+  "item.eln.lead_plate": "Свинцовая пластина",
+  "item.eln.raw_tungsten": "Необработанный вольфрам",
+  "item.eln.tungsten_ingot": "Вольфрамовый слиток",
+  "item.eln.tungsten_dust": "Вольфрамовая пыль",
+  "item.eln.tungsten_plate": "Вольфрамовая пластина",
+  "item.eln.cinnabar_dust": "Киноварная пыль",
+  "item.eln.mercury": "Ртуть"
 }
