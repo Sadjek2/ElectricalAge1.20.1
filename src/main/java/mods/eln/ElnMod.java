@@ -2,6 +2,7 @@ package mods.eln;
 
 import com.mojang.logging.LogUtils;
 import mods.eln.core.ElnCommand;
+import mods.eln.core.ElnConfig;
 import mods.eln.core.ModRegistries;
 import mods.eln.network.ElnNetwork;
 import mods.eln.node.WorldCircuitManager;
@@ -9,7 +10,9 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
@@ -23,6 +26,7 @@ public final class ElnMod {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ElnMod() {
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ElnConfig.SPEC);
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModRegistries.register(modEventBus);
         mods.eln.furnace.FurnaceRegistries.register(modEventBus);

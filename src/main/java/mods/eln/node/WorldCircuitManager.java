@@ -1,5 +1,6 @@
 package mods.eln.node;
 
+import mods.eln.core.ElnConfig;
 import mods.eln.sim.ElectricalConnection;
 import mods.eln.sim.ElectricalLoad;
 import mods.eln.sim.Simulator;
@@ -41,13 +42,29 @@ public final class WorldCircuitManager {
     private record EdgePair(ElectricalConnection electrical, ThermalConnection thermal) {}
 
     private static final class LevelContext {
-        final Simulator simulator = new Simulator(TICK_DT_SECONDS, TICK_DT_SECONDS, 1, TICK_DT_SECONDS);
+        final Simulator simulator;
         final Map<BlockPos, IElnElectricalNode> nodes = new HashMap<>();
         final Map<EdgeKey, EdgePair> edges = new HashMap<>();
 
         LevelContext() {
-            simulator.init();
+            this.simulator = createSimulator(ElnConfig.getSimulationSettings());
         }
+    }
+
+    /**
+     * Creates and initializes a {@link Simulator} using the given {@link ElnConfig.SimulationSettings}
+     * (or {@link ElnConfig#getSimulationSettings()} when {@code settings} is {@code null}).
+     */
+    public static Simulator createSimulator(ElnConfig.SimulationSettings settings) {
+        ElnConfig.SimulationSettings resolved = settings != null ? settings : ElnConfig.getSimulationSettings();
+        Simulator simulator = new Simulator(
+                TICK_DT_SECONDS,
+                resolved.electricalPeriodSeconds(),
+                resolved.electricalInterSystemOverSampling(),
+                resolved.thermalPeriodSeconds()
+        );
+        simulator.init();
+        return simulator;
     }
 
     private WorldCircuitManager() {
