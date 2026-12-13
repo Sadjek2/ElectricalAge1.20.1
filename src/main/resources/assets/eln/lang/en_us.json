@@ -233,5 +233,17 @@
   "item.eln.tungsten_dust": "Tungsten Dust",
   "item.eln.tungsten_plate": "Tungsten Plate",
   "item.eln.cinnabar_dust": "Cinnabar Dust",
-  "item.eln.mercury": "Mercury"
+  "item.eln.mercury": "Mercury",
+  "block.eln.battery_charger": "Battery Charger",
+  "item.eln.portable_battery": "Portable Battery",
+  "tooltip.eln.battery_charger": "Charges up to 4 portable batteries (50V, 800W)",
+  "gui.eln.battery_charger.power_on": "Power: ON",
+  "gui.eln.battery_charger.power_off": "Power: OFF",
+  "block.eln.electrical_breaker": "Electrical Breaker",
+  "tooltip.eln.electrical_breaker": "Protects LV 50V circuits against overcurrent and out-of-range voltage",
+  "gui.eln.breaker.set": "Set",
+  "gui.eln.breaker.switch_closed": "Switch: CLOSED",
+  "gui.eln.breaker.switch_open": "Switch: OPEN",
+  "gui.eln.breaker.state_closed": "CLOSED",
+  "gui.eln.breaker.state_open": "OPEN"
 }

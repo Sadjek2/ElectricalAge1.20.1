@@ -32,6 +32,8 @@ public final class ElnMod {
         mods.eln.capacitor.CapacitorRegistries.register(modEventBus);
         mods.eln.wiki.WikiRegistries.register(modEventBus);
         mods.eln.ore.OreRegistries.register(modEventBus);
+        mods.eln.battery.BatteryRegistries.register(modEventBus);
+        mods.eln.breaker.BreakerRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(WorldCircuitManager.class);

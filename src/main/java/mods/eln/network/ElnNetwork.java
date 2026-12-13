@@ -37,6 +37,16 @@ public final class ElnNetwork {
                 .decoder(UpdateDcGeneratorPacket::decode)
                 .consumerMainThread(UpdateDcGeneratorPacket::handle)
                 .add();
+        channel.messageBuilder(mods.eln.battery.ToggleBatteryChargerPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(mods.eln.battery.ToggleBatteryChargerPacket::encode)
+                .decoder(mods.eln.battery.ToggleBatteryChargerPacket::decode)
+                .consumerMainThread(mods.eln.battery.ToggleBatteryChargerPacket::handle)
+                .add();
+        channel.messageBuilder(mods.eln.breaker.UpdateBreakerPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(mods.eln.breaker.UpdateBreakerPacket::encode)
+                .decoder(mods.eln.breaker.UpdateBreakerPacket::decode)
+                .consumerMainThread(mods.eln.breaker.UpdateBreakerPacket::handle)
+                .add();
         ElnMod.LOGGER.info("Registered ElectricalAge network channel (protocol {}, {} packets).", PROTOCOL_VERSION, id);
     }
 

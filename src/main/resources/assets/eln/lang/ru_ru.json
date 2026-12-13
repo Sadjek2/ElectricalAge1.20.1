@@ -233,5 +233,17 @@
   "item.eln.tungsten_dust": "Вольфрамовая пыль",
   "item.eln.tungsten_plate": "Вольфрамовая пластина",
   "item.eln.cinnabar_dust": "Киноварная пыль",
-  "item.eln.mercury": "Ртуть"
+  "item.eln.mercury": "Ртуть",
+  "block.eln.battery_charger": "Зарядное устройство",
+  "item.eln.portable_battery": "Портативный аккумулятор",
+  "tooltip.eln.battery_charger": "Заряжает до 4 портативных аккумуляторов (50В, 800Вт)",
+  "gui.eln.battery_charger.power_on": "Питание: ВКЛ",
+  "gui.eln.battery_charger.power_off": "Питание: ВЫКЛ",
+  "block.eln.electrical_breaker": "Автоматический выключатель",
+  "tooltip.eln.electrical_breaker": "Защищает цепи 50В от перегрузки по току и выхода напряжения за пределы",
+  "gui.eln.breaker.set": "Задать",
+  "gui.eln.breaker.switch_closed": "Рубильник: ЗАМКНУТ",
+  "gui.eln.breaker.switch_open": "Рубильник: РАЗОМКНУТ",
+  "gui.eln.breaker.state_closed": "ЗАМКНУТ",
+  "gui.eln.breaker.state_open": "РАЗОМКНУТ"
 }
