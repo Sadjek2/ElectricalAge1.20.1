@@ -7,7 +7,16 @@
 ## [Unreleased]
 
 ### [2026-12-14] — Разработчик: `heck43`
+#### Added
+- **Конфигурируемые частоты симуляции и oversampling (`mods.eln.core`, задача #18):**
+  - Добавлен общий Forge-конфиг [ElnConfig.java](src/main/java/mods/eln/core/ElnConfig.java) (`ForgeConfigSpec`, секция `simulation`: `electricalFrequency = 20.0` Гц `[1.0..400.0]`, `electricalInterSystemOverSampling = 50` `[1..500]`, `thermalFrequency = 400.0` Гц `[1.0..2000.0]`), record `SimulationSettings` с клампингом и защитой от `NaN`/`Infinity`, регистрация в [ElnMod.java](src/main/java/mods/eln/ElnMod.java) и интеграция в [WorldCircuitManager.java](src/main/java/mods/eln/node/WorldCircuitManager.java) (`createSimulator(...)`).
+  - Добавлены unit-тесты [ElnConfigTest.java](src/test/java/mods/eln/core/ElnConfigTest.java), [ElnConfigIndependentTest.java](src/test/java/mods/eln/core/ElnConfigIndependentTest.java) и [WorldCircuitManagerConfigTest.java](src/test/java/mods/eln/node/WorldCircuitManagerConfigTest.java).
+- **Звуковая подсистема (`mods.eln.sound`, задача #13):**
+  - Перенесены все 42 недостающих `.ogg`-звука из `reference/eln-1.7.10` в нижнем регистре `snake_case` и сформирован [sounds.json](src/main/resources/assets/eln/sounds.json) на все 43 звуковых события (с сохранением `fuel_generator` в [ModRegistries.java](src/main/java/mods/eln/core/ModRegistries.java)).
+  - Реализованы [ElnSoundKey.java](src/main/java/mods/eln/sound/ElnSoundKey.java), [SoundRegistries.java](src/main/java/mods/eln/sound/SoundRegistries.java) (подключён в [ElnMod.java](src/main/java/mods/eln/ElnMod.java)), [SoundAttenuation.java](src/main/java/mods/eln/sound/SoundAttenuation.java) (пресеты `VERY_SMALL`/`SMALL`/`MID`/`FAR` и затухание через препятствия), [ElnLoopedSound.java](src/main/java/mods/eln/sound/ElnLoopedSound.java), [LoopedSoundManager.java](src/main/java/mods/eln/sound/LoopedSoundManager.java) и [ClientSoundEvents.java](src/main/java/mods/eln/sound/ClientSoundEvents.java).
+  - Добавлены тесты [SoundAttenuationTest.java](src/test/java/mods/eln/sound/SoundAttenuationTest.java), [SoundAssetsIntegrityTest.java](src/test/java/mods/eln/sound/SoundAssetsIntegrityTest.java) и [SoundSystemIndependentTest.java](src/test/java/mods/eln/sound/SoundSystemIndependentTest.java).
 #### Changed
+- В [docs/SIMULATION_API.md](docs/SIMULATION_API.md) обновлено описание инициализации `Simulator` в [WorldCircuitManager.java](src/main/java/mods/eln/node/WorldCircuitManager.java) через `ElnConfig`.
 - В [AGENTS.md](AGENTS.md) добавлен раздел «6. Независимая многоагентная проверка и приёмка» (чистый контекст для 2 независимых тестеров и 1 финального аудитора по `reference/eln-1.7.10` и `docs/PHYSICS_RULES.md` с возвратом на переработку новым разработчикам при выявлении расхождений).
 
 ### [2026-12-13] — Разработчик: `heck43`

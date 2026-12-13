@@ -18,7 +18,7 @@
 ## 2. Инициализация и шаг `Simulator` (`WorldCircuitManager`)
 
 На каждый загруженный `ServerLevel` в `WorldCircuitManager` создаётся один постоянный экземпляр `Simulator`:
-- `new Simulator(TICK_DT_SECONDS, TICK_DT_SECONDS, 1, TICK_DT_SECONDS)` (`TICK_DT_SECONDS = 0.05` с = 20 TPS), затем `simulator.init()`.
+- `WorldCircuitManager.createSimulator(ElnConfig.getSimulationSettings())` (`callPeriod = TICK_DT_SECONDS = 0.05` с = 20 TPS; из секции `simulation` общего конфига `ElnConfig`: `electricalFrequency` по умолчанию `20.0` Гц -> `electricalPeriod = 0.05` с, `electricalInterSystemOverSampling = 50`, `thermalFrequency = 400.0` Гц -> `thermalPeriod = 0.0025` с), затем `simulator.init()`.
 - При выгрузке измерения (`LevelEvent.Unload`) вызывается `simulator.stop()`, все узлы и рёбра очищаются.
 - На каждом серверном тике (`TickEvent.LevelTickEvent`, `Phase.END`):
   1. `preSimulatorStep(dt)` для всех активных узлов (обновление состояния переключателей, генераторов, трансформаторов, нагрузки).

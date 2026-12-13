@@ -2,7 +2,7 @@
   "root": "C:\\Users\\heck43\\projects\\ElectricalAge1.20.1",
   "stats": {
     "files": 25,
-    "edges": 20,
+    "edges": 22,
     "entry_points": 7
   },
   "entry_points": [
@@ -22,7 +22,9 @@
         "CHANGELOG.md",
         "PROJECT_IDEA.md",
         "README.md",
-        "docs/ARCHITECTURE.md"
+        "docs/ARCHITECTURE.md",
+        "docs/PHYSICS_RULES.md",
+        "docs/SIMULATION_API.md"
       ],
       "external_deps": [],
       "is_entry": true,
@@ -191,6 +193,7 @@
       "external_deps": [],
       "is_entry": false,
       "used_by": [
+        "AGENTS.md",
         "CHANGELOG.md"
       ]
     },
@@ -201,6 +204,7 @@
       "external_deps": [],
       "is_entry": false,
       "used_by": [
+        "AGENTS.md",
         "CHANGELOG.md"
       ]
     },

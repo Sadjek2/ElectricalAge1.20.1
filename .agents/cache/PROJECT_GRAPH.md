@@ -1,7 +1,7 @@
 # Project Dependency Graph
 
 - **Files indexed:** 25
-- **Internal dependency edges:** 20
+- **Internal dependency edges:** 22
 - **Entry points / Rules / Skills:** 7
 
 ## Entry Points & Key Roots
@@ -38,6 +38,8 @@ flowchart LR
     N0 --> N2
     N0 --> N3
     N0 --> N10
+    N0 --> N12
+    N0 --> N13
     N1 --> N0
     N1 --> N2
     N1 --> N3
@@ -59,7 +61,7 @@ flowchart LR
 ## Nodes & Chains
 
 ### `AGENTS.md` (rule)
-- **Depends on:** `CHANGELOG.md`, `PROJECT_IDEA.md`, `README.md`, `docs/ARCHITECTURE.md`
+- **Depends on:** `CHANGELOG.md`, `PROJECT_IDEA.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/PHYSICS_RULES.md`, `docs/SIMULATION_API.md`
 - **Used by:** `CHANGELOG.md`
 
 ### `CHANGELOG.md` (doc)
@@ -100,10 +102,10 @@ flowchart LR
 - **Used by:** `CHANGELOG.md`
 
 ### `docs/PHYSICS_RULES.md` (doc)
-- **Used by:** `CHANGELOG.md`
+- **Used by:** `AGENTS.md`, `CHANGELOG.md`
 
 ### `docs/SIMULATION_API.md` (doc)
-- **Used by:** `CHANGELOG.md`
+- **Used by:** `AGENTS.md`, `CHANGELOG.md`
 
 ### `reference/eln-1.7.10/CONTRIBUTING.md` (doc)
 - **Used by:** `reference/eln-1.7.10/README.md`
