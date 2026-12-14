@@ -35,6 +35,7 @@ public final class ClientModEvents {
             mods.eln.capacitor.CapacitorRegistries.registerClient();
             mods.eln.battery.BatteryRegistries.registerClient();
             mods.eln.breaker.BreakerRegistries.registerClient();
+            mods.eln.machines.MachineRegistries.registerClient();
         });
     }
 
