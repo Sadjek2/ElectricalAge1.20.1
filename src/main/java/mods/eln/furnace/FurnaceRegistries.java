@@ -90,26 +90,10 @@ public final class FurnaceRegistries {
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         MENUS.register(modEventBus);
-        modEventBus.addListener(FurnaceRegistries::addCreativeTabItems);
         FurnaceNetwork.register();
     }
 
     public static void registerClient() {
         MenuScreens.register(ELECTRICAL_FURNACE_MENU.get(), ElectricalFurnaceScreen::new);
-    }
-
-    private static void addCreativeTabItems(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS || event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
-            event.accept(ELECTRICAL_FURNACE_ITEM.get());
-        }
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS || event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
-            for (RegistryObject<Item> item : HEATING_ELEMENTS.values()) {
-                event.accept(item.get());
-            }
-            event.accept(THERMAL_INSULATION_ITEM.get());
-            event.accept(REGULATOR_ON_OFF_1_ITEM.get());
-            event.accept(REGULATOR_ON_OFF_10_ITEM.get());
-            event.accept(REGULATOR_ANALOG_ITEM.get());
-        }
     }
 }
