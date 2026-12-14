@@ -48,6 +48,16 @@ public interface IElnElectricalNode {
     }
 
     /**
+     * Returns the {@link ThermalLoad} exposed on {@code direction}, defaulting to {@link #getThermalLoad()}.
+     * Directional thermal devices (such as active thermal dissipators) can override this to exclude
+     * non-thermal faces.
+     */
+    @Nullable
+    default ThermalLoad getThermalLoadForDirection(Direction direction) {
+        return getThermalLoad();
+    }
+
+    /**
      * Registers this node's {@link ElectricalLoad}s, {@link ThermalLoad}, internal MNA components,
      * and simulation processes into {@code simulator}.
      */
