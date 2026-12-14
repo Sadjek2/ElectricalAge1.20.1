@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/mechanical_generator"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/mechanical_generator"
+  }
 }

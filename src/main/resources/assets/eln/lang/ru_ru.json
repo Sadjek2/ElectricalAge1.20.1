@@ -1,5 +1,8 @@
 {
-  "itemGroup.eln": "ElectricalAge",
+  "itemGroup.eln": "ElectricalAge: Энергетика",
+  "itemGroup.eln.signal": "ElectricalAge: Сигналы и свет",
+  "itemGroup.eln.machines": "ElectricalAge: Механизмы",
+  "itemGroup.eln.resources": "ElectricalAge: Инструменты и руды",
   "item.eln.multimeter": "Мультиметр",
   "block.eln.fuel_generator_50v": "Топливный генератор 50 В",
   "block.eln.fuel_generator_200v": "Топливный генератор 200 В",

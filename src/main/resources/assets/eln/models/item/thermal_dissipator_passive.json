@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/thermal_dissipator_passive"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/thermal_dissipator_passive"
+  }
 }

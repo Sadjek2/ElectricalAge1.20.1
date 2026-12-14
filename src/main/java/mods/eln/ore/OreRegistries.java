@@ -1,11 +1,9 @@
 package mods.eln.ore;
 
 import mods.eln.ElnMod;
-import mods.eln.core.ModRegistries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -76,30 +74,5 @@ public final class OreRegistries {
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
-        modEventBus.addListener(OreRegistries::addCreative);
-    }
-
-    private static void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == ModRegistries.MAIN_TAB.getKey()) {
-            event.accept(LEAD_ORE_ITEM);
-            event.accept(DEEPSLATE_LEAD_ORE_ITEM);
-            event.accept(TUNGSTEN_ORE_ITEM);
-            event.accept(DEEPSLATE_TUNGSTEN_ORE_ITEM);
-            event.accept(CINNABAR_ORE_ITEM);
-            event.accept(DEEPSLATE_CINNABAR_ORE_ITEM);
-
-            event.accept(RAW_LEAD);
-            event.accept(LEAD_INGOT);
-            event.accept(LEAD_DUST);
-            event.accept(LEAD_PLATE);
-
-            event.accept(RAW_TUNGSTEN);
-            event.accept(TUNGSTEN_INGOT);
-            event.accept(TUNGSTEN_DUST);
-            event.accept(TUNGSTEN_PLATE);
-
-            event.accept(CINNABAR_DUST);
-            event.accept(MERCURY);
-        }
     }
 }

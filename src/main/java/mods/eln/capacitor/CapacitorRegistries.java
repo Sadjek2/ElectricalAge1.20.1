@@ -1,7 +1,6 @@
 package mods.eln.capacitor;
 
 import mods.eln.ElnMod;
-import mods.eln.core.ModRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -12,7 +11,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -73,14 +71,6 @@ public final class CapacitorRegistries {
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
         MENUS.register(modEventBus);
-        modEventBus.addListener(CapacitorRegistries::addCreative);
-    }
-
-    private static void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == ModRegistries.MAIN_TAB.getKey()) {
-            event.accept(POWER_CAPACITOR_ITEM);
-            event.accept(DIELECTRIC_ITEM);
-        }
     }
 
     public static void registerClient() {

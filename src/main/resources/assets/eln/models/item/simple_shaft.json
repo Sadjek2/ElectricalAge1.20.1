@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/simple_shaft"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/simple_shaft"
+  }
 }

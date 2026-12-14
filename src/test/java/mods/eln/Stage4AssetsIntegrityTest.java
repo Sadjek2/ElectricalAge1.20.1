@@ -3,7 +3,15 @@ package mods.eln;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import mods.eln.cable.HvCableCore;
+import mods.eln.cable.HvCableTier;
 import mods.eln.client.model.CopperCableBakedModel;
+import mods.eln.items.MultimeterItem;
+import mods.eln.node.IElnElectricalNode;
+import mods.eln.sim.ElectricalLoad;
+import mods.eln.sim.Simulator;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
@@ -49,7 +57,29 @@ class Stage4AssetsIntegrityTest {
             "electrical_fuse_20a_50v",
             "electrical_fuse_25a_200v",
             "electrical_fuse_40a_800v",
-            "blown_electrical_fuse"
+            "blown_electrical_fuse",
+            "battery_charger",
+            "crankable_shaft",
+            "diode",
+            "diode_25a",
+            "diode_signal",
+            "electrical_breaker",
+            "electrical_fuse_holder",
+            "electrical_redstone_input",
+            "electrical_redstone_output",
+            "electrical_relay",
+            "electrical_relay_signal",
+            "mechanical_generator",
+            "power_capacitor",
+            "simple_shaft",
+            "solar_panel_2x3",
+            "solar_panel_2x3_rotating",
+            "solar_panel_small",
+            "solar_panel_small_rotating",
+            "storage_battery_lv",
+            "storage_battery_mv",
+            "thermal_dissipator_active",
+            "thermal_dissipator_passive"
     );
 
     @Test
@@ -167,5 +197,46 @@ class Stage4AssetsIntegrityTest {
             Path png = ASSETS.resolve("textures/item/" + layer0.substring("eln:item/".length()) + ".png");
             assertTrue(Files.exists(png), "Missing item icon PNG: " + png);
         }
+    }
+
+    @Test
+    void hvCableTierColorsMatch1710IconsAndMultimeterProbesGenericNodes() {
+        assertEquals(0x2878E0, HvCableTier.MV_200V.tintColorRgb(), "200V cable must be blue");
+        assertEquals(0xE5A020, HvCableTier.HV_800V.tintColorRgb(), "800V cable must be orange");
+        assertEquals(0xD83030, HvCableTier.VHV_3200V.tintColorRgb(), "3200V cable must be red");
+
+        HvCableCore core = new HvCableCore(HvCableTier.MV_200V);
+        IElnElectricalNode node = new IElnElectricalNode() {
+            @Override
+            public BlockPos getNodePos() {
+                return BlockPos.ZERO;
+            }
+
+            @Override
+            public boolean isNodeRemoved() {
+                return false;
+            }
+
+            @Override
+            public boolean canConnectInDirection(Direction direction) {
+                return true;
+            }
+
+            @Override
+            public ElectricalLoad getElectricalLoadForDirection(Direction direction) {
+                return direction == Direction.NORTH ? core.getElectricalLoad() : null;
+            }
+
+            @Override
+            public void attachToSimulator(Simulator simulator) {
+            }
+
+            @Override
+            public void detachFromSimulator(Simulator simulator) {
+            }
+        };
+
+        assertSame(core.getElectricalLoad(), MultimeterItem.resolveElectricalLoad(node, Direction.NORTH));
+        assertSame(core.getElectricalLoad(), MultimeterItem.resolveElectricalLoad(node, Direction.UP));
     }
 }

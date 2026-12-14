@@ -1,7 +1,6 @@
 package mods.eln.relaydiode;
 
 import mods.eln.ElnMod;
-import mods.eln.core.ModRegistries;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -11,7 +10,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.DeferredRegister;
@@ -118,21 +116,10 @@ public final class RelayDiodeRegistries {
         BLOCK_ENTITIES.register(modEventBus);
         MENUS.register(modEventBus);
         modEventBus.addListener(RelayDiodeRegistries::onCommonSetup);
-        modEventBus.addListener(RelayDiodeRegistries::onBuildCreativeTab);
     }
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(RelayDiodeNetwork::register);
-    }
-
-    private static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey().equals(ModRegistries.MAIN_TAB.getKey())) {
-            event.accept(DIODE_ITEM.get());
-            event.accept(DIODE_25A_ITEM.get());
-            event.accept(DIODE_SIGNAL_ITEM.get());
-            event.accept(ELECTRICAL_RELAY_ITEM.get());
-            event.accept(ELECTRICAL_RELAY_SIGNAL_ITEM.get());
-        }
     }
 
     public static void registerClient() {

@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/battery_charger"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/battery_charger"
+  }
 }
