@@ -124,7 +124,8 @@ def convert_obj(
     kept_faces = [
         f
         for f in parsed.faces
-        if not any(f.part.startswith(p) for p in exclude_prefixes)
+        if len(f.tokens) >= 3
+        and not any(f.part.startswith(p) for p in exclude_prefixes)
         and f.part not in exclude_parts
     ]
 
@@ -213,7 +214,12 @@ def convert_obj(
             else:
                 new_tokens.append(str(new_vi))
 
-        lines.append("f " + " ".join(new_tokens))
+        if len(new_tokens) <= 4:
+            lines.append("f " + " ".join(new_tokens))
+        else:
+            # Fan-triangulate ngons (>4 vertices) for Forge OBJ loader compatibility
+            for i in range(1, len(new_tokens) - 1):
+                lines.append(f"f {new_tokens[0]} {new_tokens[i]} {new_tokens[i + 1]}")
 
     header = lines[:2]
     body = lines[2:]

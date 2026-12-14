@@ -69,7 +69,20 @@ class Stage4AssetsIntegrityTest {
             Path objPath = ASSETS.resolve(objRef.substring("eln:".length()));
             assertTrue(Files.exists(objPath), "Missing OBJ file: " + objPath);
 
-            String mtlName = Files.readAllLines(objPath).stream()
+            List<String> objLines = Files.readAllLines(objPath);
+            int faceCount = 0;
+            for (int lineIdx = 0; lineIdx < objLines.size(); lineIdx++) {
+                String trimmed = objLines.get(lineIdx).trim();
+                if (trimmed.startsWith("f ")) {
+                    faceCount++;
+                    int verts = trimmed.split("\\s+").length - 1;
+                    assertTrue(verts == 3 || verts == 4,
+                            objPath + ":" + (lineIdx + 1) + " has invalid face vertex count " + verts + " (Forge OBJ requires 3 or 4)");
+                }
+            }
+            assertTrue(faceCount > 0, "OBJ has no faces: " + objPath);
+
+            String mtlName = objLines.stream()
                     .map(String::trim)
                     .filter(l -> l.startsWith("mtllib "))
                     .map(l -> l.substring("mtllib ".length()).trim())
