@@ -32,6 +32,7 @@
 - Актуализированы [docs/SIMULATION_API.md](docs/SIMULATION_API.md) (правило oversampling для теплового выделения, паттерн трансформатора и механики), [docs/PHYSICS_RULES.md](docs/PHYSICS_RULES.md) (разделы 4.3 «Сеть валов и динамо» и 4.4 «Трансформатор», таблица статуса), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (реализованные модули и статус дорожной карты), [docs/CODE_ANALYSIS.md](docs/CODE_ANALYSIS.md) (пометка об актуальности) и [README.md](README.md) (раздел «Конфигурация»).
 - В [docs/SIMULATION_API.md](docs/SIMULATION_API.md) обновлено описание инициализации `Simulator` в [WorldCircuitManager.java](src/main/java/mods/eln/node/WorldCircuitManager.java) через `ElnConfig`.
 - В [AGENTS.md](AGENTS.md) добавлен раздел «6. Независимая многоагентная проверка и приёмка» (чистый контекст для 2 независимых тестеров и 1 финального аудитора по `reference/eln-1.7.10` и `docs/PHYSICS_RULES.md` с возвратом на переработку новым разработчикам при выявлении расхождений).
+- Оптимизированы правила многоагентного рабочего процесса в [AGENTS.md](AGENTS.md), [project-onboarding/SKILL.md](.agents/skills/project-onboarding/SKILL.md) и [git-feature-changelog/SKILL.md](.agents/skills/git-feature-changelog/SKILL.md): убран повторный onboarding и дублирующие сборки, зафиксирован единый порядок интеграции, проверки на итоговом merge commit и критерии двух QA.
 
 ### [2026-12-13] — Разработчик: `heck43`
 #### Added
