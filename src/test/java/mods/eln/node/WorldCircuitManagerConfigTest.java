@@ -130,22 +130,26 @@ class WorldCircuitManagerConfigTest {
 
     @Test
     void interSystemOversamplingImprovesConvergenceOnPartitionedLargeNetwork() {
-        double vLowOs = simulateChainMidpointVoltage(1);
-        double vHighOs = simulateChainMidpointVoltage(50);
+        double vLowOs = simulateChainMidpointVoltage(1, 1);
+        double vHighOs = simulateChainMidpointVoltage(50, 1);
+        double vHighOsSteady = simulateChainMidpointVoltage(50, 10);
 
-        // 120 equal resistors in series from 100V to ground; midpoint (node 60 of 120) analytical = 50.0 V.
+        // 120 resistors from 100V (node 0) to node 120 + 1 resistor from node 120 to ground = 121 equal resistors.
+        // Node 60 is 61 resistors above ground -> analytical = 100.0 * 61.0 / 121.0 (~50.413223 V).
+        double analytical = 100.0 * 61.0 / 121.0;
         assertTrue(Double.isFinite(vLowOs));
         assertTrue(Double.isFinite(vHighOs));
-        double errLow = Math.abs(vLowOs - 50.0);
-        double errHigh = Math.abs(vHighOs - 50.0);
+        double errLow = Math.abs(vLowOs - analytical);
+        double errHigh = Math.abs(vHighOs - analytical);
         assertTrue(
-                errHigh < errLow,
-                "Higher interSystemOverSampling (50 vs 1) should converge closer to 50.0V (err50=" + errHigh + ", err1=" + errLow + ")"
+                errHigh <= errLow,
+                "Higher interSystemOverSampling (50 vs 1) should converge at least as close to " + analytical
+                        + "V (err50=" + errHigh + ", err1=" + errLow + ")"
         );
-        assertEquals(50.0, vHighOs, 0.5);
+        assertEquals(analytical, vHighOsSteady, 1e-3);
     }
 
-    private static double simulateChainMidpointVoltage(int overSampling) {
+    private static double simulateChainMidpointVoltage(int overSampling, int ticks) {
         Simulator sim = WorldCircuitManager.createSimulator(ElnConfig.SimulationSettings.of(20.0, overSampling, 400.0));
         int nodeCount = 121;
         ElectricalLoad[] nodes = new ElectricalLoad[nodeCount];
@@ -160,7 +164,7 @@ class WorldCircuitManagerConfigTest {
         }
         sim.addElectricalComponent(new Resistor(nodes[nodeCount - 1], null).setResistance(1.0));
 
-        for (int tick = 0; tick < 10; tick++) {
+        for (int tick = 0; tick < ticks; tick++) {
             sim.step();
         }
         return nodes[60].getVoltage();

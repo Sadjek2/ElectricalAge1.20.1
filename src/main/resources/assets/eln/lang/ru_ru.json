@@ -245,5 +245,9 @@
   "gui.eln.breaker.switch_closed": "Рубильник: ЗАМКНУТ",
   "gui.eln.breaker.switch_open": "Рубильник: РАЗОМКНУТ",
   "gui.eln.breaker.state_closed": "ЗАМКНУТ",
-  "gui.eln.breaker.state_open": "РАЗОМКНУТ"
+  "gui.eln.breaker.state_open": "РАЗОМКНУТ",
+  "block.eln.simple_shaft": "Прямой вал",
+  "block.eln.crankable_shaft": "Ручной вал",
+  "block.eln.mechanical_generator": "Механический динамо-генератор",
+  "block.eln.voltage_transformer": "Силовой трансформатор"
 }

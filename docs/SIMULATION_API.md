@@ -44,6 +44,7 @@
 
 ### Процессы (`IProcess`) и разрушения (`IDestructible`)
 - `addElectricalProcess(IProcess p)` / `removeElectricalProcess(IProcess p)` — процессы, вызываемые после каждого `mna.step()`.
+  - **Важно (oversampling):** при `electricalInterSystemOverSampling > 1` электрические подшаги выполняются многократно за один тик с `dt = electricalPeriod / overSampling`. Нельзя вызывать `ThermalLoad.movePowerTo(...)` напрямую из электрического процесса с полной мощностью — тепло будет умножено на число подшагов. Правильный паттерн: накапливать энергию потерь (`accumulatedLossEnergyJ += P * dt`) в электрическом процессе и передавать `accumulatedLossEnergyJ / dt` в `ThermalLoad` один раз за тик через `addThermalSlowProcess(...)` (так сделано в `MechanicalGeneratorCore`). Тесты нагрева обязаны проверяться на `Simulator(0.05, 0.05, 50, 0.0025)`, а не только на `overSampling = 1`.
 - `addThermalFastProcess(IProcess p)` / `removeThermalFastProcess(IProcess p)` и `addThermalSlowProcess(IProcess p)` / `removeThermalSlowProcess(IProcess p)` — процессы нагрева/теплопередачи (например, `ElectricalLoadHeatThermalLoad`, `ResistorHeatThermalLoad`).
 - `addSlowPreProcess(IProcess p)`, `addSlowProcess(IProcess p)`, `addSlowPostProcess(IProcess p)` (и парные `remove*`) — тиковые процессы (`0.05` с).
 - `addToDestructableSet(IDestructible d)` — постановка разрушения в очередь `DestructionQueue` для одновременного выполнения в конце `simulator.step()`.
@@ -63,6 +64,7 @@
 - **Двухполюсник с разрывом (рубильник/реле):** два независимых `ElectricalLoad` (`primaryLoad`, `secondaryLoad`), соединённых `ResistorSwitch`, и два независимых `VoltageWatchdog`.
 - **Потребитель (лампа/машина):** `ElectricalLoad` + `Resistor(load, null)` (или `MnaConst.highImpedance` при отключении/перегорании).
 - **Регулируемый источник мощности (генератор):** `PowerSource(name, primaryLoad)` напрямую на выходной порт (`setPower`, `setMaximums(maxV, maxI)`), при остановке — `setPower(0.0)` и `setMaximums(0.0, 0.0)`.
+- **Силовой трансформатор:** `Transformer(primaryInternal, secondaryInternal)` (`V_secondary = ratio * V_primary`) + внешние порты `PORT_SERIES_RESISTANCE_OHM` + сопротивления обмоток + `pullDown()`, два независимых `VoltageWatchdog` и `ThermalWatchdog` (`TransformerCore`); первичный порт на `FACING.getOpposite()`, вторичный на `FACING`.
 - **Реактивные элементы:** `Capacitor(pin, null)` / `Inductor` / `Transformer(primary, secondary)` сохраняют своё состояние в `Simulator` между тиками; при сохранении в мир ключевые величины (например, напряжение конденсатора) сериализуются в NBT и восстанавливаются в `attachToSimulator` / `load`.
 
 ---
@@ -89,6 +91,6 @@
 
 ## 7. Стыковка со смежными доменами (`mechanical/`, `fluid/`, `ore/`)
 
-- **Механика (`mechanical/`):** рассчитывает угловую скорость, момент и механическую мощность в чистой Java 17; стыкуется с электрикой через передачу мощности в `PowerSource` (генераторы/турбины) или отбор мощности по напряжению/току (моторы) в `preSimulatorStep` / `IProcess`.
+- **Механика (`mechanical/`):** `ShaftNetwork` рассчитывает угловую скорость и кинетическую энергию вала в чистой Java 17 (без `Simulator`; тик сети дедуплицируется по `gameTime`). Стыковка с электрикой — через `IProcess` генератора (`MechanicalGeneratorCore`): с вала снимается `E_mech = E_elec / η`, разница уходит в `ThermalLoad` (закон сохранения энергии), `VoltageSource` выставляет напряжение пропорционально `rads` (`200 В` при `100 rad/s`).
 - **Жидкости и теплообмен (`fluid/`):** изолированный расчёт потоков и теплоносителей; стыкуется с тепловой сетью через `ThermalLoad.movePowerTo(...)` / `ThermalLoad.moveEnergy(...)`.
 - **Руды и материалы (`ore/`):** не взаимодействуют с `Simulator`; регистрируются через собственный `DeferredRegister` вне общего `ModRegistries.java`.

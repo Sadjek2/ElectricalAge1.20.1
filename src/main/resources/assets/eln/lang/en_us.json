@@ -245,5 +245,9 @@
   "gui.eln.breaker.switch_closed": "Switch: CLOSED",
   "gui.eln.breaker.switch_open": "Switch: OPEN",
   "gui.eln.breaker.state_closed": "CLOSED",
-  "gui.eln.breaker.state_open": "OPEN"
+  "gui.eln.breaker.state_open": "OPEN",
+  "block.eln.simple_shaft": "Simple Shaft",
+  "block.eln.crankable_shaft": "Crankable Shaft",
+  "block.eln.mechanical_generator": "Mechanical Dynamo Generator",
+  "block.eln.voltage_transformer": "Voltage Transformer"
 }

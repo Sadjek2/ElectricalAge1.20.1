@@ -86,11 +86,22 @@ $$U = \min\big(\min(U,\; U_{max}),\; U_{th} + R_{th} \cdot I_{max}\big), \qquad 
 Если $U$ становится `NaN`, оно приравнивается к `0`.
 
 ### 4.2. Топливный генератор (`FuelGenerator`)
-- **Ёмкость бака:** в оригинале `fuelGeneratorTankCapacity = 20 * 60 = 1200` секунд при номинальной мощности (в текущем порте ошибочно задано `600.0` с — вдвое меньше).
+- **Ёмкость бака:** `fuelGeneratorTankCapacity = 20 * 60 = 1200` секунд при номинальной мощности (в порте исправлено с `600.0` с на `1200` с).
 - **КПД и холостой ход:** таблица `efficiencyFactorVsLoadFactor(loadFactor)`, минимальный расход `10%` от $P_{nom}$.
 - **Защита от просадки:** отключение при падении напряжения ниже `0.5 * U_max` после `1.0` с стабилизации.
 
 ---
+
+### 4.3. Механическая сеть валов и динамо-генератор (`mods.eln.mechanical`)
+- **Энергия вала:** $E = \tfrac{1}{2} m \omega^2$, где $m$ — суммарная масса сети (`shaftMass`), $\omega$ — `rads` (рад/с). Трение: `DEFAULT_DRAG = 0.02` Дж/тик на рад/с.
+- **Слияние сетей:** потери пропорциональны квадрату разности скоростей (`ENERGY_LOST_PER_DELTA_RAD = 0.05`); слияние взрывоопасно, если $|\omega_a - \omega_b| > 50 - 0.1 \cdot \max(\omega_a, \omega_b)$ (`wouldExplode`). Разнос свыше `ABSOLUTE_MAXIMUM_SHAFT_SPEED = 250` рад/с разрушает вал.
+- **Разрыв сети:** при удалении среднего вала сеть пересобирается BFS; каждая компонента получает свою `ShaftNetwork` с сохранением `rads`, старая сеть пустеет.
+- **Динамо-генератор:** $U_{target} = 200 \cdot \omega / 100$ (В), КПД $\eta = 0.95$. **Закон сохранения:** с вала снимается $E_{mech} = E_{elec} / \eta$, потери $E_{loss} = E_{mech} - E_{elec}$ идут в `ThermalLoad` (один раз за тик, см. `SIMULATION_API.md` §3, паттерн oversampling).
+
+### 4.4. Силовой трансформатор (`mods.eln.transformer`)
+- Использует нативный MNA-компонент `Transformer`: $V_{sec} = k \cdot V_{pri}$, $I_{pri} = k \cdot I_{sec}$ ($k$ — коэффициент: `0.0625`, `0.25`, `0.5`, `1`, `2`, `4`, `16`; по умолчанию `0.25` как в `GridTransformerElement`).
+- Потери: сопротивление каждой обмотки `0.05 Ω` ($P_{loss} = I_{pri}^2 R_w + I_{sec}^2 R_w$), баланс $P_{in} = P_{out} + P_{loss}$. Тепловая нагрузка: `C_th = 30 Дж/К`, `R_p = 4 К/Вт`, `R_s = 0.05 К/Вт` (медленная).
+- Защиты: **два независимых** `VoltageWatchdog` (первичная и вторичная стороны) + `ThermalWatchdog`.
 
 ## 5. Физика лампы накаливания (`LampSocketProcess`)
 
@@ -125,6 +136,8 @@ $$U = \min\big(\min(U,\; U_{max}),\; U_{th} + R_{th} \cdot I_{max}\big), \qquad 
 | **Модель генератора (`PowerSource`)** | Нативный `PowerSource` (`sim/mna/component/PowerSource.java`) напрямую на `primaryLoad` через Тевенина $(U_{th}, R_{th})$ и целевую мощность $P$; бак `1200` с | Регулирование $U$ через Тевенина $(U_{th}, R_{th})$ и целевую мощность $P$; бак `1200` с | **Исправлено** |
 | **Топология и защиты переключателя** | Порты `NORTH` / `SOUTH`, два независимых `VoltageWatchdog` (`voltageWatchdog` / `voltageWatchdogB`) | Два порта (`aLoad`, `bLoad`) по оси `front`/`front.inverse()`, два независимых `VoltageWatchdog` | **Исправлено** |
 | **Старение и тепло лампы** | Чистое $\Delta Life = f(U) \cdot dt / 3600$ в часах, `hasThermalLoad = false` | Чистое $\Delta Life = f(U) \cdot dt / 3600$ в часах, `ThermalLoad == null` | **Исправлено** |
+| **Механическая сеть и динамо** | `ShaftNetwork` + `MechanicalGeneratorCore`: $E_{mech} = E_{elec}/\eta$, нагрев один раз за тик (проверено на `overSampling = 50`) | `ShaftNetwork.kt`, `Generator.kt` | **Базовый срез готов** (нет муфт/маховиков/турбин/моторов) |
+| **Силовой трансформатор** | `TransformerCore` (MNA `Transformer`, 2 `VoltageWatchdog`, `ThermalWatchdog`) | `Transformer.java`, `GridTransformerElement.kt` | **Готово** (без ЛЭП `gridnode/`) |
 | **Система дескрипторов** | Расчёт параметров кабеля через `ThermalLoadInitializer` (база для дескрипторов LV/MV/HV) | Вынесение параметров в дескрипторы кабелей/машин (LV/MV/HV) | **База готова** |
 
 ---
