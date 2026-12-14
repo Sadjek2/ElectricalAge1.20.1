@@ -1,19 +1,71 @@
 {
   "textures": {
-    "particle": "eln:block/copper_cable",
-    "cable": "eln:block/copper_cable"
+    "cable": "eln:block/hv_cable_wire",
+    "particle": "eln:block/hv_cable_wire"
   },
   "elements": [
     {
-      "from": [6, 6, 0],
-      "to": [10, 10, 6],
+      "from": [
+        7,
+        0,
+        0
+      ],
+      "to": [
+        9,
+        1.25,
+        7
+      ],
       "faces": {
-        "north": { "texture": "#cable", "tintindex": 0 },
-        "south": { "texture": "#cable", "tintindex": 0 },
-        "east":  { "texture": "#cable", "tintindex": 0 },
-        "west":  { "texture": "#cable", "tintindex": 0 },
-        "up":    { "texture": "#cable", "tintindex": 0 },
-        "down":  { "texture": "#cable", "tintindex": 0 }
+        "north": {
+          "uv": [
+            7,
+            0,
+            9,
+            1.25
+          ],
+          "texture": "#cable",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            7,
+            1.25
+          ],
+          "texture": "#cable",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            7,
+            1.25
+          ],
+          "texture": "#cable",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            7,
+            0,
+            9,
+            7
+          ],
+          "texture": "#cable",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            9,
+            7
+          ],
+          "texture": "#cable",
+          "tintindex": 0
+        }
       }
     }
   ]

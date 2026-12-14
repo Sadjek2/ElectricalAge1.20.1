@@ -61,7 +61,7 @@ public record CopperCableVisualState(
         Direction upAlign = Direction.DOWN;
         if (facing == Direction.DOWN && (mask & (1 << Direction.UP.get3DDataValue())) != 0) {
             BlockState above = level.getBlockState(pos.above());
-            if (above.getBlock() instanceof CopperCableBlock) {
+            if (isSurfaceCable(above)) {
                 Direction aboveFacing = above.getValue(CopperCableBlock.FACING);
                 if (aboveFacing.getAxis().isHorizontal()) {
                     upAlign = aboveFacing;
@@ -72,7 +72,7 @@ public record CopperCableVisualState(
         Direction downAlign = Direction.DOWN;
         if (facing == Direction.DOWN && (mask & (1 << Direction.DOWN.get3DDataValue())) != 0) {
             BlockState below = level.getBlockState(pos.below());
-            if (below.getBlock() instanceof CopperCableBlock) {
+            if (isSurfaceCable(below)) {
                 Direction belowFacing = below.getValue(CopperCableBlock.FACING);
                 if (belowFacing.getAxis().isHorizontal()) {
                     downAlign = belowFacing;
@@ -96,19 +96,19 @@ public record CopperCableVisualState(
             Direction opp = facing.getOpposite();
             if ((mask & (1 << opp.get3DDataValue())) != 0) {
                 BlockState oppState = level.getBlockState(pos.relative(opp));
-                floorTransition = oppState.getBlock() instanceof CopperCableBlock
+                floorTransition = isSurfaceCable(oppState)
                         && oppState.getValue(CopperCableBlock.FACING) == Direction.DOWN;
             }
             Direction left = facing.getCounterClockWise();
             if ((mask & (1 << left.get3DDataValue())) != 0) {
                 BlockState leftState = level.getBlockState(pos.relative(left));
-                sideFloorLeft = leftState.getBlock() instanceof CopperCableBlock
+                sideFloorLeft = isSurfaceCable(leftState)
                         && leftState.getValue(CopperCableBlock.FACING) == Direction.DOWN;
             }
             Direction right = facing.getClockWise();
             if ((mask & (1 << right.get3DDataValue())) != 0) {
                 BlockState rightState = level.getBlockState(pos.relative(right));
-                sideFloorRight = rightState.getBlock() instanceof CopperCableBlock
+                sideFloorRight = isSurfaceCable(rightState)
                         && rightState.getValue(CopperCableBlock.FACING) == Direction.DOWN;
             }
         }
@@ -118,5 +118,11 @@ public record CopperCableVisualState(
                 compactCorner, floorTransition, sideFloorLeft, sideFloorRight,
                 count <= 1
         );
+    }
+
+    private static boolean isSurfaceCable(BlockState state) {
+        return state.getBlock() instanceof IElnConnectable conn
+                && conn.isSurfaceCable()
+                && state.hasProperty(CopperCableBlock.FACING);
     }
 }

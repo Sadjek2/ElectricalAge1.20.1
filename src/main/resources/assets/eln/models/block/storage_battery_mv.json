@@ -1,6 +1,10 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "eln:models/block/storage_battery_mv.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
   "textures": {
-    "all": "minecraft:block/copper_block"
+    "particle": "eln:block/battery_battery_base"
   }
 }

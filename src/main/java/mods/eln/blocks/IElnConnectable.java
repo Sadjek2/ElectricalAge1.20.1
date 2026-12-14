@@ -79,4 +79,13 @@ public interface IElnConnectable {
     default boolean canConnectOnFace(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
         return true;
     }
+
+    /**
+     * Returns {@code true} if this block is a surface-mounted 6-way cable rendered via
+     * {@link CopperCableVisualState} (e.g. 50V copper cable or HV cables), allowing seamless
+     * floor/wall/corner transitions between cable tiers.
+     */
+    default boolean isSurfaceCable() {
+        return false;
+    }
 }

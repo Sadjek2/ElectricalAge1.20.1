@@ -126,27 +126,5 @@ public final class CableRegistries {
                     HV_CABLE_3200V_BLOCK.get()
             );
         }
-
-        @SubscribeEvent
-        public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
-            event.register(
-                    (stack, tintIndex) -> tintIndex == 0
-                            ? HvCableTier.MV_200V.tintColorRgb()
-                            : -1,
-                    HV_CABLE_200V_ITEM.get()
-            );
-            event.register(
-                    (stack, tintIndex) -> tintIndex == 0
-                            ? HvCableTier.HV_800V.tintColorRgb()
-                            : -1,
-                    HV_CABLE_800V_ITEM.get()
-            );
-            event.register(
-                    (stack, tintIndex) -> tintIndex == 0
-                            ? HvCableTier.VHV_3200V.tintColorRgb()
-                            : -1,
-                    HV_CABLE_3200V_ITEM.get()
-            );
-        }
     }
 }

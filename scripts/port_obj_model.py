@@ -261,9 +261,10 @@ def convert_mtl(
         for line in block:
             if line.startswith("map_Kd "):
                 tex_file = line.split(None, 1)[1].strip()
-                tex_stem = pathlib.Path(tex_file).stem
+                tex_name = pathlib.Path(tex_file.replace("\\", "/")).name
+                tex_stem = pathlib.Path(tex_name).stem
                 snake_tex = f"{texture_prefix}_{to_snake_case(tex_stem)}" if texture_prefix else to_snake_case(tex_stem)
-                src_tex = src_dir / tex_file
+                src_tex = src_dir / tex_name
                 if src_tex.exists():
                     dst_tex_dir.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(src_tex, dst_tex_dir / f"{snake_tex}.png")
@@ -289,9 +290,11 @@ def write_wrapper_json(
     mod_id: str = "eln",
 ) -> None:
     payload: dict[str, object] = {
+        "parent": "minecraft:block/block",
         "loader": "forge:obj",
         "model": f"{mod_id}:{obj_rel_path}",
         "flip_v": True,
+        "emissive_ambient": False,
         "textures": {
             "particle": particle_tex,
         },

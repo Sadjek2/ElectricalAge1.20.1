@@ -1,21 +1,10 @@
 {
   "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "eln:models/block/simple_shaft.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
   "textures": {
-    "shaft": "minecraft:block/iron_block",
-    "particle": "minecraft:block/iron_block"
-  },
-  "elements": [
-    {
-      "from": [5, 5, 0],
-      "to": [11, 11, 16],
-      "faces": {
-        "north": { "texture": "#shaft" },
-        "south": { "texture": "#shaft" },
-        "east":  { "texture": "#shaft" },
-        "west":  { "texture": "#shaft" },
-        "up":    { "texture": "#shaft" },
-        "down":  { "texture": "#shaft" }
-      }
-    }
-  ]
+    "particle": "eln:block/mechanical_metal"
+  }
 }
