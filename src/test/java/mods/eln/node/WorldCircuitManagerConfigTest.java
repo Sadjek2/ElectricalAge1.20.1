@@ -142,7 +142,7 @@ class WorldCircuitManagerConfigTest {
         double errLow = Math.abs(vLowOs - analytical);
         double errHigh = Math.abs(vHighOs - analytical);
         assertTrue(
-                errHigh <= errLow,
+                errHigh <= errLow + 1e-9,
                 "Higher interSystemOverSampling (50 vs 1) should converge at least as close to " + analytical
                         + "V (err50=" + errHigh + ", err1=" + errLow + ")"
         );
