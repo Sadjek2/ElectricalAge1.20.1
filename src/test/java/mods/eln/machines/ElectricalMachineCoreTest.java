@@ -87,6 +87,7 @@ class ElectricalMachineCoreTest {
 
         for (int i = 0; i < 40 && !destroyed.get(); i++) {
             sim.step();
+            core.postSimulatorStep(0.05);
         }
         assertTrue(destroyed.get(), "Over-voltage above 1.3 * 50V must trip VoltageWatchdog");
     }

@@ -276,16 +276,16 @@ public class ElectricalMachineBlockEntity extends BlockEntity implements IElnEle
         if (level == null || level.isClientSide()) {
             return;
         }
-        SoundEvent event = SoundRegistries.getSound(core.getVariant().runningSound());
-        level.playSound(null, worldPosition, event, SoundSource.BLOCKS, 0.35f, 1.0f);
+        SoundRegistries.findByKey(core.getVariant().runningSound().getKey()).ifPresent(reg ->
+                level.playSound(null, worldPosition, reg.get(), SoundSource.BLOCKS, 0.35f, 1.0f));
     }
 
     private void playCompletionSound() {
         if (level == null || level.isClientSide() || core.getVariant().endSound() == null) {
             return;
         }
-        SoundEvent event = SoundRegistries.getSound(core.getVariant().endSound());
-        level.playSound(null, worldPosition, event, SoundSource.BLOCKS, 0.45f, 1.0f);
+        SoundRegistries.findByKey(core.getVariant().endSound().getKey()).ifPresent(reg ->
+                level.playSound(null, worldPosition, reg.get(), SoundSource.BLOCKS, 0.45f, 1.0f));
     }
 
     @Override

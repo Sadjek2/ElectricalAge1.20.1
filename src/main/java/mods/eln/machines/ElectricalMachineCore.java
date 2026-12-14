@@ -30,6 +30,9 @@ public class ElectricalMachineCore {
     private final ElectricalLoad electricalLoad;
     private final Resistor resistor;
     private final VoltageWatchdog voltageWatchdog;
+    private @Nullable IDestructible destructible;
+    private @Nullable Simulator attachedSimulator;
+    private boolean destroyed = false;
 
     private int boosterCount = 0;
     private double efficiency = 1.0;
@@ -45,8 +48,7 @@ public class ElectricalMachineCore {
         this.electricalLoad = new ElectricalLoad();
         this.resistor = new Resistor(electricalLoad, null);
         this.resistor.highImpedance();
-        this.voltageWatchdog = new VoltageWatchdog()
-                .setLoad(electricalLoad)
+        this.voltageWatchdog = new VoltageWatchdog(electricalLoad::getVoltage)
                 .setNominalVoltage(variant.tier().nominalVoltage());
     }
 
@@ -63,19 +65,21 @@ public class ElectricalMachineCore {
     }
 
     public void setDestructible(@Nullable IDestructible destructible) {
-        voltageWatchdog.setDestructible(destructible);
+        this.destructible = destructible;
     }
 
     public void attachToSimulator(Simulator simulator) {
+        this.attachedSimulator = simulator;
         simulator.addElectricalLoad(electricalLoad);
         simulator.addElectricalComponent(resistor);
-        simulator.addSlowProcess(voltageWatchdog);
     }
 
     public void detachFromSimulator(Simulator simulator) {
         simulator.removeElectricalLoad(electricalLoad);
         simulator.removeElectricalComponent(resistor);
-        simulator.removeSlowProcess(voltageWatchdog);
+        if (this.attachedSimulator == simulator) {
+            this.attachedSimulator = null;
+        }
     }
 
     public void setBoosterCount(int count) {
@@ -131,6 +135,16 @@ public class ElectricalMachineCore {
      * of completed recipe cycles (usually 0 or 1).
      */
     public int postSimulatorStep(double dtSeconds) {
+        if (!destroyed && voltageWatchdog.process(dtSeconds)) {
+            destroyed = true;
+            if (destructible != null && attachedSimulator != null) {
+                attachedSimulator.addToDestructableSet(destructible);
+            } else if (destructible != null) {
+                destructible.destruct();
+            }
+            lastPowerW = 0.0;
+            return 0;
+        }
         if (!processing) {
             lastPowerW = 0.0;
             return 0;
