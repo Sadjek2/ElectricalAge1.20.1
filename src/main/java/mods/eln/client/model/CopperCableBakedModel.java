@@ -57,10 +57,30 @@ public class CopperCableBakedModel implements IDynamicBakedModel {
     public static final ResourceLocation WALL_SIDE_FLOOR_LEFT = new ResourceLocation(ElnMod.MOD_ID, "block/copper_cable_wall_side_floor_left");
     public static final ResourceLocation WALL_SIDE_FLOOR_RIGHT = new ResourceLocation(ElnMod.MOD_ID, "block/copper_cable_wall_side_floor_right");
 
+    private static final String DEFAULT_PREFIX = "copper_cable";
+    private static final String HV_PREFIX = "hv_cable";
+
     private static final List<ResourceLocation> PART_MODELS = List.of(
             CORE, CAP, ARM, ARM_EAST, UP,
-            WALL_UP, WALL_FLOOR, WALL_CORNER, WALL_SIDE_FLOOR_LEFT, WALL_SIDE_FLOOR_RIGHT
+            WALL_UP, WALL_FLOOR, WALL_CORNER, WALL_SIDE_FLOOR_LEFT, WALL_SIDE_FLOOR_RIGHT,
+            resolvePartModel(CORE, HV_PREFIX),
+            resolvePartModel(ARM, HV_PREFIX),
+            resolvePartModel(ARM_EAST, HV_PREFIX),
+            resolvePartModel(UP, HV_PREFIX),
+            resolvePartModel(WALL_UP, HV_PREFIX),
+            resolvePartModel(WALL_FLOOR, HV_PREFIX),
+            resolvePartModel(WALL_CORNER, HV_PREFIX),
+            resolvePartModel(WALL_SIDE_FLOOR_LEFT, HV_PREFIX),
+            resolvePartModel(WALL_SIDE_FLOOR_RIGHT, HV_PREFIX)
     );
+
+    public static ResourceLocation resolvePartModel(ResourceLocation baseModel, String partPrefix) {
+        if (baseModel.equals(CAP) || DEFAULT_PREFIX.equals(partPrefix)) {
+            return baseModel;
+        }
+        String path = baseModel.getPath().replace("block/copper_cable_", "block/" + partPrefix + "_");
+        return new ResourceLocation(baseModel.getNamespace(), path);
+    }
 
     private static final Set<PartKey> REQUIRED_KEYS = collectRequiredKeys();
 
@@ -98,11 +118,24 @@ public class CopperCableBakedModel implements IDynamicBakedModel {
     public static final class Loader implements IGeometryLoader<UnbakedGeometry> {
         @Override
         public UnbakedGeometry read(JsonObject jsonObject, JsonDeserializationContext deserializationContext) {
-            return new UnbakedGeometry();
+            String prefix = jsonObject.has("part_prefix")
+                    ? jsonObject.get("part_prefix").getAsString()
+                    : DEFAULT_PREFIX;
+            return new UnbakedGeometry(prefix);
         }
     }
 
     public static final class UnbakedGeometry implements IUnbakedGeometry<UnbakedGeometry> {
+        private final String partPrefix;
+
+        public UnbakedGeometry() {
+            this(DEFAULT_PREFIX);
+        }
+
+        public UnbakedGeometry(String partPrefix) {
+            this.partPrefix = partPrefix == null || partPrefix.isBlank() ? DEFAULT_PREFIX : partPrefix;
+        }
+
         @Override
         public void resolveParents(Function<ResourceLocation, UnbakedModel> modelGetter, IGeometryBakingContext context) {
             for (ResourceLocation id : PART_MODELS) {
@@ -124,7 +157,8 @@ public class CopperCableBakedModel implements IDynamicBakedModel {
         ) {
             Map<PartKey, BakedModel> bakedParts = new HashMap<>(REQUIRED_KEYS.size() * 2);
             for (PartKey key : REQUIRED_KEYS) {
-                BakedModel baked = baker.bake(key.model(), BlockModelRotation.by(key.xRot(), key.yRot()), spriteGetter);
+                ResourceLocation targetModel = resolvePartModel(key.model(), partPrefix);
+                BakedModel baked = baker.bake(targetModel, BlockModelRotation.by(key.xRot(), key.yRot()), spriteGetter);
                 if (baked != null) {
                     bakedParts.put(key, baked);
                 }

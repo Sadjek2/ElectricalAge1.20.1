@@ -1,10 +1,12 @@
 package mods.eln.cable;
 
+import mods.eln.blocks.CopperCableVisualState;
 import mods.eln.blocks.IElnConnectable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -15,7 +17,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -27,42 +28,44 @@ import java.util.Map;
 /**
  * 6-way surface-mounted high-voltage cable block ({@code 200V}, {@code 800V}, {@code 3200V}).
  * <p>
- * Supports attachment to any of the 6 block faces ({@link #FACING}) and 6-directional
- * electrical/visual connections compatible with {@link mods.eln.blocks.CopperCableBlock}
- * and all {@link IElnConnectable} devices.
+ * Shares the exact same dynamic surface-mounted geometry ({@link CopperCableVisualState} +
+ * {@link mods.eln.client.model.CopperCableBakedModel}) and compact 6-state {@link #FACING}
+ * representation as {@link mods.eln.blocks.CopperCableBlock}, differentiated by tier color tinting
+ * and native 1.7.10 item icons.
  */
 public class HvCableBlock extends BaseEntityBlock implements IElnConnectable {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
-    public static final BooleanProperty CONN_UP = BlockStateProperties.UP;
-    public static final BooleanProperty CONN_DOWN = BlockStateProperties.DOWN;
 
-    public static final Map<Direction, BooleanProperty> ALL_CONN_PROPS = Map.of(
-            Direction.NORTH, CONN_NORTH,
-            Direction.SOUTH, CONN_SOUTH,
-            Direction.EAST, CONN_EAST,
-            Direction.WEST, CONN_WEST,
-            Direction.UP, CONN_UP,
-            Direction.DOWN, CONN_DOWN
-    );
-
-    private static final VoxelShape CORE_SHAPE = Block.box(5.5, 5.5, 5.5, 10.5, 10.5, 10.5);
-
-    private static final Map<Direction, VoxelShape> MOUNT_SHAPES = Map.of(
-            Direction.DOWN, Block.box(6.0, 0.0, 6.0, 10.0, 5.5, 10.0),
-            Direction.UP, Block.box(6.0, 10.5, 6.0, 10.0, 16.0, 10.0),
-            Direction.NORTH, Block.box(6.0, 6.0, 0.0, 10.0, 10.0, 5.5),
-            Direction.SOUTH, Block.box(6.0, 6.0, 10.5, 10.0, 10.0, 16.0),
-            Direction.WEST, Block.box(0.0, 6.0, 6.0, 5.5, 10.0, 10.0),
-            Direction.EAST, Block.box(10.5, 6.0, 6.0, 16.0, 10.0, 10.0)
+    private static final Map<Direction, VoxelShape> CORE_SHAPES = Map.of(
+            Direction.DOWN, Block.box(6.75, 0.0, 6.75, 9.25, 1.5, 9.25),
+            Direction.UP, Block.box(6.75, 14.5, 6.75, 9.25, 16.0, 9.25),
+            Direction.NORTH, Block.box(6.75, 6.75, 0.0, 9.25, 9.25, 1.5),
+            Direction.SOUTH, Block.box(6.75, 6.75, 14.5, 9.25, 9.25, 16.0),
+            Direction.WEST, Block.box(0.0, 6.75, 6.75, 1.5, 9.25, 9.25),
+            Direction.EAST, Block.box(14.5, 6.75, 6.75, 16.0, 9.25, 9.25)
     );
 
     private static final Map<Direction, VoxelShape> ARM_SHAPES = Map.of(
-            Direction.NORTH, Block.box(6.0, 6.0, 0.0, 10.0, 10.0, 6.0),
-            Direction.SOUTH, Block.box(6.0, 6.0, 10.0, 10.0, 10.0, 16.0),
-            Direction.WEST, Block.box(0.0, 6.0, 6.0, 6.0, 10.0, 10.0),
-            Direction.EAST, Block.box(10.0, 6.0, 6.0, 16.0, 10.0, 10.0),
-            Direction.UP, Block.box(6.0, 10.0, 6.0, 10.0, 16.0, 10.0),
-            Direction.DOWN, Block.box(6.0, 0.0, 6.0, 10.0, 6.0, 10.0)
+            Direction.NORTH, Block.box(7.0, 0.0, 0.0, 9.0, 1.5, 7.0),
+            Direction.SOUTH, Block.box(7.0, 0.0, 9.0, 9.0, 1.5, 16.0),
+            Direction.WEST, Block.box(0.0, 0.0, 7.0, 7.0, 1.5, 9.0),
+            Direction.EAST, Block.box(9.0, 0.0, 7.0, 16.0, 1.5, 9.0),
+            Direction.UP, Block.box(7.0, 1.25, 7.0, 9.0, 16.0, 9.0),
+            Direction.DOWN, Block.box(7.0, 0.0, 7.0, 9.0, 14.0, 9.0)
+    );
+
+    private static final Map<Direction, VoxelShape> WALL_UP_SHAPES = Map.of(
+            Direction.NORTH, Shapes.or(Block.box(7.0, 0.0, 0.0, 9.0, 1.5, 7.0), Block.box(7.0, 0.0, 0.0, 9.0, 16.0, 1.25)),
+            Direction.SOUTH, Shapes.or(Block.box(7.0, 0.0, 9.0, 9.0, 1.5, 16.0), Block.box(7.0, 0.0, 14.75, 9.0, 16.0, 16.0)),
+            Direction.WEST, Shapes.or(Block.box(0.0, 0.0, 7.0, 7.0, 1.5, 9.0), Block.box(0.0, 0.0, 7.0, 1.25, 16.0, 9.0)),
+            Direction.EAST, Shapes.or(Block.box(9.0, 0.0, 7.0, 16.0, 1.5, 9.0), Block.box(14.75, 0.0, 7.0, 16.0, 16.0, 9.0))
+    );
+
+    private static final Map<Direction, VoxelShape> COMPACT_CORNER_SHAPES = Map.of(
+            Direction.NORTH, Block.box(7.0, 0.0, 0.0, 9.0, 1.5, 1.5),
+            Direction.SOUTH, Block.box(7.0, 0.0, 14.5, 9.0, 1.5, 16.0),
+            Direction.WEST, Block.box(0.0, 0.0, 7.0, 1.5, 1.5, 9.0),
+            Direction.EAST, Block.box(14.5, 0.0, 7.0, 16.0, 1.5, 9.0)
     );
 
     private final HvCableTier tier;
@@ -70,11 +73,7 @@ public class HvCableBlock extends BaseEntityBlock implements IElnConnectable {
     public HvCableBlock(HvCableTier tier, Properties properties) {
         super(properties);
         this.tier = tier;
-        BlockState state = this.stateDefinition.any().setValue(FACING, Direction.DOWN);
-        for (BooleanProperty prop : ALL_CONN_PROPS.values()) {
-            state = state.setValue(prop, false);
-        }
-        this.registerDefaultState(state);
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.DOWN));
     }
 
     public HvCableTier getTier() {
@@ -82,8 +81,13 @@ public class HvCableBlock extends BaseEntityBlock implements IElnConnectable {
     }
 
     @Override
+    public boolean isSurfaceCable() {
+        return true;
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, CONN_NORTH, CONN_SOUTH, CONN_EAST, CONN_WEST, CONN_UP, CONN_DOWN);
+        builder.add(FACING);
     }
 
     @Override
@@ -100,8 +104,7 @@ public class HvCableBlock extends BaseEntityBlock implements IElnConnectable {
                 attachedFace = Direction.DOWN;
             }
         }
-        BlockState state = defaultBlockState().setValue(FACING, attachedFace);
-        return withAllConnections(state, level, pos);
+        return defaultBlockState().setValue(FACING, attachedFace);
     }
 
     @Override
@@ -113,44 +116,18 @@ public class HvCableBlock extends BaseEntityBlock implements IElnConnectable {
             BlockPos pos,
             BlockPos neighborPos
     ) {
-        BooleanProperty prop = ALL_CONN_PROPS.get(direction);
-        if (prop == null) {
-            return state;
-        }
-        boolean connected = canConnectToNeighbor(level, neighborPos, neighborState, direction);
-        return state.setValue(prop, connected);
-    }
-
-    private BlockState withAllConnections(BlockState state, BlockGetter level, BlockPos pos) {
-        for (var entry : ALL_CONN_PROPS.entrySet()) {
-            Direction dir = entry.getKey();
-            BlockPos neighborPos = pos.relative(dir);
-            BlockState neighborState = level.getBlockState(neighborPos);
-            state = state.setValue(entry.getValue(), canConnectToNeighbor(level, neighborPos, neighborState, dir));
+        if (level instanceof Level lvl && lvl.isClientSide()) {
+            if (lvl.getBlockEntity(pos) instanceof HvCableBlockEntity cable) {
+                cable.requestModelDataUpdate();
+            }
+            lvl.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
         }
         return state;
     }
 
-    private static boolean canConnectToNeighbor(
-            BlockGetter level,
-            BlockPos neighborPos,
-            BlockState neighborState,
-            Direction dirToNeighbor
-    ) {
-        return neighborState.getBlock() instanceof IElnConnectable neighbor
-                && neighbor.canConnectOnFace(neighborState, level, neighborPos, dirToNeighbor.getOpposite());
-    }
-
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
-        BlockState rotated = state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
-        for (Direction dir : Direction.Plane.HORIZONTAL) {
-            rotated = rotated.setValue(
-                    ALL_CONN_PROPS.get(rotation.rotate(dir)),
-                    state.getValue(ALL_CONN_PROPS.get(dir))
-            );
-        }
-        return rotated;
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
@@ -161,13 +138,22 @@ public class HvCableBlock extends BaseEntityBlock implements IElnConnectable {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        VoxelShape shape = Shapes.or(
-                CORE_SHAPE,
-                MOUNT_SHAPES.getOrDefault(state.getValue(FACING), MOUNT_SHAPES.get(Direction.DOWN))
-        );
-        for (var entry : ALL_CONN_PROPS.entrySet()) {
-            if (state.getValue(entry.getValue())) {
-                shape = Shapes.or(shape, ARM_SHAPES.get(entry.getKey()));
+        CopperCableVisualState vis = CopperCableVisualState.compute(level, pos, state);
+        if (vis.compactCorner()) {
+            return COMPACT_CORNER_SHAPES.getOrDefault(vis.downAlign(), CORE_SHAPES.get(Direction.DOWN));
+        }
+        VoxelShape shape = CORE_SHAPES.getOrDefault(vis.facing(), CORE_SHAPES.get(Direction.DOWN));
+        if (vis.facing() == Direction.DOWN) {
+            for (Direction dir : Direction.values()) {
+                if (vis.hasConnection(dir)) {
+                    if (dir == Direction.UP && vis.upAlign() != Direction.DOWN) {
+                        shape = Shapes.or(shape, WALL_UP_SHAPES.get(vis.upAlign()));
+                    } else if (dir == Direction.DOWN && vis.downAlign() != Direction.DOWN) {
+                        shape = Shapes.or(shape, ARM_SHAPES.get(vis.downAlign()));
+                    } else {
+                        shape = Shapes.or(shape, ARM_SHAPES.get(dir));
+                    }
+                }
             }
         }
         return shape;

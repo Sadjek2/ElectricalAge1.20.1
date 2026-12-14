@@ -1,17 +1,22 @@
 {
-  "multipart": [
-    { "apply": { "model": "eln:block/hv_cable_core" } },
-    { "when": { "facing": "down" },  "apply": { "model": "eln:block/hv_cable_mount" } },
-    { "when": { "facing": "up" },    "apply": { "model": "eln:block/hv_cable_mount", "x": 180 } },
-    { "when": { "facing": "north" }, "apply": { "model": "eln:block/hv_cable_mount", "x": 270 } },
-    { "when": { "facing": "south" }, "apply": { "model": "eln:block/hv_cable_mount", "x": 90 } },
-    { "when": { "facing": "east" },  "apply": { "model": "eln:block/hv_cable_mount", "x": 90, "y": 270 } },
-    { "when": { "facing": "west" },  "apply": { "model": "eln:block/hv_cable_mount", "x": 90, "y": 90 } },
-    { "when": { "north": "true" }, "apply": { "model": "eln:block/hv_cable_arm" } },
-    { "when": { "east":  "true" }, "apply": { "model": "eln:block/hv_cable_arm", "y": 90 } },
-    { "when": { "south": "true" }, "apply": { "model": "eln:block/hv_cable_arm", "y": 180 } },
-    { "when": { "west":  "true" }, "apply": { "model": "eln:block/hv_cable_arm", "y": 270 } },
-    { "when": { "up":    "true" }, "apply": { "model": "eln:block/hv_cable_arm", "x": 270 } },
-    { "when": { "down":  "true" }, "apply": { "model": "eln:block/hv_cable_arm", "x": 90 } }
-  ]
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/hv_cable_800v"
+    },
+    "facing=south": {
+      "model": "eln:block/hv_cable_800v"
+    },
+    "facing=east": {
+      "model": "eln:block/hv_cable_800v"
+    },
+    "facing=west": {
+      "model": "eln:block/hv_cable_800v"
+    },
+    "facing=up": {
+      "model": "eln:block/hv_cable_800v"
+    },
+    "facing=down": {
+      "model": "eln:block/hv_cable_800v"
+    }
+  }
 }

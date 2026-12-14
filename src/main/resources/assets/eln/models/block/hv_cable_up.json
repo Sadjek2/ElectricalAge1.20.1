@@ -1,0 +1,72 @@
+{
+  "textures": {
+    "cable": "eln:block/hv_cable_wire",
+    "particle": "eln:block/hv_cable_wire"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        1.25,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0,
+            9,
+            14.75
+          ],
+          "texture": "#cable",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            7,
+            0,
+            9,
+            14.75
+          ],
+          "texture": "#cable",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            14.75
+          ],
+          "texture": "#cable",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            14.75
+          ],
+          "texture": "#cable",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#cable",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

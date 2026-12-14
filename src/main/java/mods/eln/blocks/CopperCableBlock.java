@@ -72,6 +72,11 @@ public class CopperCableBlock extends BaseEntityBlock implements IElnConnectable
     }
 
     @Override
+    public boolean isSurfaceCable() {
+        return true;
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
     }
