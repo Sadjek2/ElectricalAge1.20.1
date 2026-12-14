@@ -15,8 +15,10 @@ import java.util.Locale;
 public class StorageBatteryScreen extends AbstractContainerScreen<StorageBatteryMenu> {
     public StorageBatteryScreen(StorageBatteryMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
-        this.imageWidth = 186;
-        this.imageHeight = 132;
+        this.imageWidth = 236;
+        this.imageHeight = 128;
+        this.titleLabelX = 10;
+        this.titleLabelY = 8;
     }
 
     @Override
@@ -49,8 +51,9 @@ public class StorageBatteryScreen extends AbstractContainerScreen<StorageBattery
         double tempC = menu.getTemperatureCelsius();
         double lifePct = menu.getLife() * 100.0;
 
-        String tierLine = String.format(Locale.ROOT, "Tier: %s   Charge: %.1f%% (%.2f / %.2f MJ)",
-                tier.getDisplayLabel(), chargePct, storedMJ, maxMJ);
+        String tierLine = "Tier: " + tier.getDisplayLabel();
+        String chargeLine = String.format(Locale.ROOT, "Charge: %.1f%% (%.2f / %.2f MJ)",
+                chargePct, storedMJ, maxMJ);
         String voltageLine = String.format(Locale.ROOT, "Voltage: %.1f V", voltage);
         String stateLabel = current > 0.05 ? "Discharging" : (current < -0.05 ? "Charging" : "Idle");
         String currentLine = String.format(Locale.ROOT, "Current: %.2f A (%s)", Math.abs(current), stateLabel);
@@ -60,6 +63,8 @@ public class StorageBatteryScreen extends AbstractContainerScreen<StorageBattery
         int tempColor = tempC >= 70.0 ? 0x8B0000 : 0x202020;
 
         g.drawString(this.font, tierLine, 12, 22, 0x1E5AA8, false);
+        int chargeWidth = this.font.width(chargeLine);
+        g.drawString(this.font, chargeLine, Math.max(12, this.imageWidth - 12 - chargeWidth), 22, 0x1E5AA8, false);
         g.drawString(this.font, voltageLine, 12, 52, 0x202020, false);
         g.drawString(this.font, currentLine, 12, 66, 0x202020, false);
         g.drawString(this.font, tempLine, 12, 80, tempColor, false);
