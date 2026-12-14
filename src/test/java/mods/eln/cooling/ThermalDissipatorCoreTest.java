@@ -7,6 +7,7 @@ import mods.eln.sim.ThermalConnection;
 import mods.eln.sim.ThermalLoad;
 import mods.eln.sim.destruct.IDestructible;
 import mods.eln.sim.mna.component.VoltageSource;
+import net.minecraft.core.Direction;
 import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.atomic.AtomicInteger;
@@ -201,5 +202,41 @@ class ThermalDissipatorCoreTest {
                 sim.step();
             }
         });
+    }
+
+    @Test
+    void directionalThermalConnectionRoutingExcludesVerticalAndActiveElectricalFaces() {
+        // Passive: all horizontal directions accepted, vertical directions rejected
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            assertFalse(ThermalDissipatorBlockEntity.acceptsThermalConnection(
+                    ThermalDissipatorCore.Mode.PASSIVE, facing, Direction.UP));
+            assertFalse(ThermalDissipatorBlockEntity.acceptsThermalConnection(
+                    ThermalDissipatorCore.Mode.PASSIVE, facing, Direction.DOWN));
+            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                assertTrue(ThermalDissipatorBlockEntity.acceptsThermalConnection(
+                        ThermalDissipatorCore.Mode.PASSIVE, facing, dir),
+                        "Passive dissipator should accept thermal connection in horizontal direction " + dir);
+            }
+        }
+
+        // Active: only horizontal directions perpendicular to facing are accepted
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            assertFalse(ThermalDissipatorBlockEntity.acceptsThermalConnection(
+                    ThermalDissipatorCore.Mode.ACTIVE, facing, Direction.UP));
+            assertFalse(ThermalDissipatorBlockEntity.acceptsThermalConnection(
+                    ThermalDissipatorCore.Mode.ACTIVE, facing, Direction.DOWN));
+            assertFalse(ThermalDissipatorBlockEntity.acceptsThermalConnection(
+                    ThermalDissipatorCore.Mode.ACTIVE, facing, facing),
+                    "Active dissipator should reject thermal connection on front electrical face " + facing);
+            assertFalse(ThermalDissipatorBlockEntity.acceptsThermalConnection(
+                    ThermalDissipatorCore.Mode.ACTIVE, facing, facing.getOpposite()),
+                    "Active dissipator should reject thermal connection on back electrical face " + facing.getOpposite());
+            assertTrue(ThermalDissipatorBlockEntity.acceptsThermalConnection(
+                    ThermalDissipatorCore.Mode.ACTIVE, facing, facing.getClockWise()),
+                    "Active dissipator should accept thermal connection on side face " + facing.getClockWise());
+            assertTrue(ThermalDissipatorBlockEntity.acceptsThermalConnection(
+                    ThermalDissipatorCore.Mode.ACTIVE, facing, facing.getCounterClockWise()),
+                    "Active dissipator should accept thermal connection on side face " + facing.getCounterClockWise());
+        }
     }
 }

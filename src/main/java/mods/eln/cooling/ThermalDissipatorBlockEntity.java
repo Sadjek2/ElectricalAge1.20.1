@@ -94,6 +94,28 @@ public class ThermalDissipatorBlockEntity extends BlockEntity implements IElnEle
         return core.getThermalLoad();
     }
 
+    @Nullable
+    @Override
+    public ThermalLoad getThermalLoadForDirection(Direction direction) {
+        if (!canConnectInDirection(direction)) {
+            return null;
+        }
+        if (!acceptsThermalConnection(core.getMode(), getFacing(), direction)) {
+            return null;
+        }
+        return core.getThermalLoad();
+    }
+
+    static boolean acceptsThermalConnection(ThermalDissipatorCore.Mode mode, Direction facing, Direction direction) {
+        if (!direction.getAxis().isHorizontal()) {
+            return false;
+        }
+        if (mode == ThermalDissipatorCore.Mode.ACTIVE) {
+            return direction != facing && direction != facing.getOpposite();
+        }
+        return true;
+    }
+
     private Direction getFacing() {
         BlockState state = getBlockState();
         if (state.hasProperty(ThermalDissipatorBlock.FACING)) {
