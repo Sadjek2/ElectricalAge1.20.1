@@ -1,0 +1,454 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "face": "floor",
+        "facing": "north",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty"
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "east",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "south",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "west",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "north",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "east",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "south",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "west",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "north",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "east",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "south",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "west",
+        "fuse_state": "empty"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_empty",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "north",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok"
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "east",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "south",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "west",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "north",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "east",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "south",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "west",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "north",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "east",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "south",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "west",
+        "fuse_state": "ok"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_ok",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "north",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown"
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "east",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "south",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "west",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "north",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "east",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "south",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "west",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "north",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "east",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "south",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "west",
+        "fuse_state": "blown"
+      },
+      "apply": {
+        "model": "eln:block/electrical_fuse_holder_blown",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "north": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_stub"
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "south": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_stub",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "east": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_stub",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "west": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_stub",
+        "y": 270
+      }
+    }
+  ]
+}
