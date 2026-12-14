@@ -1,9 +1,7 @@
 package mods.eln.wiki;
 
 import mods.eln.ElnMod;
-import mods.eln.core.ModRegistries;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -29,12 +27,5 @@ public final class WikiRegistries {
 
     public static void register(IEventBus modEventBus) {
         ITEMS.register(modEventBus);
-        modEventBus.addListener(WikiRegistries::onBuildCreativeTab);
-    }
-
-    private static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey().equals(ModRegistries.MAIN_TAB.getKey())) {
-            event.accept(ELN_WIKI_BOOK.get());
-        }
     }
 }

@@ -18,7 +18,7 @@ public enum HvCableTier {
             4000.0,
             0.10 / 20.0,
             30.0,
-            0xE5A020
+            0x2878E0
     ),
     HV_800V(
             "hv_cable_800v",
@@ -26,7 +26,7 @@ public enum HvCableTier {
             16000.0,
             0.025 * 5.0 / 4.0 / 20.0,
             40.0,
-            0x2878E0
+            0xE5A020
     ),
     VHV_3200V(
             "hv_cable_3200v",

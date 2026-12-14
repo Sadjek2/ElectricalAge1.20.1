@@ -218,17 +218,113 @@ public final class ModRegistries {
             "main",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.eln"))
-                    .icon(() -> new ItemStack(MULTIMETER.get()))
+                    .icon(() -> new ItemStack(mods.eln.cable.CableRegistries.HV_CABLE_200V_ITEM.get()))
                     .displayItems((parameters, output) -> {
-                        output.accept(MULTIMETER.get());
+                        // Cables (50V -> 200V -> 800V -> 3200V)
+                        output.accept(COPPER_CABLE_ITEM.get());
+                        output.accept(mods.eln.cable.CableRegistries.HV_CABLE_200V_ITEM.get());
+                        output.accept(mods.eln.cable.CableRegistries.HV_CABLE_800V_ITEM.get());
+                        output.accept(mods.eln.cable.CableRegistries.HV_CABLE_3200V_ITEM.get());
+                        // Switching, protection & power semiconductors
+                        output.accept(SWITCH_ITEM.get());
+                        output.accept(mods.eln.breaker.BreakerRegistries.ELECTRICAL_BREAKER_ITEM.get());
+                        output.accept(mods.eln.fuse.FuseRegistries.ELECTRICAL_FUSE_HOLDER_ITEM.get());
+                        output.accept(mods.eln.fuse.FuseRegistries.ELECTRICAL_FUSE_10A_50V.get());
+                        output.accept(mods.eln.fuse.FuseRegistries.ELECTRICAL_FUSE_20A_50V.get());
+                        output.accept(mods.eln.fuse.FuseRegistries.ELECTRICAL_FUSE_25A_200V.get());
+                        output.accept(mods.eln.fuse.FuseRegistries.ELECTRICAL_FUSE_40A_800V.get());
+                        output.accept(mods.eln.fuse.FuseRegistries.BLOWN_ELECTRICAL_FUSE.get());
+                        output.accept(mods.eln.relaydiode.RelayDiodeRegistries.DIODE_ITEM.get());
+                        output.accept(mods.eln.relaydiode.RelayDiodeRegistries.DIODE_25A_ITEM.get());
+                        output.accept(mods.eln.relaydiode.RelayDiodeRegistries.ELECTRICAL_RELAY_ITEM.get());
+                        // Conversion, storage & cooling
+                        output.accept(mods.eln.transformer.TransformerRegistries.VOLTAGE_TRANSFORMER_ITEM.get());
+                        output.accept(mods.eln.capacitor.CapacitorRegistries.POWER_CAPACITOR_ITEM.get());
+                        output.accept(mods.eln.capacitor.CapacitorRegistries.DIELECTRIC_ITEM.get());
+                        output.accept(mods.eln.storagebattery.StorageBatteryRegistries.STORAGE_BATTERY_LV_ITEM.get());
+                        output.accept(mods.eln.storagebattery.StorageBatteryRegistries.STORAGE_BATTERY_MV_ITEM.get());
+                        output.accept(mods.eln.cooling.CoolingRegistries.PASSIVE_THERMAL_DISSIPATOR_ITEM.get());
+                        output.accept(mods.eln.cooling.CoolingRegistries.ACTIVE_THERMAL_DISSIPATOR_ITEM.get());
+                        // Generators & mechanical transmission
                         output.accept(FUEL_GENERATOR_50V_ITEM.get());
                         output.accept(FUEL_GENERATOR_200V_ITEM.get());
                         output.accept(DC_GENERATOR_ITEM.get());
-                        output.accept(COPPER_CABLE_ITEM.get());
-                        output.accept(SWITCH_ITEM.get());
+                        output.accept(mods.eln.solar.SolarRegistries.SOLAR_PANEL_SMALL_ITEM.get());
+                        output.accept(mods.eln.solar.SolarRegistries.SOLAR_PANEL_SMALL_ROTATING_ITEM.get());
+                        output.accept(mods.eln.solar.SolarRegistries.SOLAR_PANEL_2X3_ITEM.get());
+                        output.accept(mods.eln.solar.SolarRegistries.SOLAR_PANEL_2X3_ROTATING_ITEM.get());
+                        output.accept(mods.eln.mechanical.MechanicalRegistries.SIMPLE_SHAFT_ITEM.get());
+                        output.accept(mods.eln.mechanical.MechanicalRegistries.CRANKABLE_SHAFT_ITEM.get());
+                        output.accept(mods.eln.mechanical.MechanicalRegistries.MECHANICAL_GENERATOR_ITEM.get());
+                    })
+                    .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> SIGNAL_TAB = CREATIVE_MODE_TABS.register(
+            "signal",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.eln.signal"))
+                    .icon(() -> new ItemStack(mods.eln.relaydiode.RelayDiodeRegistries.ELECTRICAL_RELAY_SIGNAL_ITEM.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(mods.eln.redstoneio.RedstoneIoRegistries.ELECTRICAL_REDSTONE_INPUT_ITEM.get());
+                        output.accept(mods.eln.redstoneio.RedstoneIoRegistries.ELECTRICAL_REDSTONE_OUTPUT_ITEM.get());
+                        output.accept(mods.eln.relaydiode.RelayDiodeRegistries.DIODE_SIGNAL_ITEM.get());
+                        output.accept(mods.eln.relaydiode.RelayDiodeRegistries.ELECTRICAL_RELAY_SIGNAL_ITEM.get());
                         output.accept(LAMP_ITEM.get());
                         output.accept(TEST_TRANSFORMER_ITEM.get());
                         output.accept(TEST_CAPACITOR_ITEM.get());
+                    })
+                    .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> MACHINES_TAB = CREATIVE_MODE_TABS.register(
+            "machines",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.eln.machines"))
+                    .icon(() -> new ItemStack(mods.eln.furnace.FurnaceRegistries.ELECTRICAL_FURNACE_ITEM.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(mods.eln.furnace.FurnaceRegistries.ELECTRICAL_FURNACE_ITEM.get());
+                        output.accept(mods.eln.battery.BatteryRegistries.BATTERY_CHARGER_ITEM.get());
+                        output.accept(mods.eln.battery.BatteryRegistries.PORTABLE_BATTERY_ITEM.get());
+                        output.accept(mods.eln.furnace.FurnaceRegistries.THERMAL_INSULATION_ITEM.get());
+                        output.accept(mods.eln.furnace.FurnaceRegistries.REGULATOR_ON_OFF_1_ITEM.get());
+                        output.accept(mods.eln.furnace.FurnaceRegistries.REGULATOR_ON_OFF_10_ITEM.get());
+                        output.accept(mods.eln.furnace.FurnaceRegistries.REGULATOR_ANALOG_ITEM.get());
+                        for (mods.eln.furnace.HeatingElementSpec spec : mods.eln.furnace.HeatingElementSpec.values()) {
+                            RegistryObject<Item> item = mods.eln.furnace.FurnaceRegistries.HEATING_ELEMENTS.get(spec);
+                            if (item != null) {
+                                output.accept(item.get());
+                            }
+                        }
+                    })
+                    .build()
+    );
+
+    public static final RegistryObject<CreativeModeTab> RESOURCES_TAB = CREATIVE_MODE_TABS.register(
+            "resources",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.eln.resources"))
+                    .icon(() -> new ItemStack(MULTIMETER.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(mods.eln.wiki.WikiRegistries.ELN_WIKI_BOOK.get());
+                        output.accept(MULTIMETER.get());
+                        output.accept(mods.eln.solar.SolarRegistries.SOLAR_TRACKER_ITEM.get());
+                        output.accept(mods.eln.ore.OreRegistries.LEAD_ORE_ITEM.get());
+                        output.accept(mods.eln.ore.OreRegistries.DEEPSLATE_LEAD_ORE_ITEM.get());
+                        output.accept(mods.eln.ore.OreRegistries.TUNGSTEN_ORE_ITEM.get());
+                        output.accept(mods.eln.ore.OreRegistries.DEEPSLATE_TUNGSTEN_ORE_ITEM.get());
+                        output.accept(mods.eln.ore.OreRegistries.CINNABAR_ORE_ITEM.get());
+                        output.accept(mods.eln.ore.OreRegistries.DEEPSLATE_CINNABAR_ORE_ITEM.get());
+                        output.accept(mods.eln.ore.OreRegistries.RAW_LEAD.get());
+                        output.accept(mods.eln.ore.OreRegistries.RAW_TUNGSTEN.get());
+                        output.accept(mods.eln.ore.OreRegistries.LEAD_INGOT.get());
+                        output.accept(mods.eln.ore.OreRegistries.TUNGSTEN_INGOT.get());
+                        output.accept(mods.eln.ore.OreRegistries.LEAD_DUST.get());
+                        output.accept(mods.eln.ore.OreRegistries.TUNGSTEN_DUST.get());
+                        output.accept(mods.eln.ore.OreRegistries.CINNABAR_DUST.get());
+                        output.accept(mods.eln.ore.OreRegistries.LEAD_PLATE.get());
+                        output.accept(mods.eln.ore.OreRegistries.TUNGSTEN_PLATE.get());
+                        output.accept(mods.eln.ore.OreRegistries.MERCURY.get());
                     })
                     .build()
     );

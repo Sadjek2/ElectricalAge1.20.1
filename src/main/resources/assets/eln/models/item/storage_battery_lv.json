@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/storage_battery_lv"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/storage_battery_lv"
+  }
 }

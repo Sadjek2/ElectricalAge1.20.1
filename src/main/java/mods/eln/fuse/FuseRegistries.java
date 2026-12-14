@@ -1,7 +1,6 @@
 package mods.eln.fuse;
 
 import mods.eln.ElnMod;
-import mods.eln.core.ModRegistries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +9,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -82,7 +80,6 @@ public final class FuseRegistries {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
-        modEventBus.addListener(FuseRegistries::addCreative);
     }
 
     /**
@@ -98,16 +95,5 @@ public final class FuseRegistries {
             case FUSE_25A_200V -> new ItemStack(ELECTRICAL_FUSE_25A_200V.get());
             case FUSE_40A_800V -> new ItemStack(ELECTRICAL_FUSE_40A_800V.get());
         };
-    }
-
-    private static void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == ModRegistries.MAIN_TAB.getKey()) {
-            event.accept(ELECTRICAL_FUSE_HOLDER_ITEM);
-            event.accept(ELECTRICAL_FUSE_10A_50V);
-            event.accept(ELECTRICAL_FUSE_20A_50V);
-            event.accept(ELECTRICAL_FUSE_25A_200V);
-            event.accept(ELECTRICAL_FUSE_40A_800V);
-            event.accept(BLOWN_ELECTRICAL_FUSE);
-        }
     }
 }

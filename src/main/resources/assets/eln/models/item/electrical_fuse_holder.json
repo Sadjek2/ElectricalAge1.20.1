@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/electrical_fuse_holder_ok"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/electrical_fuse_holder"
+  }
 }

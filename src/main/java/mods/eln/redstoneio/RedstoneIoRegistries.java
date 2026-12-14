@@ -1,7 +1,6 @@
 package mods.eln.redstoneio;
 
 import mods.eln.ElnMod;
-import mods.eln.core.ModRegistries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -9,7 +8,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -77,14 +75,6 @@ public final class RedstoneIoRegistries {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
-        modEventBus.addListener(RedstoneIoRegistries::onBuildCreativeTab);
-    }
-
-    private static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey().equals(ModRegistries.MAIN_TAB.getKey())) {
-            event.accept(ELECTRICAL_REDSTONE_INPUT_ITEM.get());
-            event.accept(ELECTRICAL_REDSTONE_OUTPUT_ITEM.get());
-        }
     }
 
     public static void registerClient() {

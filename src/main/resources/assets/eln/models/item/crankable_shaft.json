@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/crankable_shaft"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/crankable_shaft"
+  }
 }

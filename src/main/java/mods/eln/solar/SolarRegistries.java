@@ -1,7 +1,6 @@
 package mods.eln.solar;
 
 import mods.eln.ElnMod;
-import mods.eln.core.ModRegistries;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -11,7 +10,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.DeferredRegister;
@@ -117,21 +115,10 @@ public final class SolarRegistries {
         BLOCK_ENTITIES.register(modEventBus);
         MENUS.register(modEventBus);
         modEventBus.addListener(SolarRegistries::onCommonSetup);
-        modEventBus.addListener(SolarRegistries::onBuildCreativeTab);
     }
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(SolarNetwork::register);
-    }
-
-    private static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey().equals(ModRegistries.MAIN_TAB.getKey())) {
-            event.accept(SOLAR_PANEL_SMALL_ITEM.get());
-            event.accept(SOLAR_PANEL_SMALL_ROTATING_ITEM.get());
-            event.accept(SOLAR_PANEL_2X3_ITEM.get());
-            event.accept(SOLAR_PANEL_2X3_ROTATING_ITEM.get());
-            event.accept(SOLAR_TRACKER_ITEM.get());
-        }
     }
 
     public static void registerClient() {

@@ -1,5 +1,8 @@
 {
-  "itemGroup.eln": "ElectricalAge",
+  "itemGroup.eln": "ElectricalAge: Power",
+  "itemGroup.eln.signal": "ElectricalAge: Signal & Lighting",
+  "itemGroup.eln.machines": "ElectricalAge: Machines",
+  "itemGroup.eln.resources": "ElectricalAge: Tools & Resources",
   "item.eln.multimeter": "Multimeter",
   "block.eln.fuel_generator_50v": "50V Fuel Generator",
   "block.eln.fuel_generator_200v": "200V Fuel Generator",
