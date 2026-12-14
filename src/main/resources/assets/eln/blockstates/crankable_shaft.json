@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "eln:block/crankable_shaft" },
+    "facing=south": { "model": "eln:block/crankable_shaft", "y": 180 },
+    "facing=east":  { "model": "eln:block/crankable_shaft", "y": 90 },
+    "facing=west":  { "model": "eln:block/crankable_shaft", "y": 270 }
+  }
+}

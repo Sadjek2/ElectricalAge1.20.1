@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "body": "minecraft:block/smooth_stone",
+    "shaft": "minecraft:block/iron_block",
+    "coil": "eln:block/copper_cable",
+    "particle": "minecraft:block/smooth_stone"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 2],
+      "to": [14, 14, 14],
+      "faces": {
+        "north": { "texture": "#coil" },
+        "south": { "texture": "#coil" },
+        "east":  { "texture": "#body" },
+        "west":  { "texture": "#body" },
+        "up":    { "texture": "#body" },
+        "down":  { "texture": "#body" }
+      }
+    },
+    {
+      "from": [0, 5, 5],
+      "to": [16, 11, 11],
+      "faces": {
+        "north": { "texture": "#shaft" },
+        "south": { "texture": "#shaft" },
+        "east":  { "texture": "#shaft" },
+        "west":  { "texture": "#shaft" },
+        "up":    { "texture": "#shaft" },
+        "down":  { "texture": "#shaft" }
+      }
+    }
+  ]
+}

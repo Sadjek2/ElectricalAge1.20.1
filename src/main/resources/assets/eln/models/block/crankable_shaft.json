@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "stand": "minecraft:block/oak_planks",
+    "shaft": "minecraft:block/iron_block",
+    "particle": "minecraft:block/oak_planks"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 2],
+      "to": [14, 4, 14],
+      "faces": {
+        "north": { "texture": "#stand" },
+        "south": { "texture": "#stand" },
+        "east":  { "texture": "#stand" },
+        "west":  { "texture": "#stand" },
+        "up":    { "texture": "#stand" },
+        "down":  { "texture": "#stand" }
+      }
+    },
+    {
+      "from": [5, 4, 5],
+      "to": [11, 11, 11],
+      "faces": {
+        "north": { "texture": "#stand" },
+        "south": { "texture": "#stand" },
+        "east":  { "texture": "#stand" },
+        "west":  { "texture": "#stand" },
+        "up":    { "texture": "#stand" }
+      }
+    },
+    {
+      "from": [5, 5, 0],
+      "to": [11, 11, 16],
+      "faces": {
+        "north": { "texture": "#shaft" },
+        "south": { "texture": "#shaft" },
+        "east":  { "texture": "#shaft" },
+        "west":  { "texture": "#shaft" },
+        "up":    { "texture": "#shaft" },
+        "down":  { "texture": "#shaft" }
+      }
+    }
+  ]
+}
