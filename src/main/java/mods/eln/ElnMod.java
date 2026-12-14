@@ -41,6 +41,7 @@ public final class ElnMod {
         mods.eln.mechanical.MechanicalRegistries.register(modEventBus);
         mods.eln.transformer.TransformerRegistries.register(modEventBus);
         mods.eln.storagebattery.StorageBatteryRegistries.register(modEventBus);
+        mods.eln.cooling.CoolingRegistries.register(modEventBus);
         mods.eln.sound.SoundRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
