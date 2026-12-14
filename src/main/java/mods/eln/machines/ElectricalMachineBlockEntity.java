@@ -241,10 +241,18 @@ public class ElectricalMachineBlockEntity extends BlockEntity implements IElnEle
     }
 
     private boolean canFitOutput(ItemStack output) {
-        ItemStack remaining = output.copy();
+        int remaining = output.getCount();
         for (int slot = SLOT_OUT_START; slot < SLOT_OUT_START + OUTPUT_SLOTS; slot++) {
-            remaining = inventory.insertItem(slot, remaining, true);
-            if (remaining.isEmpty()) {
+            ItemStack existing = inventory.getStackInSlot(slot);
+            if (existing.isEmpty()) {
+                remaining -= Math.min(remaining, output.getMaxStackSize());
+            } else if (ItemStack.isSameItemSameTags(existing, output)) {
+                int space = Math.min(inventory.getSlotLimit(slot), existing.getMaxStackSize()) - existing.getCount();
+                if (space > 0) {
+                    remaining -= Math.min(remaining, space);
+                }
+            }
+            if (remaining <= 0) {
                 return true;
             }
         }
@@ -265,9 +273,24 @@ public class ElectricalMachineBlockEntity extends BlockEntity implements IElnEle
         if (input.isEmpty()) {
             inventory.setStackInSlot(SLOT_INPUT, ItemStack.EMPTY);
         }
-        ItemStack remaining = output;
-        for (int slot = SLOT_OUT_START; slot < SLOT_OUT_START + OUTPUT_SLOTS && !remaining.isEmpty(); slot++) {
-            remaining = inventory.insertItem(slot, remaining, false);
+        int remaining = output.getCount();
+        for (int slot = SLOT_OUT_START; slot < SLOT_OUT_START + OUTPUT_SLOTS && remaining > 0; slot++) {
+            ItemStack existing = inventory.getStackInSlot(slot);
+            if (existing.isEmpty()) {
+                int toPlace = Math.min(remaining, output.getMaxStackSize());
+                ItemStack placed = output.copy();
+                placed.setCount(toPlace);
+                inventory.setStackInSlot(slot, placed);
+                remaining -= toPlace;
+            } else if (ItemStack.isSameItemSameTags(existing, output)) {
+                int space = Math.min(inventory.getSlotLimit(slot), existing.getMaxStackSize()) - existing.getCount();
+                if (space > 0) {
+                    int toAdd = Math.min(remaining, space);
+                    existing.grow(toAdd);
+                    inventory.setStackInSlot(slot, existing);
+                    remaining -= toAdd;
+                }
+            }
         }
         return true;
     }

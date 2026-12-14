@@ -60,8 +60,8 @@ public class ElectricalMachineScreen extends AbstractContainerScreen<ElectricalM
                 menu.getVoltage(),
                 menu.getPowerW(),
                 Math.pow(ElectricalMachineCore.BOOSTER_SPEED_UP, menu.getBoosterCount()));
-        g.drawString(this.font, stats, 8, 68, 0x1E5AA8, false);
-        g.drawString(this.font, this.playerInventoryTitle, 8, 74, 0x404040, false);
+        g.drawString(this.font, stats, 8, 59, 0x1E5AA8, false);
+        g.drawString(this.font, this.playerInventoryTitle, 8, 73, 0x404040, false);
     }
 
     @Override
