@@ -169,22 +169,23 @@ public final class WorldCircuitManager {
 
             ElectricalLoad loadA = node.getElectricalLoadForDirection(dir);
             ElectricalLoad loadB = neighbor.getElectricalLoadForDirection(dir.getOpposite());
-            if (loadA == null || loadB == null) {
-                continue;
+            ElectricalConnection eConn = null;
+            if (loadA != null && loadB != null) {
+                eConn = new ElectricalConnection(loadA, loadB);
+                ctx.simulator.addElectricalComponent(eConn);
             }
 
-            ElectricalConnection eConn = new ElectricalConnection(loadA, loadB);
-            ctx.simulator.addElectricalComponent(eConn);
-
             ThermalConnection tConn = null;
-            ThermalLoad thermalA = node.getThermalLoad();
-            ThermalLoad thermalB = neighbor.getThermalLoad();
-            if (thermalA != null && thermalB != null) {
+            ThermalLoad thermalA = node.getThermalLoadForDirection(dir);
+            ThermalLoad thermalB = neighbor.getThermalLoadForDirection(dir.getOpposite());
+            if (thermalA != null && thermalB != null && thermalA.isSlow() == thermalB.isSlow()) {
                 tConn = new ThermalConnection(thermalA, thermalB);
                 ctx.simulator.addThermalConnection(tConn);
             }
 
-            ctx.edges.put(key, new EdgePair(eConn, tConn));
+            if (eConn != null || tConn != null) {
+                ctx.edges.put(key, new EdgePair(eConn, tConn));
+            }
         }
     }
 
