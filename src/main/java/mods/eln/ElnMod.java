@@ -43,6 +43,7 @@ public final class ElnMod {
         mods.eln.storagebattery.StorageBatteryRegistries.register(modEventBus);
         mods.eln.cooling.CoolingRegistries.register(modEventBus);
         mods.eln.sound.SoundRegistries.register(modEventBus);
+        mods.eln.fuse.FuseRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(WorldCircuitManager.class);
