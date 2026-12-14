@@ -42,6 +42,7 @@ public final class ElnMod {
         mods.eln.transformer.TransformerRegistries.register(modEventBus);
         mods.eln.storagebattery.StorageBatteryRegistries.register(modEventBus);
         mods.eln.cooling.CoolingRegistries.register(modEventBus);
+        mods.eln.cable.CableRegistries.register(modEventBus);
         mods.eln.sound.SoundRegistries.register(modEventBus);
         mods.eln.fuse.FuseRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
