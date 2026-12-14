@@ -10,9 +10,11 @@ import mods.eln.items.MultimeterItem;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.sim.ElectricalLoad;
 import mods.eln.sim.Simulator;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.Bootstrap;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -201,6 +203,8 @@ class Stage4AssetsIntegrityTest {
 
     @Test
     void hvCableTierColorsMatch1710IconsAndMultimeterProbesGenericNodes() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
         assertEquals(0x2878E0, HvCableTier.MV_200V.tintColorRgb(), "200V cable must be blue");
         assertEquals(0xE5A020, HvCableTier.HV_800V.tintColorRgb(), "800V cable must be orange");
         assertEquals(0xD83030, HvCableTier.VHV_3200V.tintColorRgb(), "3200V cable must be red");
