@@ -42,7 +42,15 @@ class Stage4AssetsIntegrityTest {
             "electrical_fuse_holder_blown",
             "simple_shaft",
             "crankable_shaft",
-            "mechanical_generator"
+            "mechanical_generator",
+            "macerator_50v",
+            "macerator_200v",
+            "compressor_50v",
+            "compressor_200v",
+            "plate_machine_50v",
+            "plate_machine_200v",
+            "magnetizer_50v",
+            "magnetizer_200v"
     );
 
     private static final List<String> HV_CABLE_TIERS = List.of(
@@ -81,7 +89,16 @@ class Stage4AssetsIntegrityTest {
             "storage_battery_lv",
             "storage_battery_mv",
             "thermal_dissipator_active",
-            "thermal_dissipator_passive"
+            "thermal_dissipator_passive",
+            "macerator_50v",
+            "macerator_200v",
+            "compressor_50v",
+            "compressor_200v",
+            "plate_machine_50v",
+            "plate_machine_200v",
+            "magnetizer_50v",
+            "magnetizer_200v",
+            "machine_booster"
     );
 
     @Test

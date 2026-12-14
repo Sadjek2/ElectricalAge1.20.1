@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "eln:models/block/compressor_50v.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "eln:block/compressor_50v_tex"
+  }
+}

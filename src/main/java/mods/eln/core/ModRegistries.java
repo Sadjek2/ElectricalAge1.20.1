@@ -284,6 +284,13 @@ public final class ModRegistries {
                     .icon(() -> new ItemStack(mods.eln.furnace.FurnaceRegistries.ELECTRICAL_FURNACE_ITEM.get()))
                     .displayItems((parameters, output) -> {
                         output.accept(mods.eln.furnace.FurnaceRegistries.ELECTRICAL_FURNACE_ITEM.get());
+                        for (mods.eln.machines.MachineVariant variant : mods.eln.machines.MachineVariant.values()) {
+                            RegistryObject<Item> item = mods.eln.machines.MachineRegistries.MACHINE_ITEMS.get(variant);
+                            if (item != null) {
+                                output.accept(item.get());
+                            }
+                        }
+                        output.accept(mods.eln.machines.MachineRegistries.MACHINE_BOOSTER.get());
                         output.accept(mods.eln.battery.BatteryRegistries.BATTERY_CHARGER_ITEM.get());
                         output.accept(mods.eln.battery.BatteryRegistries.PORTABLE_BATTERY_ITEM.get());
                         output.accept(mods.eln.furnace.FurnaceRegistries.THERMAL_INSULATION_ITEM.get());
