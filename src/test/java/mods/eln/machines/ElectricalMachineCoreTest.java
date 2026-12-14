@@ -1,6 +1,7 @@
 package mods.eln.machines;
 
 import mods.eln.sim.Simulator;
+import mods.eln.sim.destruct.IDestructible;
 import mods.eln.sim.mna.component.VoltageSource;
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +21,7 @@ class ElectricalMachineCoreTest {
         Simulator sim = new Simulator(0.05, 0.05, 1, 0.05);
         ElectricalMachineCore core = new ElectricalMachineCore(MachineVariant.MACERATOR_50V);
         VoltageSource source = new VoltageSource("src", core.getElectricalLoad(), null);
-        source.setU(50.0);
+        source.setVoltage(50.0);
 
         core.attachToSimulator(sim);
         sim.addElectricalComponent(source);
@@ -47,7 +48,7 @@ class ElectricalMachineCoreTest {
         Simulator sim = new Simulator(0.05, 0.05, 1, 0.05);
         ElectricalMachineCore core = new ElectricalMachineCore(MachineVariant.COMPRESSOR_200V);
         VoltageSource source = new VoltageSource("src", core.getElectricalLoad(), null);
-        source.setU(200.0);
+        source.setVoltage(200.0);
 
         core.attachToSimulator(sim);
         sim.addElectricalComponent(source);
@@ -77,10 +78,20 @@ class ElectricalMachineCoreTest {
         Simulator sim = new Simulator(0.05, 0.05, 1, 0.05);
         ElectricalMachineCore core = new ElectricalMachineCore(MachineVariant.MAGNETIZER_50V);
         AtomicBoolean destroyed = new AtomicBoolean(false);
-        core.setDestructible(() -> destroyed.set(true));
+        core.setDestructible(new IDestructible() {
+            @Override
+            public void destruct() {
+                destroyed.set(true);
+            }
+
+            @Override
+            public String describe() {
+                return "test-magnetizer";
+            }
+        });
 
         VoltageSource source = new VoltageSource("src", core.getElectricalLoad(), null);
-        source.setU(90.0);
+        source.setVoltage(90.0);
 
         core.attachToSimulator(sim);
         sim.addElectricalComponent(source);
