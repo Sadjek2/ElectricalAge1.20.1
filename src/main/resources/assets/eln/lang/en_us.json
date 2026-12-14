@@ -249,5 +249,18 @@
   "block.eln.simple_shaft": "Simple Shaft",
   "block.eln.crankable_shaft": "Crankable Shaft",
   "block.eln.mechanical_generator": "Mechanical Dynamo Generator",
-  "block.eln.voltage_transformer": "Voltage Transformer"
+  "block.eln.voltage_transformer": "Voltage Transformer",
+  "block.eln.storage_battery_lv": "Stationary Battery (LV 50V)",
+  "block.eln.storage_battery_mv": "Stationary Battery (MV 200V)",
+  "block.eln.thermal_dissipator_passive": "Passive Thermal Dissipator",
+  "block.eln.thermal_dissipator_active": "Active Thermal Dissipator",
+  "block.eln.electrical_fuse_holder": "Electrical Fuse Holder",
+  "block.eln.hv_cable_200v": "Medium Voltage Cable (200V)",
+  "block.eln.hv_cable_800v": "High Voltage Cable (800V)",
+  "block.eln.hv_cable_3200v": "Very High Voltage Cable (3200V)",
+  "item.eln.electrical_fuse_10a_50v": "Electrical Fuse (10A / 50V)",
+  "item.eln.electrical_fuse_20a_50v": "Electrical Fuse (20A / 50V)",
+  "item.eln.electrical_fuse_25a_200v": "Electrical Fuse (25A / 200V)",
+  "item.eln.electrical_fuse_40a_800v": "Electrical Fuse (40A / 800V)",
+  "item.eln.blown_electrical_fuse": "Blown Electrical Fuse"
 }

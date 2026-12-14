@@ -249,5 +249,18 @@
   "block.eln.simple_shaft": "Прямой вал",
   "block.eln.crankable_shaft": "Ручной вал",
   "block.eln.mechanical_generator": "Механический динамо-генератор",
-  "block.eln.voltage_transformer": "Силовой трансформатор"
+  "block.eln.voltage_transformer": "Силовой трансформатор",
+  "block.eln.storage_battery_lv": "Стационарный аккумулятор (LV 50В)",
+  "block.eln.storage_battery_mv": "Стационарный аккумулятор (MV 200В)",
+  "block.eln.thermal_dissipator_passive": "Пассивный радиатор охлаждения",
+  "block.eln.thermal_dissipator_active": "Активный радиатор охлаждения",
+  "block.eln.electrical_fuse_holder": "Держатель предохранителя",
+  "block.eln.hv_cable_200v": "Кабель среднего напряжения (200В)",
+  "block.eln.hv_cable_800v": "Высоковольтный кабель (800В)",
+  "block.eln.hv_cable_3200v": "Сверхвысоковольтный кабель (3200В)",
+  "item.eln.electrical_fuse_10a_50v": "Предохранитель (10А / 50В)",
+  "item.eln.electrical_fuse_20a_50v": "Предохранитель (20А / 50В)",
+  "item.eln.electrical_fuse_25a_200v": "Предохранитель (25А / 200В)",
+  "item.eln.electrical_fuse_40a_800v": "Предохранитель (40А / 800В)",
+  "item.eln.blown_electrical_fuse": "Перегоревший предохранитель"
 }
