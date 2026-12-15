@@ -11,6 +11,7 @@ replay_pid*
 # Minecraft / Forge / ModDev
 run/
 runs/
+run-data/
 eclipse/
 bin/
 *.log

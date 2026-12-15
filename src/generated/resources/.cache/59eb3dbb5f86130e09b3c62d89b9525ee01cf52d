@@ -1,0 +1,7 @@
+// 1.20.1	2026-12-15T21:41:41.1423277	Loot Tables
+c0d9f69476648a9dae321dc89d7b8d32e18bed34 data/eln/loot_tables/blocks/copper_cable.json
+87dd7c5d85f9f2cb1e5e84d91418fdfcc4b533f2 data/eln/loot_tables/blocks/dc_generator.json
+e05151139391d06c9575b527097771213bad19aa data/eln/loot_tables/blocks/fuel_generator_200v.json
+a04f766e4bde9c2e1cbe2699532c514118f98b6c data/eln/loot_tables/blocks/fuel_generator_50v.json
+917d6b6ffa988f451565999ad4e9d4245104046a data/eln/loot_tables/blocks/lamp.json
+5d2c420f96d16a435980a54326b97e18a3b24de0 data/eln/loot_tables/blocks/switch_block.json
