@@ -31,8 +31,8 @@ import java.util.Locale;
  * Ports (matching 1.7.10 {@code TurbineElement}):
  * <ul>
  *     <li>Front ({@code FACING}) &amp; Back ({@code FACING.getOpposite()}): Electrical output</li>
- *     <li>Left ({@code FACING.getCounterClockWise()}): Hot thermal input ({@code warmLoad})</li>
- *     <li>Right ({@code FACING.getClockWise()}): Cold thermal output ({@code coolLoad})</li>
+ *     <li>Left when looking at front ({@code FACING.getClockWise()}, red port): Hot thermal input ({@code warmLoad})</li>
+ *     <li>Right when looking at front ({@code FACING.getCounterClockWise()}, blue port): Cold thermal output ({@code coolLoad})</li>
  * </ul>
  */
 public class HeatTurbineBlock extends BaseEntityBlock implements IElnConnectable {

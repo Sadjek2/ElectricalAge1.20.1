@@ -106,10 +106,10 @@ public class HeatTurbineBlockEntity extends BlockEntity implements IElnElectrica
     @Override
     public ThermalLoad getThermalLoadForDirection(Direction direction) {
         Direction facing = getFacing();
-        if (direction == facing.getCounterClockWise()) {
+        if (direction == facing.getClockWise()) {
             return core.getWarmLoad();
         }
-        if (direction == facing.getClockWise()) {
+        if (direction == facing.getCounterClockWise()) {
             return core.getCoolLoad();
         }
         return null;
