@@ -101,7 +101,8 @@ public class FluidPipeBlockEntity extends BlockEntity {
             if (neighborBe == null) {
                 continue;
             }
-            if (neighborBe instanceof FluidTankBlockEntity tankBe && tankBe.isAutoOutput()) {
+            boolean isAutoOutputTank = neighborBe instanceof FluidTankBlockEntity tankBe && tankBe.isAutoOutput();
+            if (isAutoOutputTank && pipe.core.getBuffer().getAmountMb() < FluidPipeCore.PIPE_PUSH_TO_AUTO_TANK_MIN_MB) {
                 continue;
             }
             boolean isPipe = neighborBe instanceof FluidPipeBlockEntity;
@@ -115,6 +116,9 @@ public class FluidPipeBlockEntity extends BlockEntity {
                     return;
                 }
                 int pushMb = pipe.core.computeEqualizePushMb(neighborAmount, target.getTankCapacity(0), isPipe);
+                if (isAutoOutputTank) {
+                    pushMb = Math.min(pushMb, pipe.core.getBuffer().getAmountMb() - FluidPipeCore.PIPE_PUSH_TO_AUTO_TANK_FLOOR_MB);
+                }
                 if (pushMb <= 0) {
                     return;
                 }
