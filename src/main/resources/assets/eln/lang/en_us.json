@@ -332,5 +332,14 @@
   "message.eln.grid.no_los": "[Grid] No clear line of sight between poles.",
   "message.eln.grid.need_cable": "[Grid] Need %s m of HV cable.",
   "message.eln.grid.connected": "[Grid] Connected overhead span (%s m).",
-  "message.eln.grid.disconnected": "[Grid] Disconnected all overhead spans."
+  "message.eln.grid.disconnected": "[Grid] Disconnected all overhead spans.",
+  "block.eln.joint_hub": "Shaft Joint Hub",
+  "block.eln.vertical_hub": "Vertical Shaft Hub",
+  "block.eln.flywheel": "Flywheel",
+  "block.eln.electrical_motor": "200V Electrical Motor",
+  "block.eln.tachometer": "Shaft Tachometer",
+  "block.eln.rolling_shaft_machine": "Rolling Shaft Machine",
+  "gui.eln.tachometer.min": "Min rad/s:",
+  "gui.eln.tachometer.max": "Max rad/s:",
+  "gui.eln.tachometer.apply": "Apply Range"
 }

@@ -1,6 +1,8 @@
 package mods.eln.mechanical;
 
 import mods.eln.ElnMod;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -8,6 +10,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -23,6 +26,8 @@ public final class MechanicalRegistries {
             DeferredRegister.create(ForgeRegistries.ITEMS, ElnMod.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ElnMod.MOD_ID);
+    public static final DeferredRegister<MenuType<?>> MENUS =
+            DeferredRegister.create(ForgeRegistries.MENU_TYPES, ElnMod.MOD_ID);
 
     public static final RegistryObject<Block> SIMPLE_SHAFT_BLOCK = BLOCKS.register(
             "simple_shaft",
@@ -153,6 +158,132 @@ public final class MechanicalRegistries {
                     () -> BlockEntityType.Builder.of(WaterTurbineBlockEntity::new, WATER_TURBINE_BLOCK.get()).build(null)
             );
 
+    public static final RegistryObject<Block> JOINT_HUB_BLOCK = BLOCKS.register(
+            "joint_hub",
+            () -> new JointHubBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.5f, 4.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> JOINT_HUB_ITEM = ITEMS.register(
+            "joint_hub",
+            () -> new BlockItem(JOINT_HUB_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<JointHubBlockEntity>> JOINT_HUB_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register(
+                    "joint_hub",
+                    () -> BlockEntityType.Builder.of(JointHubBlockEntity::new, JOINT_HUB_BLOCK.get()).build(null)
+            );
+
+    public static final RegistryObject<Block> VERTICAL_HUB_BLOCK = BLOCKS.register(
+            "vertical_hub",
+            () -> new VerticalHubBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.5f, 4.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> VERTICAL_HUB_ITEM = ITEMS.register(
+            "vertical_hub",
+            () -> new BlockItem(VERTICAL_HUB_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<VerticalHubBlockEntity>> VERTICAL_HUB_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register(
+                    "vertical_hub",
+                    () -> BlockEntityType.Builder.of(VerticalHubBlockEntity::new, VERTICAL_HUB_BLOCK.get()).build(null)
+            );
+
+    public static final RegistryObject<Block> FLYWHEEL_BLOCK = BLOCKS.register(
+            "flywheel",
+            () -> new FlywheelBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.0f, 5.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> FLYWHEEL_ITEM = ITEMS.register(
+            "flywheel",
+            () -> new BlockItem(FLYWHEEL_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<FlywheelBlockEntity>> FLYWHEEL_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register(
+                    "flywheel",
+                    () -> BlockEntityType.Builder.of(FlywheelBlockEntity::new, FLYWHEEL_BLOCK.get()).build(null)
+            );
+
+    public static final RegistryObject<Block> ELECTRICAL_MOTOR_BLOCK = BLOCKS.register(
+            "electrical_motor",
+            () -> new ElectricalMotorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.0f, 5.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> ELECTRICAL_MOTOR_ITEM = ITEMS.register(
+            "electrical_motor",
+            () -> new BlockItem(ELECTRICAL_MOTOR_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<ElectricalMotorBlockEntity>> ELECTRICAL_MOTOR_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register(
+                    "electrical_motor",
+                    () -> BlockEntityType.Builder.of(ElectricalMotorBlockEntity::new, ELECTRICAL_MOTOR_BLOCK.get()).build(null)
+            );
+
+    public static final RegistryObject<Block> TACHOMETER_BLOCK = BLOCKS.register(
+            "tachometer",
+            () -> new TachometerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.0f, 3.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> TACHOMETER_ITEM = ITEMS.register(
+            "tachometer",
+            () -> new BlockItem(TACHOMETER_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<TachometerBlockEntity>> TACHOMETER_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register(
+                    "tachometer",
+                    () -> BlockEntityType.Builder.of(TachometerBlockEntity::new, TACHOMETER_BLOCK.get()).build(null)
+            );
+
+    public static final RegistryObject<MenuType<TachometerMenu>> TACHOMETER_MENU =
+            MENUS.register("tachometer", () -> IForgeMenuType.create(TachometerMenu::new));
+
+    public static final RegistryObject<Block> ROLLING_SHAFT_MACHINE_BLOCK = BLOCKS.register(
+            "rolling_shaft_machine",
+            () -> new RollingShaftMachineBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.0f, 5.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> ROLLING_SHAFT_MACHINE_ITEM = ITEMS.register(
+            "rolling_shaft_machine",
+            () -> new BlockItem(ROLLING_SHAFT_MACHINE_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<RollingShaftMachineBlockEntity>> ROLLING_SHAFT_MACHINE_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register(
+                    "rolling_shaft_machine",
+                    () -> BlockEntityType.Builder.of(RollingShaftMachineBlockEntity::new, ROLLING_SHAFT_MACHINE_BLOCK.get()).build(null)
+            );
+
+    public static final RegistryObject<MenuType<RollingShaftMachineMenu>> ROLLING_SHAFT_MACHINE_MENU =
+            MENUS.register("rolling_shaft_machine", () -> IForgeMenuType.create(RollingShaftMachineMenu::new));
+
     private MechanicalRegistries() {
     }
 
@@ -160,5 +291,12 @@ public final class MechanicalRegistries {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
+        MENUS.register(modEventBus);
+        TachometerNetwork.register();
+    }
+
+    public static void registerClient() {
+        MenuScreens.register(TACHOMETER_MENU.get(), TachometerScreen::new);
+        MenuScreens.register(ROLLING_SHAFT_MACHINE_MENU.get(), RollingShaftMachineScreen::new);
     }
 }

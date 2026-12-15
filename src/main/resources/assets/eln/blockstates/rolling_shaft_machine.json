@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "eln:block/rolling_shaft_machine", "y": 90 },
+    "facing=east":  { "model": "eln:block/rolling_shaft_machine", "y": 180 },
+    "facing=south": { "model": "eln:block/rolling_shaft_machine", "y": 270 },
+    "facing=west":  { "model": "eln:block/rolling_shaft_machine" }
+  }
+}
