@@ -50,7 +50,23 @@
 - `CHANGELOG.md` — история заметных изменений в формате Keep a Changelog.
 - `PROJECT_IDEA.md` — концепция и принципы портирования.
 - `AGENTS.md` — правила работы AI-агента над проектом.
-- `reference/eln-1.7.10/` *(в `.gitignore`, локально)* — референсная копия оригинального ElectricalAge 1.7.10 (коммит `23a0d986`).
+- `reference/eln-1.7.10/` *(в `.gitignore`, локально)* — референсная копия ElectricalAge 1.7.10 ([`TheBuilderBoy76/ElectricalAge`](https://github.com/TheBuilderBoy76/ElectricalAge)).
+- `reference/eln2/` *(в `.gitignore`, локально)* — технический справочник по решениям под Forge 1.20.1 ([`age-series/ElectricalAge2`](https://github.com/age-series/ElectricalAge2)).
+
+### Референсные репозитории
+На новом ПК референсы автоматически скачиваются скриптами `scripts/setup.ps1` (Windows) или `scripts/setup.sh` (Linux/macOS), либо вручную из корня проекта:
+
+```bash
+git clone --depth 1 https://github.com/TheBuilderBoy76/ElectricalAge.git reference/eln-1.7.10
+git clone --depth 1 https://github.com/age-series/ElectricalAge2.git reference/eln2
+```
+
+Для обновления уже скачанных референсов:
+
+```bash
+git -C reference/eln-1.7.10 pull
+git -C reference/eln2 pull
+```
 
 ## Ссылки
 - **Оригинальный репозиторий мода (Minecraft 1.7.10):** https://github.com/age-series/ElectricalAge

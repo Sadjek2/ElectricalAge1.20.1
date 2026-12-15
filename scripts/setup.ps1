@@ -3,7 +3,9 @@
     Устанавливает и проверяет общие инструменты для разработки и сборки ElectricalAge (1.20.1 Forge).
 .DESCRIPTION
     1. Проверяет Git, JDK 17, Python 3 и GitHub CLI (gh), при отсутствии устанавливает через winget (если не передан -CheckOnly).
-    2. При необходимости клонирует референсный репозиторий ElectricalAge 1.7.10 (коммит 23a0d986) в reference/eln-1.7.10/.
+    2. При необходимости клонирует референсные репозитории:
+       - ElectricalAge 1.7.10 (форк TheBuilderBoy76) в reference/eln-1.7.10/
+       - ElectricalAge 2 (1.20.1 Forge, технический справочник) в reference/eln2/
     3. Прогревает Gradle Wrapper и запускает unit-тесты (если не передан -SkipTest).
 #>
 [CmdletBinding()]
@@ -14,9 +16,18 @@ param(
 
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-$ReferenceDir = Join-Path $RepoRoot "reference\eln-1.7.10"
-$ReferenceRepo = "https://github.com/age-series/ElectricalAge.git"
-$ReferenceCommit = "23a0d986"
+$References = @(
+    @{
+        Name = "ELN 1.7.10 (TheBuilderBoy76/ElectricalAge)"
+        Dir  = Join-Path $RepoRoot "reference\eln-1.7.10"
+        Repo = "https://github.com/TheBuilderBoy76/ElectricalAge.git"
+    },
+    @{
+        Name = "ELN2 1.20.1 (age-series/ElectricalAge2)"
+        Dir  = Join-Path $RepoRoot "reference\eln2"
+        Repo = "https://github.com/age-series/ElectricalAge2.git"
+    }
+)
 
 function Write-Step([string]$Message) {
     Write-Host "`n==> $Message" -ForegroundColor Cyan
@@ -90,24 +101,20 @@ if (-not $ghCmd) {
     Write-Host "OK: $ghVer" -ForegroundColor Green
 }
 
-Write-Step "5. Проверка референсных исходников ELN 1.7.10 ($ReferenceCommit)"
-if (-not (Test-Path $ReferenceDir)) {
-    if ($CheckOnly) {
-        Write-Warning "Каталог $ReferenceDir отсутствует (режим -CheckOnly)."
-    } else {
-        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $ReferenceDir) | Out-Null
-        Write-Host "Клонирую $ReferenceRepo в $ReferenceDir..." -ForegroundColor Yellow
-        git clone $ReferenceRepo $ReferenceDir
-        Push-Location $ReferenceDir
-        try {
-            git checkout $ReferenceCommit
-        } finally {
-            Pop-Location
+Write-Step "5. Проверка референсных исходников (reference/eln-1.7.10 и reference/eln2)"
+foreach ($ref in $References) {
+    if (-not (Test-Path $ref.Dir)) {
+        if ($CheckOnly) {
+            Write-Warning "Каталог $($ref.Dir) отсутствует (режим -CheckOnly)."
+        } else {
+            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $ref.Dir) | Out-Null
+            Write-Host "Клонирую $($ref.Name) в $($ref.Dir)..." -ForegroundColor Yellow
+            git clone --depth 1 $ref.Repo $ref.Dir
+            Write-Host "OK: $($ref.Name) развёрнут" -ForegroundColor Green
         }
-        Write-Host "OK: референс развёрнут на коммите $ReferenceCommit" -ForegroundColor Green
+    } else {
+        Write-Host "OK: $($ref.Dir) уже существует" -ForegroundColor Green
     }
-} else {
-    Write-Host "OK: $ReferenceDir уже существует" -ForegroundColor Green
 }
 
 if (-not $CheckOnly -and -not $SkipTest) {

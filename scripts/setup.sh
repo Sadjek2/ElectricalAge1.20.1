@@ -2,11 +2,26 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-REFERENCE_DIR="$REPO_ROOT/reference/eln-1.7.10"
-REFERENCE_REPO="https://github.com/age-series/ElectricalAge.git"
-REFERENCE_COMMIT="23a0d986"
+ELN1_DIR="$REPO_ROOT/reference/eln-1.7.10"
+ELN1_REPO="https://github.com/TheBuilderBoy76/ElectricalAge.git"
+ELN2_DIR="$REPO_ROOT/reference/eln2"
+ELN2_REPO="https://github.com/age-series/ElectricalAge2.git"
 
 SKIP_TEST="${SKIP_TEST:-0}"
+
+ensure_reference_repo() {
+    local name="$1"
+    local dir="$2"
+    local repo="$3"
+    if [ ! -d "$dir" ]; then
+        mkdir -p "$(dirname "$dir")"
+        echo "Клонирую $name ($repo) в $dir..."
+        git clone --depth 1 "$repo" "$dir"
+        echo "OK: $name развёрнут"
+    else
+        echo "OK: $dir уже существует"
+    fi
+}
 
 echo "==> 1. Проверка базовых утилит"
 for cmd in git java python3; do
@@ -28,15 +43,9 @@ else
     echo "ПРЕДУПРЕЖДЕНИЕ: 'gh' (GitHub CLI) не установлен (опционально для работы с Issues/Projects)."
 fi
 
-echo "==> 2. Проверка референса ELN 1.7.10 ($REFERENCE_COMMIT)"
-if [ ! -d "$REFERENCE_DIR" ]; then
-    mkdir -p "$(dirname "$REFERENCE_DIR")"
-    git clone "$REFERENCE_REPO" "$REFERENCE_DIR"
-    git -C "$REFERENCE_DIR" checkout "$REFERENCE_COMMIT"
-    echo "OK: референс развёрнут на коммите $REFERENCE_COMMIT"
-else
-    echo "OK: $REFERENCE_DIR уже существует"
-fi
+echo "==> 2. Проверка референсов (reference/eln-1.7.10 и reference/eln2)"
+ensure_reference_repo "ELN 1.7.10 (TheBuilderBoy76/ElectricalAge)" "$ELN1_DIR" "$ELN1_REPO"
+ensure_reference_repo "ELN2 1.20.1 (age-series/ElectricalAge2)" "$ELN2_DIR" "$ELN2_REPO"
 
 if [ "$SKIP_TEST" != "1" ]; then
     echo "==> 3. Проверка сборки и unit-тестов Gradle"
