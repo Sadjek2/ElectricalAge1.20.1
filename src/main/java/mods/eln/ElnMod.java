@@ -50,6 +50,10 @@ public final class ElnMod {
         mods.eln.sensors.SensorRegistries.register(modEventBus);
         mods.eln.gridnode.GridRegistries.register(modEventBus);
         mods.eln.fluid.FluidRegistries.register(modEventBus);
+        mods.eln.ghost.GhostRegistries.register(modEventBus);
+        mods.eln.railroad.RailroadRegistries.register(modEventBus);
+        mods.eln.entity.EntityRegistries.register(modEventBus);
+        mods.eln.lighting.LightingRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(WorldCircuitManager.class);
