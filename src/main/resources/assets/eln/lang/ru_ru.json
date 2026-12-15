@@ -439,5 +439,12 @@
   "block.eln.fe_converter": "Преобразователь энергии FE <-> ELN",
   "tooltip.eln.fe_converter": "Двунаправленный преобразователь 200 В ELN <-> Forge Energy (Сзади: ELN, остальные стороны: FE)",
   "gui.eln.fe_converter.mode.eln_to_fe": "Режим: ELN -> FE",
-  "gui.eln.fe_converter.mode.fe_to_eln": "Режим: FE -> ELN"
+  "gui.eln.fe_converter.mode.fe_to_eln": "Режим: FE -> ELN",
+  "jei.eln.macerator": "Дробилка",
+  "jei.eln.compressor": "Компрессор",
+  "jei.eln.plate_machine": "Прокатный станок",
+  "jei.eln.magnetizer": "Намагничиватель",
+  "config.jade.plugin_eln.electrical_node": "Телеметрия ElectricalAge",
+  "jade.eln.electrical": "ELN: %s В | %s А",
+  "jade.eln.temperature": "Темп.: %s °C"
 }

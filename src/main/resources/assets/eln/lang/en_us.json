@@ -439,5 +439,12 @@
   "block.eln.fe_converter": "FE <-> ELN Energy Converter",
   "tooltip.eln.fe_converter": "Bidirectional 200V ELN <-> Forge Energy (FE) converter (Back: ELN, Other sides: FE)",
   "gui.eln.fe_converter.mode.eln_to_fe": "Mode: ELN -> FE",
-  "gui.eln.fe_converter.mode.fe_to_eln": "Mode: FE -> ELN"
+  "gui.eln.fe_converter.mode.fe_to_eln": "Mode: FE -> ELN",
+  "jei.eln.macerator": "Macerator",
+  "jei.eln.compressor": "Compressor",
+  "jei.eln.plate_machine": "Plate Machine",
+  "jei.eln.magnetizer": "Magnetizer",
+  "config.jade.plugin_eln.electrical_node": "ElectricalAge Telemetry",
+  "jade.eln.electrical": "ELN: %s V | %s A",
+  "jade.eln.temperature": "Temp: %s °C"
 }
