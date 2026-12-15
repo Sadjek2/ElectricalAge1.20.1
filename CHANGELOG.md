@@ -8,6 +8,10 @@
 
 ### [2026-12-15]
 #### Added
+- **Интеграция с JEI и Jade (`mods.eln.integration`, задача #15):**
+  - В [build.gradle](build.gradle) подключены опциональные зависимости JEI (`15.20.0.112`, BlameJared Maven) и Jade (`nvQzSEkH:xJQHCmWJ`, Modrinth Maven) как `compileOnly` + `runtimeOnly`.
+  - Реализован JEI-плагин ([ElnJeiPlugin.java](src/main/java/mods/eln/integration/ElnJeiPlugin.java), [ElnMachineRecipeCategory.java](src/main/java/mods/eln/integration/ElnMachineRecipeCategory.java)) для всех 4 категорий машин (`macerator`, `compressor`, `plate_machine`, `magnetizer`) с рецептами `MachineRecipes` и катализаторами (`50V`/`200V` + `RollingShaftMachine`).
+  - Реализован Jade-плагин ([ElnJadePlugin.java](src/main/java/mods/eln/integration/ElnJadePlugin.java)) для отображения живого напряжения, тока и температуры любого `IElnElectricalNode`; добавлена локализация `en_us`/`ru_ru`.
 - **Forge GameTests для `WorldCircuitManager` (`mods.eln.gametest`, задача #19):**
   - Добавлен класс [WorldCircuitGameTests.java](src/main/java/mods/eln/gametest/WorldCircuitGameTests.java) (`@GameTestHolder`, `RegisterGameTestsEvent`), шаблон структуры `data/eln/structures/empty_5x5.nbt` и конфигурация запуска `gameTestServer` в [build.gradle](build.gradle) (`./gradlew runGameTestServer`).
   - Покрыты 4 интеграционных сценария в реальном `ServerLevel`: установка и удаление узлов (`placeAndRemoveNodesInServerLevel`), поворот `FACING` с пересборкой связей (`rotateFacingRebuildsConnections`), выгрузка/повторная загрузка чанка (`chunkUnloadAndReloadPreservesCircuit`) и срабатывание `DestructionQueue` при перенапряжении (`overvoltageTriggersDestructionQueue`).
