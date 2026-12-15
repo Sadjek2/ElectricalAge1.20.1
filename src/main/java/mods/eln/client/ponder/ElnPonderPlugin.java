@@ -1,0 +1,62 @@
+package mods.eln.client.ponder;
+
+import mods.eln.ElnMod;
+import mods.eln.core.ModRegistries;
+import mods.eln.fluid.FluidRegistries;
+import mods.eln.lighting.LightingRegistries;
+import mods.eln.thermal.ThermalRegistries;
+import net.createmod.ponder.api.registration.PonderPlugin;
+import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
+import net.createmod.ponder.foundation.PonderIndex;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Create Ponder integration plugin registering interactive 3D guides for ElectricalAge.
+ */
+public final class ElnPonderPlugin implements PonderPlugin {
+    private static final ResourceLocation BASE_SCHEMATIC = new ResourceLocation(ElnMod.MOD_ID, "base_7x7");
+
+    public static void register() {
+        PonderIndex.addPlugin(new ElnPonderPlugin());
+    }
+
+    @Override
+    public String getModId() {
+        return ElnMod.MOD_ID;
+    }
+
+    @Override
+    public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        helper.forComponents(
+                        ThermalRegistries.HEAT_FURNACE_ITEM.getId(),
+                        ThermalRegistries.HEAT_TURBINE_50V_ITEM.getId(),
+                        ThermalRegistries.HEAT_TURBINE_200V_ITEM.getId(),
+                        ThermalRegistries.THERMAL_HEAT_EXCHANGER_ITEM.getId(),
+                        ThermalRegistries.THERMAL_CABLE_ITEM.getId()
+                )
+                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::thermalPowerChain);
+
+        helper.forComponents(
+                        FluidRegistries.FLUID_TANK_ITEM.getId(),
+                        FluidRegistries.FLUID_PIPE_ITEM.getId()
+                )
+                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::fluidClosedLoop);
+
+        helper.forComponents(
+                        ModRegistries.FUEL_GENERATOR_50V_ITEM.getId(),
+                        ModRegistries.FUEL_GENERATOR_200V_ITEM.getId()
+                )
+                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::fuelGeneratorGuide);
+
+        List<ResourceLocation> lightingIds = new ArrayList<>();
+        lightingIds.add(LightingRegistries.LAMP_SUPPLY_ITEM.getId());
+        LightingRegistries.SOCKET_ITEMS.values().forEach(r -> lightingIds.add(r.getId()));
+        LightingRegistries.BULB_ITEMS.values().forEach(r -> lightingIds.add(r.getId()));
+        helper.forComponents(lightingIds)
+                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::lightingWirelessGuide);
+    }
+}
