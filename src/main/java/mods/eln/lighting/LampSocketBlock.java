@@ -119,12 +119,26 @@ public class LampSocketBlock extends BaseEntityBlock implements IElnConnectable 
             return InteractionResult.PASS;
         }
 
+        // Quick-insert wire/cable if cable slot is empty
+        if (LampSocketBlockEntity.isValidCable(held)
+                && socket.getBulbInventory().getStackInSlot(LampSocketBlockEntity.SLOT_CABLE).isEmpty()) {
+            ItemStack single = held.copy();
+            single.setCount(1);
+            socket.getBulbInventory().setStackInSlot(LampSocketBlockEntity.SLOT_CABLE, single);
+            if (!player.getAbilities().instabuild) {
+                held.shrink(1);
+            }
+            level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.6f, 0.9f);
+            return InteractionResult.CONSUME;
+        }
+
         // Quick-insert bulb if socket is empty and held bulb is compatible
-        if (held.getItem() instanceof LampBulbItem bulb && socket.getBulbInventory().getStackInSlot(0).isEmpty()) {
+        if (held.getItem() instanceof LampBulbItem bulb
+                && socket.getBulbInventory().getStackInSlot(LampSocketBlockEntity.SLOT_BULB).isEmpty()) {
             if (variant.accepts(bulb.getSpec())) {
                 ItemStack single = held.copy();
                 single.setCount(1);
-                socket.getBulbInventory().setStackInSlot(0, single);
+                socket.getBulbInventory().setStackInSlot(LampSocketBlockEntity.SLOT_BULB, single);
                 if (!player.getAbilities().instabuild) {
                     held.shrink(1);
                 }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minecraft:quartz"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    " G ",
+    "GFG",
+    " I "
+  ],
+  "result": {
+    "count": 2,
+    "item": "eln:halogen_lamp_200v"
+  },
+  "show_notification": true
+}

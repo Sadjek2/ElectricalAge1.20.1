@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "P": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    " P ",
+    "CRC"
+  ],
+  "result": {
+    "item": "eln:voltage_sensor"
+  },
+  "show_notification": true
+}

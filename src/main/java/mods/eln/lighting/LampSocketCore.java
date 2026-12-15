@@ -128,6 +128,33 @@ public class LampSocketCore {
             double dtSeconds,
             double flickerRandom
     ) {
+        return step(bulb, true, currentLifeHours, wirelessVoltageV, dtSeconds, flickerRandom);
+    }
+
+    /**
+     * Advances socket state for one tick, requiring both a compatible bulb and an installed wire/cable.
+     *
+     * @param bulb               installed bulb spec, or {@code null} if socket is empty
+     * @param hasCable           whether a valid wire/cable is installed in the socket
+     * @param currentLifeHours   remaining bulb life in hours
+     * @param wirelessVoltageV   voltage provided by a matched {@link LampSupplyCore} when {@link #poweredByLampSupply} is true
+     * @param dtSeconds          elapsed seconds
+     * @param flickerRandom      random sample in {@code [0, 1)} used for fluorescent startup flicker
+     */
+    public TickResult step(
+            @Nullable LampBulbSpec bulb,
+            boolean hasCable,
+            double currentLifeHours,
+            double wirelessVoltageV,
+            double dtSeconds,
+            double flickerRandom
+    ) {
+        if (!hasCable) {
+            lampResistor.highImpedance();
+            fluorescentWarmup = 0.0;
+            currentLightLevel = 0;
+            return new TickResult(0, Math.max(0.0, currentLifeHours), false);
+        }
         if (bulb == null || !variant.accepts(bulb) || currentLifeHours <= 0.0) {
             lampResistor.highImpedance();
             fluorescentWarmup = 0.0;

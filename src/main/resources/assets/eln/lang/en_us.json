@@ -387,5 +387,10 @@
   "gui.eln.lamp_socket.channel": "Channel",
   "gui.eln.lamp_socket.mode_wireless": "Mode: Lamp Supply",
   "gui.eln.lamp_socket.mode_wired": "Mode: Direct Wired",
+  "gui.eln.lamp_socket.slot_bulb": "B",
+  "gui.eln.lamp_socket.slot_cable": "W",
+  "gui.eln.lamp_socket.tooltip_bulb": "Bulb",
+  "gui.eln.lamp_socket.tooltip_cable": "Wire / Cable",
+  "gui.eln.lamp_socket.no_cable": "No wire installed",
   "gui.eln.lamp_supply.channel": "Channel %s"
 }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "H": {
+      "item": "eln:hv_cable_200v"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "eln:simple_shaft"
+    }
+  },
+  "pattern": [
+    "IHI",
+    "SRS",
+    "IHI"
+  ],
+  "result": {
+    "item": "eln:electrical_motor"
+  },
+  "show_notification": true
+}

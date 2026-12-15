@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "I I",
+    "C C",
+    "III"
+  ],
+  "result": {
+    "item": "eln:electrical_fuse_holder"
+  },
+  "show_notification": true
+}

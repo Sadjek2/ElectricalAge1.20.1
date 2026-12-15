@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "S": {
+      "item": "minecraft:stone_bricks"
+    },
+    "T": {
+      "item": "eln:thermal_cable"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SFS",
+    "STS"
+  ],
+  "result": {
+    "item": "eln:heat_furnace"
+  },
+  "show_notification": true
+}

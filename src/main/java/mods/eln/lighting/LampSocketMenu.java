@@ -19,7 +19,11 @@ import net.minecraftforge.items.wrapper.InvWrapper;
  * Container menu for {@link LampSocketBlockEntity}.
  */
 public class LampSocketMenu extends AbstractContainerMenu {
-    public static final int DATA_COUNT = 4;
+    public static final int DATA_COUNT = 5;
+    public static final int BULB_SLOT_X = 26;
+    public static final int BULB_SLOT_Y = 20;
+    public static final int CABLE_SLOT_X = 26;
+    public static final int CABLE_SLOT_Y = 44;
 
     private final BlockPos blockPos;
     private final LampSocketVariant variant;
@@ -85,7 +89,8 @@ public class LampSocketMenu extends AbstractContainerMenu {
         this.access = ContainerLevelAccess.create(playerInventory.player.level(), pos);
         this.data = data;
 
-        addSlot(new SlotItemHandler(bulbHandler, 0, 26, 35));
+        addSlot(new SlotItemHandler(bulbHandler, LampSocketBlockEntity.SLOT_BULB, BULB_SLOT_X, BULB_SLOT_Y));
+        addSlot(new SlotItemHandler(bulbHandler, LampSocketBlockEntity.SLOT_CABLE, CABLE_SLOT_X, CABLE_SLOT_Y));
 
         IItemHandler playerInv = new InvWrapper(playerInventory);
         for (int row = 0; row < 3; row++) {
@@ -139,6 +144,10 @@ public class LampSocketMenu extends AbstractContainerMenu {
         return data.get(3) / 10.0;
     }
 
+    public boolean hasCable() {
+        return data.get(4) != 0;
+    }
+
     @Override
     public boolean stillValid(Player player) {
         return player.level().getBlockState(blockPos).getBlock() instanceof LampSocketBlock
@@ -153,16 +162,19 @@ public class LampSocketMenu extends AbstractContainerMenu {
         }
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
-        if (index == 0) {
-            if (!this.moveItemStackTo(stack, 1, 37, true)) {
+        int containerSlots = LampSocketBlockEntity.INVENTORY_SIZE;
+        int playerInvEnd = containerSlots + 36;
+        int hotbarStart = containerSlots + 27;
+        if (index < containerSlots) {
+            if (!this.moveItemStackTo(stack, containerSlots, playerInvEnd, true)) {
                 return ItemStack.EMPTY;
             }
-        } else if (!this.moveItemStackTo(stack, 0, 1, false)) {
-            if (index < 28) {
-                if (!this.moveItemStackTo(stack, 28, 37, false)) {
+        } else if (!this.moveItemStackTo(stack, 0, containerSlots, false)) {
+            if (index < hotbarStart) {
+                if (!this.moveItemStackTo(stack, hotbarStart, playerInvEnd, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (!this.moveItemStackTo(stack, 1, 28, false)) {
+            } else if (!this.moveItemStackTo(stack, containerSlots, hotbarStart, false)) {
                 return ItemStack.EMPTY;
             }
         }

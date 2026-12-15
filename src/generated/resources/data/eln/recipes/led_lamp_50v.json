@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    " G ",
+    "GFG",
+    " I "
+  ],
+  "result": {
+    "count": 2,
+    "item": "eln:led_lamp_50v"
+  },
+  "show_notification": true
+}

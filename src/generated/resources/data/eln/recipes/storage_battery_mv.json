@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "eln:storage_battery_lv"
+    },
+    "H": {
+      "item": "eln:hv_cable_200v"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "eln:lead_plate"
+    }
+  },
+  "pattern": [
+    "IHI",
+    "LBL",
+    "III"
+  ],
+  "result": {
+    "item": "eln:storage_battery_mv"
+  },
+  "show_notification": true
+}

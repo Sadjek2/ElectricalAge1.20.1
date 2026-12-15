@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "eln:simple_shaft"
+    }
+  },
+  "pattern": [
+    "SIS",
+    " S "
+  ],
+  "result": {
+    "count": 2,
+    "item": "eln:vertical_hub"
+  },
+  "show_notification": true
+}

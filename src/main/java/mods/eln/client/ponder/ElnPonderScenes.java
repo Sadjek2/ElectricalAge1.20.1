@@ -5,9 +5,12 @@ import mods.eln.blocks.FuelGeneratorBlock;
 import mods.eln.core.ModRegistries;
 import mods.eln.fluid.FluidPipeBlock;
 import mods.eln.fluid.FluidRegistries;
+import mods.eln.gridnode.GridPoleVariant;
+import mods.eln.gridnode.GridRegistries;
 import mods.eln.lighting.LampSocketBlock;
 import mods.eln.lighting.LampSocketVariant;
 import mods.eln.lighting.LightingRegistries;
+import mods.eln.mechanical.MechanicalRegistries;
 import mods.eln.thermal.HeatFurnaceBlock;
 import mods.eln.thermal.HeatTurbineBlock;
 import mods.eln.thermal.ThermalHeatExchangerBlock;
@@ -219,10 +222,88 @@ public final class ElnPonderScenes {
         scene.world().modifyBlock(socket1Pos, s -> s.setValue(LampSocketBlock.LIT, true).setValue(LampSocketBlock.LIGHT_LEVEL, 14), false);
         scene.world().modifyBlock(socket2Pos, s -> s.setValue(LampSocketBlock.LIT, true).setValue(LampSocketBlock.LIGHT_LEVEL, 14), false);
 
-        scene.overlay().showText(75)
-                .text("Insert compatible bulbs into Lamp Sockets and set them to Lamp Supply mode on matching channel names.")
+        scene.overlay().showText(80)
+                .text("Insert BOTH a compatible Bulb and a Copper Cable (wire) into the Lamp Socket, then set it to Lamp Supply mode.")
                 .pointAt(util.vector().topOf(socket2Pos))
                 .colored(PonderPalette.GREEN)
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(85);
+        scene.markAsFinished();
+    }
+
+    public static void gridPoleGuide(SceneBuilder scene, SceneBuildingUtil util) {
+        scene.title("grid_pole_guide", "High-Voltage Overhead Power Lines");
+        scene.configureBasePlate(0, 0, 7);
+        scene.showBasePlate();
+
+        BlockPos pole1Pos = util.grid().at(1, 1, 3);
+        BlockPos pole2Pos = util.grid().at(5, 1, 3);
+        BlockPos baseCablePos = util.grid().at(1, 1, 4);
+
+        scene.world().setBlock(pole1Pos, GridRegistries.POLE_BLOCKS.get(GridPoleVariant.DIRECT_UTILITY_POLE).get().defaultBlockState(), false);
+        scene.world().setBlock(pole2Pos, GridRegistries.POLE_BLOCKS.get(GridPoleVariant.UTILITY_POLE_TRANSFORMER).get().defaultBlockState(), false);
+        scene.world().setBlock(baseCablePos, ModRegistries.COPPER_CABLE_BLOCK.get().defaultBlockState(), false);
+
+        scene.world().showSection(util.select().position(pole1Pos), Direction.DOWN);
+        scene.world().showSection(util.select().position(pole2Pos), Direction.DOWN);
+        scene.world().showSection(util.select().position(baseCablePos), Direction.NORTH);
+        scene.idle(15);
+
+        scene.overlay().showText(75)
+                .text("Connect ground cables to the base of Direct Utility Poles or Transformer Poles.")
+                .pointAt(util.vector().centerOf(baseCablePos))
+                .colored(PonderPalette.INPUT)
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(80);
+
+        scene.overlay().showLine(PonderPalette.FAST,
+                util.vector().of(1.5, 2.8, 3.5),
+                util.vector().of(5.5, 2.8, 3.5),
+                75);
+        scene.overlay().showText(75)
+                .text("Right-click two poles in sequence with HV Cable (with line-of-sight) to string overhead power lines.")
+                .pointAt(util.vector().of(3.5, 2.8, 3.5))
+                .colored(PonderPalette.OUTPUT)
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(80);
+        scene.markAsFinished();
+    }
+
+    public static void mechanicalShaftGuide(SceneBuilder scene, SceneBuildingUtil util) {
+        scene.title("mechanical_shaft_guide", "Shafts, Clutch & Dynamo Generator");
+        scene.configureBasePlate(0, 0, 7);
+        scene.showBasePlate();
+
+        BlockPos crankPos = util.grid().at(1, 1, 3);
+        BlockPos clutchPos = util.grid().at(2, 1, 3);
+        BlockPos flywheelPos = util.grid().at(3, 1, 3);
+        BlockPos genPos = util.grid().at(4, 1, 3);
+        BlockPos wirePos = util.grid().at(5, 1, 3);
+
+        scene.world().setBlock(crankPos, MechanicalRegistries.CRANKABLE_SHAFT_BLOCK.get().defaultBlockState(), false);
+        scene.world().setBlock(clutchPos, MechanicalRegistries.CLUTCH_BLOCK.get().defaultBlockState(), false);
+        scene.world().setBlock(flywheelPos, MechanicalRegistries.FLYWHEEL_BLOCK.get().defaultBlockState(), false);
+        scene.world().setBlock(genPos, MechanicalRegistries.MECHANICAL_GENERATOR_BLOCK.get().defaultBlockState(), false);
+        scene.world().setBlock(wirePos, ModRegistries.COPPER_CABLE_BLOCK.get().defaultBlockState(), false);
+
+        scene.world().showSection(util.select().fromTo(1, 1, 3, 5, 1, 3), Direction.DOWN);
+        scene.idle(15);
+
+        scene.overlay().showText(75)
+                .text("Connect Shafts, Flywheels, and Clutches in a line to transmit rotational torque up to 250 rad/s.")
+                .pointAt(util.vector().topOf(flywheelPos))
+                .colored(PonderPalette.MEDIUM)
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(80);
+
+        scene.overlay().showText(75)
+                .text("The Mechanical Generator converts shaft energy into 200V DC power; Clutches engage via 0–5V signal or Shift+Right-Click pin.")
+                .pointAt(util.vector().topOf(genPos))
+                .colored(PonderPalette.OUTPUT)
                 .placeNearTarget()
                 .attachKeyFrame();
         scene.idle(80);

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "eln:simple_shaft"
+    },
+    "T": {
+      "item": "eln:thermal_cable"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "CSC",
+    "ITI"
+  ],
+  "result": {
+    "item": "eln:heat_turbine_50v"
+  },
+  "show_notification": true
+}
