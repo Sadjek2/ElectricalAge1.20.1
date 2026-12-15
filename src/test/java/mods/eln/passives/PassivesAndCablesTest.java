@@ -49,7 +49,7 @@ class PassivesAndCablesTest {
         sim.init();
 
         PassiveDeviceCore rheostat = new PassiveDeviceCore(PassiveDeviceType.RHEOSTAT, () -> 1.0);
-        PassiveDeviceCore ctrlSrc = new PassiveDeviceCore(PassiveDeviceType.CREATIVE_VOLTAGE);
+        PassiveDeviceCore ctrlSrc = new PassiveDeviceCore(PassiveDeviceType.CREATIVE_VOLTAGE_SOURCE);
         ctrlSrc.setParam(5.0);
         rheostat.attachToSimulator(sim);
         ctrlSrc.attachToSimulator(sim);
@@ -73,7 +73,7 @@ class PassivesAndCablesTest {
         Simulator sim = new Simulator(0.05, 0.05, 50, 0.0025);
         sim.init();
 
-        PassiveDeviceCore vSrc = new PassiveDeviceCore(PassiveDeviceType.CREATIVE_VOLTAGE);
+        PassiveDeviceCore vSrc = new PassiveDeviceCore(PassiveDeviceType.CREATIVE_VOLTAGE_SOURCE);
         vSrc.setParam(200.0);
         PassiveDeviceCore relay = new PassiveDeviceCore(PassiveDeviceType.RELAY_MV, () -> 1.0);
         PassiveDeviceCore inductor = new PassiveDeviceCore(PassiveDeviceType.POWER_INDUCTOR, () -> 1.0);
@@ -107,7 +107,7 @@ class PassivesAndCablesTest {
         assertFalse(currentRelay.isStateActive());
 
         // Drive relay control >= 2.5V -> closes circuit -> current >= 5A -> currentRelay outputs 5V
-        PassiveDeviceCore sigSrc = new PassiveDeviceCore(PassiveDeviceType.CREATIVE_VOLTAGE);
+        PassiveDeviceCore sigSrc = new PassiveDeviceCore(PassiveDeviceType.CREATIVE_VOLTAGE_SOURCE);
         sigSrc.setParam(5.0);
         sigSrc.attachToSimulator(sim);
         sim.addElectricalComponent(new ElectricalConnection(sigSrc.getPrimaryLoad(), relay.getControlLoad()));
@@ -127,7 +127,7 @@ class PassivesAndCablesTest {
         Simulator sim = new Simulator(0.05, 0.05, 50, 0.0025);
         sim.init();
 
-        PassiveDeviceCore iSrc = new PassiveDeviceCore(PassiveDeviceType.CREATIVE_CURRENT);
+        PassiveDeviceCore iSrc = new PassiveDeviceCore(PassiveDeviceType.CREATIVE_CURRENT_SOURCE);
         iSrc.setParam(5.0);
         iSrc.attachToSimulator(sim);
 
