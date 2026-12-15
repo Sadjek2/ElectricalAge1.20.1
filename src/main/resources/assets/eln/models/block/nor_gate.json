@@ -3,7 +3,8 @@
   "textures": {
     "base": "eln:block/base",
     "top": "eln:block/cowl",
-    "particle": "eln:block/base"
+    "particle": "eln:block/base",
+    "icon": "eln:block/nor_gate_top"
   },
   "elements": [
     {
@@ -40,18 +41,24 @@
     },
     {
       "from": [
-        5,
+        4,
         3,
-        5
+        4
       ],
       "to": [
-        11,
+        12,
         4,
-        11
+        12
       ],
       "faces": {
         "up": {
-          "texture": "#top"
+          "texture": "#icon",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "north": {
           "texture": "#top"

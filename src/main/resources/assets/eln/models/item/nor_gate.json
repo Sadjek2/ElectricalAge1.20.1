@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/nor_gate"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/nor_gate"
+  }
 }

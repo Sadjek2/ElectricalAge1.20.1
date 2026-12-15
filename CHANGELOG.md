@@ -7,6 +7,10 @@
 ## [Unreleased]
 
 ### [2026-12-16]
+#### Fixed
+- **Уникальные иконки и верхние маркировки логических элементов (`mods.eln.logic`):**
+  - Перенесены 11 оригинальных 2D-иконок чипов из `reference/eln-1.7.10` (`notchip.png`, `andchip.png`, `nandchip.png`, `orchip.png`, `norchip.png`, `xorchip.png`, `xnorchip.png`, `schmitttriggerchip.png`, `dflipflopchip.png`, `oscillatorchip.png`, `trimmer.png`) в `textures/item/*.png` и `textures/block/*_top.png`.
+  - Модели предметов `models/item/{not_gate,and_gate,nand_gate,or_gate,nor_gate,xor_gate,xnor_gate,schmitt_trigger,d_flip_flop,oscillator,signal_trimmer}.json` переведены на `minecraft:item/generated` с уникальными иконками, а блочные модели (`*_on.json` и базовые) дополнены отображением символа чипа на верхней грани.
 #### Changed
 - **Тематическое переосмысление GUI всех 21 приборных экранов (`mods.eln.client.screen`):**
   - Введена система индустриальных тем [ElnGuiTheme.java](src/main/java/mods/eln/client/screen/ElnGuiTheme.java) и расширен [ElnGuiWidgets.java](src/main/java/mods/eln/client/screen/ElnGuiWidgets.java) (металлические фаски, заклёпки, шапка-шильдик, тематические мотивы: тепловые жалюзи, высоковольтная разметка, сетка солнечных ячеек, рёбра АКБ, шкала осциллографа, DIN-рейка SCADA, утопленные CRT/OLED-дисплеи, калиброванные шкалы, светодиоды состояния и стилизованные слоты).

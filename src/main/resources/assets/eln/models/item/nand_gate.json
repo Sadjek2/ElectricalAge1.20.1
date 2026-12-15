@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/nand_gate"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/nand_gate"
+  }
 }
