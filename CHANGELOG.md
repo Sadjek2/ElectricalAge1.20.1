@@ -8,6 +8,10 @@
 
 ### [2026-12-15]
 #### Added
+- **DataGenerator, локализация и оптимизация TPS (`mods.eln.datagen`, `mods.eln.perf`, задача #8):**
+  - Добавлен Forge `DataGenerator` ([ElnDataGenerators.java](src/main/java/mods/eln/datagen/ElnDataGenerators.java), `./gradlew runData`): генерация тегов добычи блоков ([ElnBlockTagsProvider.java](src/main/java/mods/eln/datagen/ElnBlockTagsProvider.java)), базовых рецептов выживания ([ElnRecipeProvider.java](src/main/java/mods/eln/datagen/ElnRecipeProvider.java)) и недостающих таблиц лута ([ElnLootTableProvider.java](src/main/java/mods/eln/datagen/ElnLootTableProvider.java)); сгенерированы 23 файла в `src/generated/resources/`.
+  - Добавлен профилировщик тиков [TickPerformanceMonitor.java](src/main/java/mods/eln/perf/TickPerformanceMonitor.java) (EMA + пик по подсистемам), серверная команда `/eln perf [reset]` ([ElnPerfCommand.java](src/main/java/mods/eln/perf/ElnPerfCommand.java)) и кэширование поиска `Fluid` в [FluidPipeBlockEntity.java](src/main/java/mods/eln/fluid/FluidPipeBlockEntity.java).
+  - Добавлены тесты [L10nParityTest.java](src/test/java/mods/eln/perf/L10nParityTest.java) (проверка 100% паритета ключей `en_us.json` и `ru_ru.json`) и [TickPerformanceMonitorTest.java](src/test/java/mods/eln/perf/TickPerformanceMonitorTest.java).
 - **Интерактивные 3D-гайды Create Ponder (`mods.eln.client.ponder`, задача #15):**
   - Подключена библиотека `Ponder-Forge-1.20.1:1.0.92` (`https://maven.createmod.net`) как опциональная клиентская зависимость в [build.gradle](build.gradle), [gradle.properties](gradle.properties) и [mods.toml](src/main/resources/META-INF/mods.toml).
   - Реализованы [ElnPonderPlugin.java](src/main/java/mods/eln/client/ponder/ElnPonderPlugin.java), [ElnPonderScenes.java](src/main/java/mods/eln/client/ponder/ElnPonderScenes.java), шаблон сцены `base_7x7.nbt` и регистрация в [ClientModEvents.java](src/main/java/mods/eln/client/ClientModEvents.java) с 4 пошаговыми 3D-гайдами (тепловая электростанция, замкнутый контур `FluidTank`/`FluidPipe`, бензиновый генератор, беспроводное освещение `LampSupply`/`LampSocket`; вызывается удержанием `W` на предмете).

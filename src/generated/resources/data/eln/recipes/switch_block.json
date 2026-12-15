@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    }
+  },
+  "pattern": [
+    " L ",
+    " C "
+  ],
+  "result": {
+    "item": "eln:switch_block"
+  },
+  "show_notification": true
+}

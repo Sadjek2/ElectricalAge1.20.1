@@ -1,0 +1,23 @@
+{
+  "values": [
+    "eln:copper_cable",
+    "eln:dc_generator",
+    "eln:fuel_generator_50v",
+    "eln:fuel_generator_200v",
+    "eln:lamp",
+    "eln:switch_block",
+    "eln:fluid_tank",
+    "eln:fluid_pipe",
+    "eln:simple_shaft",
+    "eln:mechanical_generator",
+    "eln:clutch",
+    "eln:flywheel",
+    "eln:electrical_motor",
+    "eln:joint_hub",
+    "eln:vertical_hub",
+    "eln:tachometer",
+    "eln:rolling_shaft_machine",
+    "eln:under_track_power",
+    "eln:overhead_lines"
+  ]
+}
