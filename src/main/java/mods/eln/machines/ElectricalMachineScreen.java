@@ -1,10 +1,10 @@
 package mods.eln.machines;
 
-import mods.eln.client.screen.ElnGuiTheme;
-import mods.eln.client.screen.ElnGuiWidgets;
+import mods.eln.ElnMod;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.Locale;
@@ -13,6 +13,9 @@ import java.util.Locale;
  * GUI screen for all {@link ElectricalMachineBlock} variants.
  */
 public class ElectricalMachineScreen extends AbstractContainerScreen<ElectricalMachineMenu> {
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(ElnMod.MOD_ID, "textures/gui/electrical_machine.png");
+
     public ElectricalMachineScreen(ElectricalMachineMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
@@ -21,37 +24,30 @@ public class ElectricalMachineScreen extends AbstractContainerScreen<ElectricalM
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.MACHINE_STEEL;
-        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
-        ElnGuiWidgets.drawInventorySeparator(g, leftPos, topPos, imageWidth, 79, theme);
+        g.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
 
-        // Input, Booster, and 2x2 Output slot frames
-        ElnGuiWidgets.drawThemedSlot(g, leftPos + 44, topPos + 34, theme);
-        ElnGuiWidgets.drawAccentSlot(g, leftPos + 16, topPos + 34, theme);
-        ElnGuiWidgets.drawThemedSlot(g, leftPos + 112, topPos + 25, theme);
-        ElnGuiWidgets.drawThemedSlot(g, leftPos + 130, topPos + 25, theme);
-        ElnGuiWidgets.drawThemedSlot(g, leftPos + 112, topPos + 43, theme);
-        ElnGuiWidgets.drawThemedSlot(g, leftPos + 130, topPos + 43, theme);
+        // Progressive pixel-art arrow (24x17)
+        int arrowW = (int) Math.round(24.0 * menu.getProgress());
+        if (arrowW > 0) {
+            g.blit(TEXTURE, leftPos + 73, topPos + 34, 176, 0, arrowW, 17);
+        }
 
-        // Calibrated progress bar & recessed telemetry strip
-        ElnGuiWidgets.drawThemedHorizontalGauge(g, leftPos + 68, topPos + 38, 36, 9, menu.getProgress(), 0xFF4CE07A, theme);
-        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 6, topPos + 57, 164, 13, theme);
-
-        // Player inventory slots
-        ElnGuiWidgets.drawThemedPlayerInventorySlots(g, leftPos, topPos, 84, 142, theme);
+        // Lit power bolt indicator when machine is consuming power
+        if (menu.getPowerW() > 0) {
+            g.blit(TEXTURE, leftPos + 152, topPos + 36, 176, 20, 12, 12);
+        }
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.MACHINE_STEEL;
-        g.drawString(this.font, this.title, 8, 6, theme.titleColor, false);
+        g.drawString(this.font, this.title, 11, 6, 0x363A40, false);
 
         String stats = String.format(Locale.ROOT, "%.1f V | %d W | x%.2f",
                 menu.getVoltage(),
                 menu.getPowerW(),
                 Math.pow(ElectricalMachineCore.BOOSTER_SPEED_UP, menu.getBoosterCount()));
-        g.drawString(this.font, stats, 10, 59, theme.readoutColor, false);
-        g.drawString(this.font, this.playerInventoryTitle, 8, 72, theme.labelColor, false);
+        g.drawString(this.font, stats, 11, 63, 0x1E5288, false);
+        g.drawString(this.font, this.playerInventoryTitle, 8, 74, 0x40444A, false);
     }
 
     @Override

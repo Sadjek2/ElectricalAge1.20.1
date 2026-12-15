@@ -1,11 +1,11 @@
 package mods.eln.thermal;
 
-import mods.eln.client.screen.ElnGuiTheme;
-import mods.eln.client.screen.ElnGuiWidgets;
+import mods.eln.ElnMod;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.Locale;
@@ -14,6 +14,8 @@ import java.util.Locale;
  * Client GUI screen for {@link HeatFurnaceMenu}.
  */
 public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> {
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(ElnMod.MOD_ID, "textures/gui/heat_furnace.png");
     private static final int GUI_WIDTH = 176;
     private static final int GUI_HEIGHT = 190;
 
@@ -111,32 +113,21 @@ public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> 
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.FURNACE_IRON;
-        int x = leftPos;
-        int y = topPos;
+        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
 
-        ElnGuiWidgets.drawThemedPanel(graphics, x, y, imageWidth, imageHeight, theme);
-        ElnGuiWidgets.drawInventorySeparator(graphics, x, y, imageWidth, 93, theme);
-
-        // 4 upgrade/fuel slot wells (accented fuel slot + upgrade bays)
-        ElnGuiWidgets.drawAccentSlot(graphics, x + 26, y + 22, theme);
-        ElnGuiWidgets.drawThemedSlot(graphics, x + 62, y + 22, theme);
-        ElnGuiWidgets.drawThemedSlot(graphics, x + 98, y + 22, theme);
-        ElnGuiWidgets.drawThemedSlot(graphics, x + 134, y + 22, theme);
-
-        // Player inventory slots
-        ElnGuiWidgets.drawThemedPlayerInventorySlots(graphics, x, y, 108, 166, theme);
-
-        // Recessed telemetry bay + calibrated ember fuel bar
-        ElnGuiWidgets.drawRecessedDisplay(graphics, x + 6, y + 48, 114, 22, theme);
-        ElnGuiWidgets.drawThemedHorizontalGauge(graphics, x + 8, y + 41, 110, 6, menu.getFuelPct() / 100.0, 0xFFE86A17, theme);
+        // Pixel-art furnace flame fills bottom-up according to remaining fuel
+        int fuelPct = menu.getFuelPct();
+        if (fuelPct > 0) {
+            int flameH = Math.max(1, (int) Math.round(14.0 * (fuelPct / 100.0)));
+            int offset = 14 - flameH;
+            graphics.blit(TEXTURE, leftPos + 9, topPos + 23 + offset, 176, offset, 14, flameH);
+        }
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.FURNACE_IRON;
-        graphics.drawString(font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
-        graphics.drawString(font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, theme.labelColor, false);
+        graphics.drawString(font, this.title, this.titleLabelX, this.titleLabelY, 0x3B342E, false);
+        graphics.drawString(font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x403A34, false);
 
         String telemetry = String.format(
                 Locale.ROOT,
@@ -145,7 +136,7 @@ public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> 
                 menu.getPowerW(),
                 menu.getNominalPowerW()
         );
-        graphics.drawString(font, telemetry, 8, 50, theme.readoutColor, false);
+        graphics.drawString(font, telemetry, 10, 51, 0x9C3D12, false);
 
         String modeLine;
         if (menu.isControlExternal()) {
@@ -155,7 +146,7 @@ public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> 
         } else {
             modeLine = String.format(Locale.ROOT, "Manual (%d%%)", menu.getGainPct());
         }
-        graphics.drawString(font, modeLine, 8, 60, theme.labelColor, false);
+        graphics.drawString(font, modeLine, 10, 60, 0x3E3731, false);
     }
 
     @Override

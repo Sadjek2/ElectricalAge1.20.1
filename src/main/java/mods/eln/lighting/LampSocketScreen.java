@@ -1,12 +1,12 @@
 package mods.eln.lighting;
 
-import mods.eln.client.screen.ElnGuiTheme;
-import mods.eln.client.screen.ElnGuiWidgets;
+import mods.eln.ElnMod;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.Locale;
@@ -15,6 +15,8 @@ import java.util.Locale;
  * GUI screen for {@link LampSocketBlockEntity}: bulb slot, Wired/LampSupply toggle, and channel name.
  */
 public class LampSocketScreen extends AbstractContainerScreen<LampSocketMenu> {
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(ElnMod.MOD_ID, "textures/gui/lamp_socket.png");
     private boolean wireless;
     private Button modeButton;
     private EditBox channelInput;
@@ -23,7 +25,7 @@ public class LampSocketScreen extends AbstractContainerScreen<LampSocketMenu> {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 166;
-        this.inventoryLabelY = this.imageHeight - 94;
+        this.inventoryLabelY = 73;
         this.wireless = menu.isInitialWireless();
     }
 
@@ -36,11 +38,11 @@ public class LampSocketScreen extends AbstractContainerScreen<LampSocketMenu> {
                             modeButton.setMessage(getModeButtonText());
                             sendUpdate();
                         })
-                        .bounds(leftPos + 54, topPos + 18, 110, 16)
+                        .bounds(leftPos + 52, topPos + 17, 116, 16)
                         .build()
         );
 
-        this.channelInput = new EditBox(this.font, leftPos + 54, topPos + 38, 110, 16,
+        this.channelInput = new EditBox(this.font, leftPos + 52, topPos + 36, 116, 15,
                 Component.translatable("gui.eln.lamp_socket.channel"));
         this.channelInput.setMaxLength(48);
         this.channelInput.setValue(menu.getInitialChannel());
@@ -73,31 +75,27 @@ public class LampSocketScreen extends AbstractContainerScreen<LampSocketMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.LIGHTING_WARM;
-        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
-        ElnGuiWidgets.drawInventorySeparator(g, leftPos, topPos, imageWidth, 80, theme);
-        ElnGuiWidgets.drawThemedPlayerInventorySlots(g, leftPos, topPos, theme);
-        ElnGuiWidgets.drawAccentSlot(g, leftPos + LampSocketMenu.BULB_SLOT_X, topPos + LampSocketMenu.BULB_SLOT_Y, theme);
-        ElnGuiWidgets.drawThemedSlot(g, leftPos + LampSocketMenu.CABLE_SLOT_X, topPos + LampSocketMenu.CABLE_SLOT_Y, theme);
+        g.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
 
-        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 52, topPos + 56, 114, 21, theme);
-        ElnGuiWidgets.drawStatusLed(g, leftPos + 158, topPos + 61, menu.getLightLevel() > 0, 0xFFFFD166, 0xFF3E352B);
+        if (menu.getLightLevel() > 0) {
+            g.blit(TEXTURE, leftPos + 10, topPos + 22, 176, 0, 12, 12);
+        }
+        if (menu.hasCable()) {
+            g.blit(TEXTURE, leftPos + 10, topPos + 46, 176, 16, 12, 12);
+        }
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.LIGHTING_WARM;
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, theme.labelColor, false);
+        g.drawString(this.font, this.title, 11, this.titleLabelY, 0x3E372E, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x423C34, false);
 
-        g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.slot_bulb"), 6, 24, theme.mutedColor, false);
-        g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.slot_cable"), 6, 48, theme.mutedColor, false);
-
-        String info = String.format(Locale.ROOT, "%.1f V | L:%d | %.0f%%",
-                menu.getVoltage(), menu.getLightLevel(), menu.getBulbLifePercent());
-        g.drawString(this.font, info, 55, 58, theme.readoutColor, false);
         if (!menu.hasCable()) {
-            g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.no_cable"), 55, 68, 0xFFFF6B6B, false);
+            g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.no_cable"), 56, 58, 0xA82424, false);
+        } else {
+            String info = String.format(Locale.ROOT, "%.1f V | L:%d | %.0f%%",
+                    menu.getVoltage(), menu.getLightLevel(), menu.getBulbLifePercent());
+            g.drawString(this.font, info, 56, 58, 0x38312A, false);
         }
     }
 
