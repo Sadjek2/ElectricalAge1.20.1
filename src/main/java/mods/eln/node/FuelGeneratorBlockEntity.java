@@ -2,6 +2,8 @@ package mods.eln.node;
 
 import mods.eln.blocks.FuelGeneratorBlock;
 import mods.eln.core.ModRegistries;
+import mods.eln.fluid.FuelRegistry;
+import mods.eln.fluid.PreciseFluidTank;
 import mods.eln.menu.FuelGeneratorMenu;
 import mods.eln.sim.FuelGeneratorLogic;
 import mods.eln.sim.Simulator;
@@ -10,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
@@ -18,28 +21,44 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fluids.FluidActionResult;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * BlockEntity for the ported ElectricalAge Fuel Generator (50V / 200V).
- * Bridges {@link FuelGeneratorLogic} with {@link WorldCircuitManager}, GUI {@link MenuProvider}, and NBT persistence.
+ * Bridges {@link FuelGeneratorLogic} and {@link PreciseFluidTank} ({@link FuelRegistry.FuelCategory#GASOLINE})
+ * with {@link WorldCircuitManager}, Forge {@link IFluidHandler}, GUI {@link MenuProvider}, and NBT persistence.
  */
 public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements MenuProvider {
     private static final String TAG_TANK_LEVEL = "ElnTankLevel";
+    private static final String TAG_TANK_FLUID = "ElnTankFluid";
+    private static final String TAG_TANK_AMOUNT_MB = "ElnTankAmountMb";
+    private static final String TAG_TANK_FIXUP_MB = "ElnTankFixupMb";
     private static final String TAG_RUNNING = "ElnRunning";
     private static final String TAG_GRACE = "ElnGracePeriod";
     private static final String TAG_FUEL_INV = "ElnFuelInv";
     private static final int SOUND_INTERVAL_TICKS = 45;
 
+    private final FuelGeneratorTankController tankController;
     private final FuelGeneratorLogic logic;
     private final ItemStackHandler fuelInventory;
     private final ContainerData containerData;
+    private final IFluidHandler fluidHandler = new GeneratorFluidHandler();
+    private LazyOptional<IFluidHandler> fluidCap = LazyOptional.of(() -> fluidHandler);
     private int soundCooldownTicks = 0;
     private PowerSource powerSource;
 
@@ -48,7 +67,8 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
         FuelGeneratorLogic.Tier tier = state.getBlock() instanceof FuelGeneratorBlock block
                 ? block.getTier()
                 : FuelGeneratorLogic.Tier.LV_50V;
-        this.logic = new FuelGeneratorLogic(tier);
+        this.tankController = new FuelGeneratorTankController(tier);
+        this.logic = this.tankController.getLogic();
         this.fuelInventory = createFuelInventory(this::setChanged);
         this.containerData = new ContainerData() {
             @Override
@@ -95,10 +115,28 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
     }
 
     public static boolean isFuelItem(ItemStack stack) {
-        return stack.is(Items.LAVA_BUCKET)
-                || stack.is(Items.COAL)
-                || stack.is(Items.CHARCOAL)
-                || stack.is(Items.COAL_BLOCK);
+        if (stack.isEmpty()) {
+            return false;
+        }
+        return FluidUtil.getFluidContained(stack)
+                .map(FuelGeneratorBlockEntity::isValidFuelFluid)
+                .orElse(false);
+    }
+
+    public static boolean isValidFuelFluid(FluidStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        ResourceLocation key = ForgeRegistries.FLUIDS.getKey(stack.getFluid());
+        if (key == null) {
+            return false;
+        }
+        FuelRegistry.FuelEntry entry = FuelRegistry.getEntry(key.toString());
+        return entry != null && entry.category() == FuelRegistry.FuelCategory.GASOLINE;
+    }
+
+    public IFluidHandler getFluidHandler() {
+        return fluidHandler;
     }
 
     public ItemStackHandler getFuelInventory() {
@@ -143,24 +181,8 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
         return logic.isRunning();
     }
 
-    public boolean tryAddFuelBucket() {
-        if (logic.tryAddFuelBucket()) {
-            setChanged();
-            return true;
-        }
-        return false;
-    }
-
-    public boolean tryAddFuelFraction(double fraction) {
-        if (logic.tryAddFuelFraction(fraction)) {
-            setChanged();
-            return true;
-        }
-        return false;
-    }
-
     public boolean toggleRunning() {
-        boolean running = logic.toggle();
+        boolean running = tankController.toggle();
         syncPoweredBlockState();
         setChanged();
         return running;
@@ -262,7 +284,7 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
         double effectivePower = (logic.isRunning() && powerSource != null)
                 ? Math.max(0.0, powerSource.getEffectivePower())
                 : 0.0;
-        logic.tick(dtSeconds, effectivePower, getVoltage());
+        tankController.tick(dtSeconds, effectivePower, getVoltage());
 
         if (wasRunning != logic.isRunning()) {
             syncPoweredBlockState();
@@ -293,20 +315,43 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
         if (stack.isEmpty()) {
             return;
         }
-        if (stack.is(Items.LAVA_BUCKET) && logic.tryAddFuelBucket()) {
-            fuelInventory.setStackInSlot(0, new ItemStack(Items.BUCKET));
-            setChanged();
-            return;
-        }
-        double coalFraction = stack.is(Items.COAL_BLOCK) ? 0.9
-                : ((stack.is(Items.COAL) || stack.is(Items.CHARCOAL)) ? 0.1 : 0.0);
-        if (coalFraction > 0.0 && logic.tryAddFuelFraction(coalFraction)) {
-            stack.shrink(1);
-            if (stack.isEmpty()) {
-                fuelInventory.setStackInSlot(0, ItemStack.EMPTY);
+        ItemStack single = stack.copy();
+        single.setCount(1);
+        FluidActionResult result = FluidUtil.tryEmptyContainer(
+                single,
+                fluidHandler,
+                FuelGeneratorTankController.TANK_CAPACITY_MB,
+                null,
+                true
+        );
+        if (result.isSuccess()) {
+            if (stack.getCount() == 1) {
+                fuelInventory.setStackInSlot(0, result.getResult());
+            } else if (result.getResult().isEmpty()) {
+                stack.shrink(1);
             }
             setChanged();
         }
+    }
+
+    @Override
+    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
+        if (cap == ForgeCapabilities.FLUID_HANDLER) {
+            return fluidCap.cast();
+        }
+        return super.getCapability(cap, side);
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        fluidCap = LazyOptional.of(() -> fluidHandler);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        fluidCap.invalidate();
     }
 
     private void syncPoweredBlockState() {
@@ -322,6 +367,12 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
+        PreciseFluidTank tank = tankController.getTank();
+        if (tank.getFluidId() != null) {
+            tag.putString(TAG_TANK_FLUID, tank.getFluidId());
+        }
+        tag.putInt(TAG_TANK_AMOUNT_MB, tank.getAmountMb());
+        tag.putDouble(TAG_TANK_FIXUP_MB, tank.getFixupMb());
         tag.putDouble(TAG_TANK_LEVEL, logic.getTankLevel());
         tag.putBoolean(TAG_RUNNING, logic.isRunning());
         tag.putDouble(TAG_GRACE, logic.getVoltageGracePeriod());
@@ -331,9 +382,12 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        if (tag.contains(TAG_TANK_LEVEL)) {
-            logic.setTankLevel(tag.getDouble(TAG_TANK_LEVEL));
-        }
+        String fluidId = tag.contains(TAG_TANK_FLUID) ? tag.getString(TAG_TANK_FLUID) : null;
+        int amountMb = tag.getInt(TAG_TANK_AMOUNT_MB);
+        double fixupMb = tag.getDouble(TAG_TANK_FIXUP_MB);
+        double legacyLevel = tag.contains(TAG_TANK_LEVEL) ? tag.getDouble(TAG_TANK_LEVEL) : 0.0;
+        tankController.restoreFromNbtState(fluidId, amountMb, fixupMb, legacyLevel);
+
         if (tag.contains(TAG_RUNNING)) {
             logic.setRunning(tag.getBoolean(TAG_RUNNING));
         }
@@ -342,6 +396,64 @@ public class FuelGeneratorBlockEntity extends ElnNodeBlockEntity implements Menu
         }
         if (tag.contains(TAG_FUEL_INV)) {
             fuelInventory.deserializeNBT(tag.getCompound(TAG_FUEL_INV));
+        }
+    }
+
+    private final class GeneratorFluidHandler implements IFluidHandler {
+        @Override
+        public int getTanks() {
+            return 1;
+        }
+
+        @Override
+        public @NotNull FluidStack getFluidInTank(int tankIndex) {
+            PreciseFluidTank tank = tankController.getTank();
+            String id = tank.getFluidId();
+            int amount = tank.getAmountMb();
+            if (id == null || amount <= 0) {
+                return FluidStack.EMPTY;
+            }
+            Fluid fluid = ForgeRegistries.FLUIDS.getValue(ResourceLocation.tryParse(id));
+            if (fluid == null || fluid == Fluids.EMPTY) {
+                return FluidStack.EMPTY;
+            }
+            return new FluidStack(fluid, amount);
+        }
+
+        @Override
+        public int getTankCapacity(int tankIndex) {
+            return FuelGeneratorTankController.TANK_CAPACITY_MB;
+        }
+
+        @Override
+        public boolean isFluidValid(int tankIndex, @NotNull FluidStack stack) {
+            return isValidFuelFluid(stack);
+        }
+
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            if (resource.isEmpty() || !isValidFuelFluid(resource)) {
+                return 0;
+            }
+            ResourceLocation key = ForgeRegistries.FLUIDS.getKey(resource.getFluid());
+            if (key == null) {
+                return 0;
+            }
+            int filled = tankController.fill(key.toString(), resource.getAmount(), action.simulate());
+            if (filled > 0 && action.execute()) {
+                setChanged();
+            }
+            return filled;
+        }
+
+        @Override
+        public @NotNull FluidStack drain(FluidStack resource, FluidAction action) {
+            return FluidStack.EMPTY;
+        }
+
+        @Override
+        public @NotNull FluidStack drain(int maxDrain, FluidAction action) {
+            return FluidStack.EMPTY;
         }
     }
 }

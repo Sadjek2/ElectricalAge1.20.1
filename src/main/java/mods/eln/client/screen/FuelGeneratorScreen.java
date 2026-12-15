@@ -63,7 +63,7 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
         ElnGuiWidgets.drawPlayerInventorySlots(g, leftPos, topPos);
         ElnGuiWidgets.drawSlot(g, leftPos + 34, topPos + 36);
 
-        // Tank bar (lava orange)
+        // Tank bar (gasoline gold)
         ElnGuiWidgets.drawVerticalBar(
                 g,
                 leftPos + TANK_X,
@@ -71,7 +71,7 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
                 BAR_W,
                 BAR_H,
                 menu.getTankFraction(),
-                0xFFE86A17
+                0xFFE8C85A
         );
 
         // Voltage bar (cyan/blue)

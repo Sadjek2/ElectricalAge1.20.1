@@ -15,7 +15,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -34,6 +33,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.fluids.FluidActionResult;
+import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
@@ -43,8 +44,8 @@ import java.util.Locale;
 /**
  * Full ElectricalAge Fuel Generator (50V 1200W / 200V 6000W) ported from 1.7.10 {@code FuelGenerator.kt}.
  * <p>
- * Refuel with lava buckets (50% tank each, 2 buckets max) or coal/charcoal/coal blocks,
- * then right-click to start/stop.
+ * Refuel with liquid gasoline-category fuels (2,000 mB / 2 buckets max) via buckets, GUI slot, or fluid pipes,
+ * then toggle ON/OFF via GUI or Shift+Right-Click.
  */
 public class FuelGeneratorBlock extends BaseEntityBlock implements IElnConnectable {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
@@ -127,35 +128,29 @@ public class FuelGeneratorBlock extends BaseEntityBlock implements IElnConnectab
             return InteractionResult.PASS;
         }
 
-        // Refuel with lava bucket (exact 1.7.10 2-bucket tank logic)
-        if (held.is(Items.LAVA_BUCKET)) {
-            if (gen.tryAddFuelBucket()) {
+        // Refuel with liquid gasoline-category fuel containers (2-bucket tank)
+        if (FuelGeneratorBlockEntity.isFuelItem(held)) {
+            ItemStack single = held.copy();
+            single.setCount(1);
+            FluidActionResult result = FluidUtil.tryEmptyContainer(
+                    single,
+                    gen.getFluidHandler(),
+                    Integer.MAX_VALUE,
+                    null,
+                    true
+            );
+            if (result.isSuccess()) {
                 if (!player.getAbilities().instabuild) {
-                    player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+                    if (held.getCount() == 1) {
+                        player.setItemInHand(hand, result.getResult());
+                    } else {
+                        held.shrink(1);
+                        if (!result.getResult().isEmpty() && !player.getInventory().add(result.getResult())) {
+                            player.drop(result.getResult(), false);
+                        }
+                    }
                 }
-                level.playSound(null, pos, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 0.7f, 1.0f);
-                player.displayClientMessage(
-                        Component.translatable("message.eln.fuel_generator.refueled", formatPercent(gen.getTankLevel())),
-                        true
-                );
-            } else {
-                player.displayClientMessage(
-                        Component.translatable("message.eln.fuel_generator.tank_full", formatPercent(gen.getTankLevel())),
-                        true
-                );
-            }
-            return InteractionResult.CONSUME;
-        }
-
-        // Convenience refueling with coal / charcoal / coal block
-        double coalFraction = held.is(Items.COAL_BLOCK) ? 0.9
-                : ((held.is(Items.COAL) || held.is(Items.CHARCOAL)) ? 0.1 : 0.0);
-        if (coalFraction > 0.0) {
-            if (gen.tryAddFuelFraction(coalFraction)) {
-                if (!player.getAbilities().instabuild) {
-                    held.shrink(1);
-                }
-                level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.5f, 1.2f);
+                level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.7f, 1.0f);
                 player.displayClientMessage(
                         Component.translatable("message.eln.fuel_generator.refueled", formatPercent(gen.getTankLevel())),
                         true
