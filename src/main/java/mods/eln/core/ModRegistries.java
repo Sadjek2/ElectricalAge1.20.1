@@ -349,6 +349,19 @@ public final class ModRegistries {
                                 output.accept(item.get());
                             }
                         }
+                        output.accept(mods.eln.advanced.AdvancedRegistries.ARC_CLAY_BLOCK_ITEM.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.ARC_METAL_BLOCK_ITEM.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.ARC_CLAY_INGOT.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.ARC_METAL_INGOT.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.TREE_RESIN.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.ARC_FURNACE_ITEM.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.FABRICATOR_ITEM.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.AUTO_MINER_ITEM.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.EGG_INCUBATOR_ITEM.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.TREE_RESIN_COLLECTOR_ITEM.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.TURRET_ITEM.get());
+                        output.accept(mods.eln.advanced.AdvancedRegistries.TELEPORTER_ITEM.get());
+                        mods.eln.advanced.AdvancedRegistries.LIGHT_ITEMS.values().forEach(i -> output.accept(i.get()));
                     })
                     .build()
     );

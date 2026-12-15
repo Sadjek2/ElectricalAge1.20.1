@@ -454,5 +454,22 @@
   "gui.eln.mqtt.name": "Topic Name",
   "gui.eln.mqtt.closed": "State: CLOSED",
   "gui.eln.mqtt.open": "State: OPEN",
-  "gui.eln.mqtt.reset": "Reset Wh"
+  "gui.eln.mqtt.reset": "Reset Wh",
+  "block.eln.arc_clay_block": "Arc Clay Block",
+  "block.eln.arc_metal_block": "Arc Metal Block",
+  "item.eln.arc_clay_ingot": "Arc Clay Ingot",
+  "item.eln.arc_metal_ingot": "Arc Metal Ingot",
+  "item.eln.tree_resin": "Tree Resin",
+  "block.eln.arc_furnace_800v": "800V Electric Arc Furnace",
+  "block.eln.fabricator": "200V Fabricator",
+  "block.eln.auto_miner": "200V AutoMiner",
+  "block.eln.egg_incubator": "50V Egg Incubator",
+  "block.eln.tree_resin_collector": "Tree Resin Collector",
+  "block.eln.defence_turret_800v": "800V Defence Turret",
+  "block.eln.teleporter": "800V Experimental Teleporter",
+  "block.eln.basic_floodlight": "50V Basic Floodlight",
+  "block.eln.motorized_floodlight": "200V Motorized Floodlight",
+  "block.eln.christmas_tree": "Christmas Tree",
+  "block.eln.holiday_candle": "Holiday Candle",
+  "block.eln.string_lights": "String Lights"
 }

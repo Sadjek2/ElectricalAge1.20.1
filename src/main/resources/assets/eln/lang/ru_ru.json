@@ -454,5 +454,22 @@
   "gui.eln.mqtt.name": "Имя топика",
   "gui.eln.mqtt.closed": "Сост.: ЗАМКНУТ",
   "gui.eln.mqtt.open": "Сост.: РАЗОМКНУТ",
-  "gui.eln.mqtt.reset": "Сброс Вт·ч"
+  "gui.eln.mqtt.reset": "Сброс Вт·ч",
+  "block.eln.arc_clay_block": "Блок дуговой глины",
+  "block.eln.arc_metal_block": "Блок дугового металла",
+  "item.eln.arc_clay_ingot": "Слиток дуговой глины",
+  "item.eln.arc_metal_ingot": "Слиток дугового металла",
+  "item.eln.tree_resin": "Древесная смола",
+  "block.eln.arc_furnace_800v": "Дуговая печь 800 В",
+  "block.eln.fabricator": "Фабрикатор 200 В",
+  "block.eln.auto_miner": "Автошахтёр 200 В",
+  "block.eln.egg_incubator": "Инкубатор 50 В",
+  "block.eln.tree_resin_collector": "Сборщик смолы",
+  "block.eln.defence_turret_800v": "Защитная турель 800 В",
+  "block.eln.teleporter": "Телепортер 800 В",
+  "block.eln.basic_floodlight": "Базовый прожектор 50 В",
+  "block.eln.motorized_floodlight": "Моторизованный прожектор 200 В",
+  "block.eln.christmas_tree": "Новогодняя ёлка",
+  "block.eln.holiday_candle": "Праздничная свеча",
+  "block.eln.string_lights": "Гирлянда"
 }

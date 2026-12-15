@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "eln:block/cowl",
+    "front": "eln:block/base",
+    "side": "eln:block/base"
+  }
+}
