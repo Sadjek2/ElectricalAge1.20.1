@@ -63,7 +63,7 @@ public class TachometerCore {
     }
 
     public double computeOutputVoltage(double rads) {
-        if (!Double.isFinite(rads)) {
+        if (Double.isNaN(rads)) {
             return 0.0;
         }
         double span = maxRads - minRads;
