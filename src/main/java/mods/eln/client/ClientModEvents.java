@@ -37,6 +37,7 @@ public final class ClientModEvents {
             mods.eln.breaker.BreakerRegistries.registerClient();
             mods.eln.machines.MachineRegistries.registerClient();
             mods.eln.thermal.ThermalRegistries.registerClient();
+            mods.eln.sensors.SensorRegistries.registerClient();
         });
     }
 
