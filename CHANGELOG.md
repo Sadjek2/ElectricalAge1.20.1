@@ -8,6 +8,15 @@
 
 ### [2026-12-16]
 #### Added
+- **Встроенные зависимости Ponder и Flywheel (Jar-in-Jar, [build.gradle](build.gradle)):**
+  - Подключён `jarJar.enable()` для упаковки `Ponder-Forge-1.20.1:1.0.92` и `flywheel-forge-1.20.1:1.0.6` внутрь итогового `eln-1.20.1-0.1.0-all.jar` (игрокам больше не требуется скачивать библиотеки отдельно).
+- **Полный набор 3D-гайдов Create Ponder (`mods.eln.client.ponder`) и внутриигровой Wiki (`mods.eln.wiki`):**
+  - В [ElnPonderScenes.java](src/main/java/mods/eln/client/ponder/ElnPonderScenes.java) и [ElnPonderPlugin.java](src/main/java/mods/eln/client/ponder/ElnPonderPlugin.java) добавлены 9 новых 3D-сцен: `voltage_protection_guide`, `energy_storage_guide`, `solar_cooling_guide`, `electrical_machines_guide`, `advanced_hv_machines_guide`, `bio_and_floodlight_guide`, `logic_and_signals_guide`, `passives_and_switching_guide`, `railroad_and_integration_guide` (всего 15 сцен, покрывающих все блоки мода).
+  - В [WikiRegistry.java](src/main/java/mods/eln/wiki/WikiRegistry.java), [en_us.json](src/main/resources/assets/eln/lang/en_us.json) и [ru_ru.json](src/main/resources/assets/eln/lang/ru_ru.json) добавлены 26 подробных страниц справочника по всем подсистемам, а также план задач [PONDER_AND_WIKI_TASKS.md](docs/PONDER_AND_WIKI_TASKS.md).
+#### Changed
+- **Редизайн интерфейса Wiki в стиле Варианта 1 ([ElnWikiScreen.java](src/main/java/mods/eln/wiki/ElnWikiScreen.java)):**
+  - Экран справочника переведён на дубовую оправу с латунными заклёпками, известняковую панель, пергаментные страницы, утопленную строку поиска и латунную кнопку закрытия (`ElnInstrumentWidgets.BrassStepButton`).
+#### Added
 - **Разъединитель/преобразователь ЛЭП и крупные турбины/моторы (`mods.eln.largemachines`, задача #28):**
   - Портированы 51.2 кВ сетевой разъединитель ЛЭП (`grid_switch`, [GridSwitchCore.java](src/main/java/mods/eln/largemachines/GridSwitchCore.java)) с ручным и `0–5 В` управлением и высоковольтный сетевой трансформатор (`grid_transformer`, `120 кВ <-> 30 кВ`, [GridTransformerCore.java](src/main/java/mods/eln/largemachines/GridTransformerCore.java)).
   - Портированы крупные приводные турбины и моторы на `ShaftNetwork` ([LargeTurbineCore.java](src/main/java/mods/eln/largemachines/LargeTurbineCore.java): `large_steam_turbine`, `large_gas_turbine`, `radial_motor` с `PreciseFluidTank` и `IFluidHandler`), 200 В / 10 кВт крупный ветрогенератор (`large_wind_turbine`, [LargeWindTurbineCore.java](src/main/java/mods/eln/largemachines/LargeWindTurbineCore.java)) и 800 В / 10 кВт вальный электродвигатель (`large_shaft_motor`, [LargeShaftMotorCore.java](src/main/java/mods/eln/largemachines/LargeShaftMotorCore.java)).

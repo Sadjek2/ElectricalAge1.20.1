@@ -1,10 +1,9 @@
 package mods.eln.wiki;
 
-import mods.eln.client.screen.ElnGuiWidgets;
+import mods.eln.client.screen.ElnInstrumentWidgets;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -34,13 +33,13 @@ public class ElnWikiScreen extends Screen {
     private static final int HEADER_ROW_HEIGHT = 16;
     private static final int PAGE_ROW_HEIGHT = 20;
 
-    private static final int COLOR_TITLE = 0xFF202020;
-    private static final int COLOR_TEXT = 0xFF2B2B2B;
-    private static final int COLOR_MUTED = 0xFF5A5A5A;
-    private static final int COLOR_LIST_BG = 0xFFAEAEAE;
-    private static final int COLOR_ARTICLE_BG = 0xFFDADADA;
-    private static final int COLOR_SELECTED = 0xFF4A76A8;
-    private static final int COLOR_HOVER = 0xFF97A9BD;
+    private static final int COLOR_TITLE = 0xFF2F2924;
+    private static final int COLOR_TEXT = 0xFF3A342E;
+    private static final int COLOR_MUTED = 0xFF6E6458;
+    private static final int COLOR_LIST_BG = 0xFFD5CCB9;
+    private static final int COLOR_ARTICLE_BG = 0xFFEFE9DC;
+    private static final int COLOR_SELECTED = 0xFF2B547E;
+    private static final int COLOR_HOVER = 0xFFC5B9A3;
 
     private int guiWidth;
     private int guiHeight;
@@ -79,12 +78,15 @@ public class ElnWikiScreen extends Screen {
         String prevQuery = this.searchBox != null ? this.searchBox.getValue() : "";
         this.searchBox = new EditBox(
                 this.font,
-                this.leftPos + PADDING,
-                this.topPos + 22,
-                LEFT_PANE_WIDTH - 4,
-                16,
+                this.leftPos + PADDING + 4,
+                this.topPos + 25,
+                LEFT_PANE_WIDTH - 12,
+                12,
                 Component.translatable("wiki.eln.search")
         );
+        this.searchBox.setBordered(false);
+        this.searchBox.setTextColor(COLOR_TITLE);
+        this.searchBox.setTextColorUneditable(COLOR_MUTED);
         this.searchBox.setHint(Component.translatable("wiki.eln.search"));
         this.searchBox.setMaxLength(64);
         this.searchBox.setValue(prevQuery);
@@ -94,9 +96,9 @@ public class ElnWikiScreen extends Screen {
         });
         this.addRenderableWidget(this.searchBox);
 
-        this.addRenderableWidget(Button.builder(Component.literal("×"), b -> onClose())
-                .bounds(this.leftPos + this.guiWidth - 22, this.topPos + 5, 16, 14)
-                .build());
+        this.addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                this.leftPos + this.guiWidth - 22, this.topPos + 5, 14, 14,
+                Component.literal("×"), this::onClose));
 
         rebuildLeftEntries();
     }
@@ -189,15 +191,56 @@ public class ElnWikiScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(g);
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, guiWidth, guiHeight);
+        drawHandbookFrame(g, leftPos, topPos, guiWidth, guiHeight);
 
-        // Title bar
-        g.drawString(this.font, Component.translatable("wiki.eln.screen.title"), leftPos + PADDING, topPos + 8, COLOR_TITLE, false);
+        // Engraved brass nameplate title
+        g.drawString(this.font, Component.translatable("wiki.eln.screen.title"), leftPos + PADDING + 4, topPos + 8, 0xFFF3E4CE, true);
+
+        // Recessed search box bay
+        int sx = leftPos + PADDING;
+        int sy = topPos + 22;
+        int sw = LEFT_PANE_WIDTH - 4;
+        g.fill(sx, sy, sx + sw, sy + 16, 0xFF7D7262);
+        g.fill(sx + 1, sy + 1, sx + sw - 1, sy + 15, 0xFFEAE3D5);
+        g.fill(sx + 1, sy + 15, sx + sw, sy + 16, 0xFFF3ECE0);
 
         renderLeftList(g, mouseX, mouseY);
         renderRightArticle(g, mouseX, mouseY);
 
         super.render(g, mouseX, mouseY, partialTick);
+    }
+
+    private void drawHandbookFrame(GuiGraphics g, int x, int y, int w, int h) {
+        // Outer dark iron/wood border
+        g.fill(x, y, x + w, y + h, 0xFF402E1C);
+        // Oak workbench / leather cover body
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF9E7A54);
+        // Top/left bevel highlight, bottom/right shadow
+        g.fill(x + 1, y + 1, x + w - 2, y + 2, 0xFFD6B68E);
+        g.fill(x + 1, y + 1, x + 2, y + h - 2, 0xFFD6B68E);
+        g.fill(x + 2, y + h - 2, x + w - 1, y + h - 1, 0xFF6B4F33);
+        g.fill(x + w - 2, y + 2, x + w - 1, y + h - 1, 0xFF6B4F33);
+
+        // Inner warm limestone instrument plate
+        int px = x + 4;
+        int py = y + 20;
+        int pw = w - 8;
+        int ph = h - 24;
+        g.fill(px, py, px + pw, py + ph, 0xFF564D43);
+        g.fill(px + 1, py + 1, px + pw - 1, py + ph - 1, 0xFFC6BEB2);
+        g.fill(px + 1, py + 1, px + pw - 2, py + 2, 0xFFE4DDD1);
+        g.fill(px + 1, py + 1, px + 2, py + ph - 2, 0xFFE4DDD1);
+
+        // 4 corner brass rivets
+        drawRivet(g, x + 3, y + 3);
+        drawRivet(g, x + w - 6, y + 3);
+        drawRivet(g, x + 3, y + h - 6);
+        drawRivet(g, x + w - 6, y + h - 6);
+    }
+
+    private void drawRivet(GuiGraphics g, int rx, int ry) {
+        g.fill(rx, ry, rx + 3, ry + 3, 0xFF6E5534);
+        g.fill(rx, ry, rx + 2, ry + 2, 0xFFD9BC7A);
     }
 
     private void renderLeftList(GuiGraphics g, int mouseX, int mouseY) {
@@ -207,8 +250,10 @@ public class ElnWikiScreen extends Screen {
         int lh = leftListHeight();
 
         g.fill(lx, ly, lx + lw, ly + lh, COLOR_LIST_BG);
-        g.fill(lx, ly, lx + lw, ly + 1, 0xFF555555);
-        g.fill(lx, ly, lx + 1, ly + lh, 0xFF555555);
+        g.fill(lx, ly, lx + lw, ly + 1, 0xFF7D7262);
+        g.fill(lx, ly, lx + 1, ly + lh, 0xFF7D7262);
+        g.fill(lx + 1, ly + lh - 1, lx + lw, ly + lh, 0xFFEDE6D8);
+        g.fill(lx + lw - 1, ly + 1, lx + lw, ly + lh, 0xFFEDE6D8);
 
         g.enableScissor(lx + 1, ly + 1, lx + lw - 1, ly + lh - 1);
         for (LeftEntry entry : leftEntries) {
@@ -221,12 +266,12 @@ public class ElnWikiScreen extends Screen {
 
             if (entry.isHeader()) {
                 WikiCategory cat = entry.category;
-                int bg = hovered ? 0xFF949494 : 0xFF888888;
+                int bg = hovered ? 0xFFC7BCA6 : 0xFFB8AD99;
                 g.fill(lx + 2, rowY, lx + lw - 6, rowY + rowH - 1, bg);
                 g.fill(lx + 2, rowY, lx + 5, rowY + rowH - 1, cat.accentColor);
                 boolean collapsed = collapsedCategories.contains(cat) && searchBox.getValue().trim().isEmpty();
                 String arrow = collapsed ? "▸ " : "▾ ";
-                g.drawString(this.font, arrow + Component.translatable(cat.translationKey).getString(), lx + 8, rowY + 4, 0xFFFFFFFF, false);
+                g.drawString(this.font, arrow + Component.translatable(cat.translationKey).getString(), lx + 8, rowY + 4, COLOR_TITLE, false);
             } else {
                 WikiPage page = entry.page;
                 boolean selected = selectedPage != null && selectedPage.id().equals(page.id());
@@ -258,16 +303,18 @@ public class ElnWikiScreen extends Screen {
         int rh = rightPaneHeight();
 
         g.fill(rx, ry, rx + rw, ry + rh, COLOR_ARTICLE_BG);
-        g.fill(rx, ry, rx + rw, ry + 1, 0xFF555555);
-        g.fill(rx, ry, rx + 1, ry + rh, 0xFF555555);
+        g.fill(rx, ry, rx + rw, ry + 1, 0xFF7D7262);
+        g.fill(rx, ry, rx + 1, ry + rh, 0xFF7D7262);
+        g.fill(rx + 1, ry + rh - 1, rx + rw, ry + rh, 0xFFF7F2E8);
+        g.fill(rx + rw - 1, ry + 1, rx + rw, ry + rh, 0xFFF7F2E8);
 
         if (selectedPage == null) {
             return;
         }
 
-        // Article Header
-        g.fill(rx + 1, ry + 1, rx + rw - 1, ry + 26, 0xFFC0C0C0);
-        g.fill(rx + 1, ry + 26, rx + rw - 1, ry + 27, 0xFF8A8A8A);
+        // Article Header (brushed brass-limestone nameplate)
+        g.fill(rx + 1, ry + 1, rx + rw - 1, ry + 26, 0xFFDCD3C2);
+        g.fill(rx + 1, ry + 26, rx + rw - 1, ry + 27, 0xFF9C8F7C);
         g.renderItem(resolveIcon(selectedPage), rx + 6, ry + 5);
 
         Component titleComp = Component.translatable(selectedPage.titleKey()).withStyle(ChatFormatting.BOLD);
@@ -296,7 +343,7 @@ public class ElnWikiScreen extends Screen {
                 Component.translatable("wiki.eln.section.specs").withStyle(ChatFormatting.BOLD),
                 Component.translatable(selectedPage.specsKey()),
                 rx + 6, curY, textWidth,
-                0xFFC9D6E3, 0xFF3A608A, 0xFF1A365D
+                0xFFD7E2EC, 0xFF2B547E, 0xFF1A365D
         );
         curY += 6;
 
@@ -306,7 +353,7 @@ public class ElnWikiScreen extends Screen {
                 Component.translatable("wiki.eln.section.ports").withStyle(ChatFormatting.BOLD),
                 Component.translatable(selectedPage.portsKey()),
                 rx + 6, curY, textWidth,
-                0xFFC6DFD0, 0xFF3A7D56, 0xFF1C4532
+                0xFFD5E6D9, 0xFF33734E, 0xFF1C4532
         );
         curY += 6;
 
@@ -327,7 +374,7 @@ public class ElnWikiScreen extends Screen {
                     Component.translatable("wiki.eln.section.warning").withStyle(ChatFormatting.BOLD),
                     Component.translatable(selectedPage.warningKey()),
                     rx + 6, curY, textWidth,
-                    0xFFEAD0CC, 0xFFA84238, 0xFF742A2A
+                    0xFFF0D5D0, 0xFFA84238, 0xFF742A2A
             );
         }
 
@@ -348,8 +395,9 @@ public class ElnWikiScreen extends Screen {
                     curY += 16;
                 }
                 boolean chipHover = mouseX >= chipX && mouseX < chipX + chipW && mouseY >= Math.max(by, curY) && mouseY < Math.min(by + bh, curY + 14);
-                g.fill(chipX, curY, chipX + chipW, curY + 14, chipHover ? 0xFF6B8EB5 : 0xFFB0BEC5);
-                g.drawString(this.font, this.font.plainSubstrByWidth(label, chipW - 8), chipX + 5, curY + 3, 0xFF1A202C, false);
+                g.fill(chipX, curY, chipX + chipW, curY + 14, 0xFF7D7262);
+                g.fill(chipX + 1, curY + 1, chipX + chipW - 1, curY + 13, chipHover ? 0xFFC5B9A3 : 0xFFD5CCB9);
+                g.drawString(this.font, this.font.plainSubstrByWidth(label, chipW - 8), chipX + 5, curY + 3, COLOR_TITLE, false);
                 relatedChips.add(new RelatedChip(rel, chipX, curY, chipW, 14));
                 chipX += chipW + 4;
             }
@@ -414,11 +462,12 @@ public class ElnWikiScreen extends Screen {
         if (contentH <= viewH || viewH <= 0) {
             return;
         }
-        g.fill(x, y, x + w, y + h, 0xFF8A8A8A);
+        g.fill(x, y, x + w, y + h, 0xFFB8AD99);
         int thumbH = Math.max(12, (int) ((double) viewH / contentH * h));
         int maxScroll = Math.max(1, contentH - viewH);
         int thumbY = y + (int) ((double) scroll / maxScroll * (h - thumbH));
-        g.fill(x, thumbY, x + w, thumbY + thumbH, 0xFF444444);
+        g.fill(x, thumbY, x + w, thumbY + thumbH, 0xFF6E5D4A);
+        g.fill(x, thumbY, x + w, thumbY + 1, 0xFFD9CBB3);
     }
 
     @Override
