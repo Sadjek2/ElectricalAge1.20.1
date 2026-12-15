@@ -312,6 +312,8 @@ public final class ModRegistries {
                         output.accept(mods.eln.lighting.LightingRegistries.LAMP_SUPPLY_ITEM.get());
                         mods.eln.lighting.LightingRegistries.SOCKET_ITEMS.values().forEach(item -> output.accept(item.get()));
                         mods.eln.lighting.LightingRegistries.BULB_ITEMS.values().forEach(item -> output.accept(item.get()));
+                        output.accept(mods.eln.logic.LogicRegistries.SIGNAL_TRIMMER_ITEM.get());
+                        mods.eln.logic.LogicRegistries.GATE_ITEMS.values().forEach(item -> output.accept(item.get()));
                         output.accept(TEST_TRANSFORMER_ITEM.get());
                         output.accept(TEST_CAPACITOR_ITEM.get());
                     })

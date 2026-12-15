@@ -1,0 +1,278 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "face": "floor",
+        "facing": "north",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate"
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on"
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "south",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "north",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "south",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "north",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "north",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "east",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "east",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "south",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "south",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "west",
+        "lit": "false"
+      },
+      "apply": {
+        "model": "eln:block/not_gate",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "west",
+        "lit": "true"
+      },
+      "apply": {
+        "model": "eln:block/not_gate_on",
+        "x": 180,
+        "y": 90
+      }
+    }
+  ]
+}
