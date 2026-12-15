@@ -53,6 +53,8 @@ minecraft {
     }
 }
 
+jarJar.enable()
+
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
@@ -83,6 +85,15 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation(fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"))
     runtimeOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}"))
+
+    jarJar(group: 'net.createmod.ponder', name: "Ponder-Forge-${minecraft_version}", version: "[${ponder_version},2.0)") {
+        jarJar.pin(it, ponder_version)
+        transitive = false
+    }
+    jarJar(group: 'dev.engine-room.flywheel', name: "flywheel-forge-${minecraft_version}", version: "[${flywheel_version},2.0)") {
+        jarJar.pin(it, flywheel_version)
+        transitive = false
+    }
 
     compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:15.20.0.112"))
     compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:15.20.0.112"))
