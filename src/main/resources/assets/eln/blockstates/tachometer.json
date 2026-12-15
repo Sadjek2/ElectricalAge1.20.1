@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "eln:block/tachometer", "y": 90 },
+    "facing=east":  { "model": "eln:block/tachometer", "y": 180 },
+    "facing=south": { "model": "eln:block/tachometer", "y": 270 },
+    "facing=west":  { "model": "eln:block/tachometer" }
+  }
+}

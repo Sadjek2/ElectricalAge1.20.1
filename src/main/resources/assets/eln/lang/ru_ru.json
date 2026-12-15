@@ -332,5 +332,14 @@
   "message.eln.grid.no_los": "[ЛЭП] Нет прямой видимости между опорами.",
   "message.eln.grid.need_cable": "[ЛЭП] Требуется %s м ВВ-кабеля.",
   "message.eln.grid.connected": "[ЛЭП] Воздушная линия подключена (%s м).",
-  "message.eln.grid.disconnected": "[ЛЭП] Все воздушные линии отключены."
+  "message.eln.grid.disconnected": "[ЛЭП] Все воздушные линии отключены.",
+  "block.eln.joint_hub": "Горизонтальный узел вала",
+  "block.eln.vertical_hub": "Вертикальный узел вала",
+  "block.eln.flywheel": "Маховик",
+  "block.eln.electrical_motor": "Электродвигатель 200В",
+  "block.eln.tachometer": "Тахометр вала",
+  "block.eln.rolling_shaft_machine": "Механический прокатный станок",
+  "gui.eln.tachometer.min": "Мин. рад/с:",
+  "gui.eln.tachometer.max": "Макс. рад/с:",
+  "gui.eln.tachometer.apply": "Применить"
 }
