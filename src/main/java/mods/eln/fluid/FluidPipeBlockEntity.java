@@ -101,7 +101,8 @@ public class FluidPipeBlockEntity extends BlockEntity {
             if (neighborBe == null) {
                 continue;
             }
-            boolean isAutoOutputTank = neighborBe instanceof FluidTankBlockEntity tankBe && tankBe.isAutoOutput();
+            boolean isAutoOutputTank = neighborBe instanceof FluidTankBlockEntity tankBe
+                    && tankBe.isAutoOutput(dir.getOpposite());
             if (isAutoOutputTank && pipe.core.getBuffer().getAmountMb() < FluidPipeCore.PIPE_PUSH_TO_AUTO_TANK_MIN_MB) {
                 continue;
             }

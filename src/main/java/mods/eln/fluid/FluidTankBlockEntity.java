@@ -22,8 +22,9 @@ public class FluidTankBlockEntity extends BlockEntity {
     public static final int CAPACITY_MB = 16_000;
     private static final String TAG_TANK = "FluidTank";
     private static final String TAG_AUTO_OUTPUT = "AutoOutput";
+    private static final String TAG_AUTO_OUTPUT_MASK = "AutoOutputMask";
 
-    private boolean autoOutput = false;
+    private int autoOutputMask = 0;
 
     private final FluidTank tank = new FluidTank(CAPACITY_MB) {
         @Override
@@ -46,20 +47,28 @@ public class FluidTankBlockEntity extends BlockEntity {
     }
 
     public boolean isAutoOutput() {
-        return autoOutput;
+        return autoOutputMask != 0;
     }
 
-    public boolean toggleAutoOutput() {
-        this.autoOutput = !this.autoOutput;
+    public boolean isAutoOutput(Direction face) {
+        return face != null && (autoOutputMask & (1 << face.ordinal())) != 0;
+    }
+
+    public boolean toggleAutoOutput(Direction face) {
+        int bit = 1 << face.ordinal();
+        this.autoOutputMask ^= bit;
         setChanged();
-        return this.autoOutput;
+        return (this.autoOutputMask & bit) != 0;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, FluidTankBlockEntity tankBe) {
-        if (level.isClientSide() || !tankBe.autoOutput || tankBe.tank.getFluidAmount() <= 0) {
+        if (level.isClientSide() || tankBe.autoOutputMask == 0 || tankBe.tank.getFluidAmount() <= 0) {
             return;
         }
         for (Direction dir : Direction.values()) {
+            if (!tankBe.isAutoOutput(dir)) {
+                continue;
+            }
             if (tankBe.tank.getFluidAmount() <= 0) {
                 break;
             }
@@ -115,7 +124,7 @@ public class FluidTankBlockEntity extends BlockEntity {
         CompoundTag tankTag = new CompoundTag();
         tank.writeToNBT(tankTag);
         tag.put(TAG_TANK, tankTag);
-        tag.putBoolean(TAG_AUTO_OUTPUT, autoOutput);
+        tag.putInt(TAG_AUTO_OUTPUT_MASK, autoOutputMask);
     }
 
     @Override
@@ -124,6 +133,12 @@ public class FluidTankBlockEntity extends BlockEntity {
         if (tag.contains(TAG_TANK)) {
             tank.readFromNBT(tag.getCompound(TAG_TANK));
         }
-        this.autoOutput = tag.getBoolean(TAG_AUTO_OUTPUT);
+        if (tag.contains(TAG_AUTO_OUTPUT_MASK)) {
+            this.autoOutputMask = tag.getInt(TAG_AUTO_OUTPUT_MASK);
+        } else if (tag.getBoolean(TAG_AUTO_OUTPUT)) {
+            this.autoOutputMask = 0b111111;
+        } else {
+            this.autoOutputMask = 0;
+        }
     }
 }
