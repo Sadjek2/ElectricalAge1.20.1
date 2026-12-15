@@ -1,12 +1,12 @@
 {
   "variants": {
-    "facing=north,lit=false": { "model": "eln:block/heat_furnace", "y": 180 },
-    "facing=east,lit=false":  { "model": "eln:block/heat_furnace", "y": 270 },
-    "facing=south,lit=false": { "model": "eln:block/heat_furnace" },
-    "facing=west,lit=false":  { "model": "eln:block/heat_furnace", "y": 90 },
-    "facing=north,lit=true":  { "model": "eln:block/heat_furnace", "y": 180 },
-    "facing=east,lit=true":   { "model": "eln:block/heat_furnace", "y": 270 },
-    "facing=south,lit=true":  { "model": "eln:block/heat_furnace" },
-    "facing=west,lit=true":   { "model": "eln:block/heat_furnace", "y": 90 }
+    "facing=north,lit=false": { "model": "eln:block/heat_furnace", "y": 90 },
+    "facing=east,lit=false":  { "model": "eln:block/heat_furnace", "y": 180 },
+    "facing=south,lit=false": { "model": "eln:block/heat_furnace", "y": 270 },
+    "facing=west,lit=false":  { "model": "eln:block/heat_furnace" },
+    "facing=north,lit=true":  { "model": "eln:block/heat_furnace", "y": 90 },
+    "facing=east,lit=true":   { "model": "eln:block/heat_furnace", "y": 180 },
+    "facing=south,lit=true":  { "model": "eln:block/heat_furnace", "y": 270 },
+    "facing=west,lit=true":   { "model": "eln:block/heat_furnace" }
   }
 }
