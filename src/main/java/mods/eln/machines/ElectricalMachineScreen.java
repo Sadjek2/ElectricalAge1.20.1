@@ -49,7 +49,7 @@ public class ElectricalMachineScreen extends AbstractContainerScreen<ElectricalM
     private void drawLiveMechanism(GuiGraphics g, int x, int y, int w, int h,
                                    double progress, boolean working, long now) {
         MachineVariant variant = menu.getVariant();
-        String id = variant.getId();
+        String id = variant.name().toLowerCase(Locale.ROOT);
 
         if (id.startsWith("macerator")) {
             // Two counter-rotating crushing rollers
