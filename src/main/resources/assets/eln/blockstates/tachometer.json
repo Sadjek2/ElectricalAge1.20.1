@@ -1,8 +1,12 @@
 {
-  "variants": {
-    "facing=north": { "model": "eln:block/tachometer", "y": 90 },
-    "facing=east":  { "model": "eln:block/tachometer", "y": 180 },
-    "facing=south": { "model": "eln:block/tachometer", "y": 270 },
-    "facing=west":  { "model": "eln:block/tachometer" }
-  }
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "eln:block/tachometer", "y": 90 } },
+    { "when": { "facing": "east" },  "apply": { "model": "eln:block/tachometer", "y": 180 } },
+    { "when": { "facing": "south" }, "apply": { "model": "eln:block/tachometer", "y": 270 } },
+    { "when": { "facing": "west" },  "apply": { "model": "eln:block/tachometer" } },
+    { "when": { "north": "true" },   "apply": { "model": "eln:block/copper_cable_stub" } },
+    { "when": { "south": "true" },   "apply": { "model": "eln:block/copper_cable_stub", "y": 180 } },
+    { "when": { "east": "true" },    "apply": { "model": "eln:block/copper_cable_stub", "y": 90 } },
+    { "when": { "west": "true" },    "apply": { "model": "eln:block/copper_cable_stub", "y": 270 } }
+  ]
 }

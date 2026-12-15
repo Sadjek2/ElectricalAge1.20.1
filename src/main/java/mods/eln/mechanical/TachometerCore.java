@@ -15,7 +15,7 @@ import mods.eln.sim.mna.component.VoltageSource;
 public class TachometerCore {
     public static final double DEFAULT_SHAFT_MASS = 0.5;
     public static final double DEFAULT_MIN_RADS = 0.0;
-    public static final double DEFAULT_MAX_RADS = 2500.0;
+    public static final double DEFAULT_MAX_RADS = ShaftNetwork.ABSOLUTE_MAXIMUM_SHAFT_SPEED;
     public static final double SIGNAL_MAX_VOLTAGE = 5.0;
     public static final double SIGNAL_SERIES_RESISTANCE_OHM = 0.0125;
 
@@ -63,6 +63,9 @@ public class TachometerCore {
     }
 
     public double computeOutputVoltage(double rads) {
+        if (!Double.isFinite(rads)) {
+            return 0.0;
+        }
         double span = maxRads - minRads;
         if (span <= 1e-9) {
             return 0.0;

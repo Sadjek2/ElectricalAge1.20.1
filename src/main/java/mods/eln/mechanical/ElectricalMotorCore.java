@@ -172,7 +172,7 @@ public class ElectricalMotorCore {
     }
 
     private void stepShaft(double dtSeconds) {
-        if (shaft == null || dtSeconds <= 0.0) {
+        if (shaft == null || !Double.isFinite(dtSeconds) || dtSeconds <= 0.0) {
             return;
         }
         double p = powerSource.getPower();
@@ -238,6 +238,9 @@ public class ElectricalMotorCore {
     }
 
     public void setTemperatureC(double temperatureC) {
+        if (!Double.isFinite(temperatureC)) {
+            return;
+        }
         this.temperatureC = temperatureC;
         this.thermalLoad.temperatureCelsius = temperatureC - PhysicalConstant.ambientTemperatureCelsius;
     }
@@ -254,7 +257,7 @@ public class ElectricalMotorCore {
             SubSystem subSystem = wireLoad.getSubSystem();
             if (subSystem != null) {
                 SubSystem.Thevenin th = subSystem.getTh(wireLoad, powerSource);
-                if (!Double.isNaN(th.voltage)) {
+                if (Double.isFinite(th.voltage) && Double.isFinite(th.resistance)) {
                     thVoltage = th.voltage;
                     thResistance = th.resistance;
                 }

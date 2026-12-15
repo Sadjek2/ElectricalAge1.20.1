@@ -21,7 +21,7 @@ public final class FlywheelCore {
     }
 
     public FlywheelCore(double massScale) {
-        this.massScale = Math.max(0.1, massScale);
+        this.massScale = Double.isFinite(massScale) ? Math.max(0.1, massScale) : 1.0;
     }
 
     public double getShaftMass() {
@@ -44,7 +44,7 @@ public final class FlywheelCore {
      * Advances the fling check timer and returns {@code true} when a check should run.
      */
     public boolean tickTimer(double dtSeconds) {
-        if (dtSeconds <= 0.0) {
+        if (!Double.isFinite(dtSeconds) || dtSeconds <= 0.0) {
             return false;
         }
         timerSeconds += dtSeconds;
@@ -64,7 +64,7 @@ public final class FlywheelCore {
      * over {@code [0, ShaftNetwork.ABSOLUTE_MAX_RADS]}.
      */
     public double computeFlingMagnitude(double rads) {
-        if (rads < MIN_FLING_RADS) {
+        if (!Double.isFinite(rads) || rads < MIN_FLING_RADS) {
             return 0.0;
         }
         double normalized = rads / ShaftNetwork.ABSOLUTE_MAXIMUM_SHAFT_SPEED;
@@ -75,7 +75,7 @@ public final class FlywheelCore {
      * Computes integer contact damage from rotational speed, matching 1.7.10 {@code LinearFunction(5, 1, 250, 20)}.
      */
     public int computeFlingDamage(double rads) {
-        if (rads < MIN_FLING_RADS) {
+        if (!Double.isFinite(rads) || rads < MIN_FLING_RADS) {
             return 0;
         }
         double t = (rads - MIN_FLING_RADS) / (ShaftNetwork.ABSOLUTE_MAXIMUM_SHAFT_SPEED - MIN_FLING_RADS);

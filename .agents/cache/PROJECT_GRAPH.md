@@ -1,8 +1,8 @@
 # Project Dependency Graph
 
-- **Files indexed:** 15
-- **Internal dependency edges:** 19
-- **Entry points / Rules / Skills:** 7
+- **Files indexed:** 60
+- **Internal dependency edges:** 28
+- **Entry points / Rules / Skills:** 9
 
 ## Entry Points & Key Roots
 - `.agents/skills/codebase-graph/SKILL.md` (skill)
@@ -11,6 +11,8 @@
 - `.agents/skills/git-feature-changelog/scripts/check_release_ready.py` (entry-point)
 - `.agents/skills/project-onboarding/SKILL.md` (skill)
 - `AGENTS.md` (rule)
+- `reference/eln-1.7.10/AGENTS.md` (rule)
+- `reference/eln-1.7.10/script/extract_benchmark_stats.py` (entry-point)
 - `scripts/port_obj_model.py` (entry-point)
 
 ## Dependency Map (Mermaid)
@@ -28,8 +30,20 @@ flowchart LR
     N10["docs/ARCHITECTURE.md"]
     N11["docs/CODE_ANALYSIS.md"]
     N12["docs/PHYSICS_RULES.md"]
-    N13["docs/SIMULATION_API.md"]
-    N14["scripts/port_obj_model.py"]
+    N14["docs/SIMULATION_API.md"]
+    N16["reference/eln-1.7.10/CONTRIBUTING.md"]
+    N17["reference/eln-1.7.10/LICENSE.md"]
+    N18["reference/eln-1.7.10/README.md"]
+    N21["reference/eln-1.7.10/docs/credits.md"]
+    N33["reference/eln-1.7.10/docs/examples/README.md"]
+    N34["reference/eln-1.7.10/docs/examples/metric-prefixes.md"]
+    N35["reference/eln-1.7.10/docs/examples/parallel-branch-currents/README.md"]
+    N36["reference/eln-1.7.10/docs/examples/rc-charging/README.md"]
+    N37["reference/eln-1.7.10/docs/examples/rlc/README.md"]
+    N38["reference/eln-1.7.10/docs/examples/series-voltage-drops/README.md"]
+    N42["reference/eln2/LICENSE.md"]
+    N43["reference/eln2/README.md"]
+    N59["scripts/port_obj_model.py"]
     N0 --> N1
     N0 --> N2
     N0 --> N3
@@ -42,13 +56,22 @@ flowchart LR
     N1 --> N10
     N1 --> N11
     N1 --> N12
-    N1 --> N13
     N1 --> N14
+    N1 --> N59
     N3 --> N10
     N4 --> N5
     N7 --> N1
     N9 --> N1
     N9 --> N2
+    N18 --> N16
+    N18 --> N17
+    N18 --> N21
+    N33 --> N34
+    N33 --> N35
+    N33 --> N36
+    N33 --> N37
+    N33 --> N38
+    N43 --> N42
 ```
 
 ## Nodes & Chains
@@ -99,8 +122,114 @@ flowchart LR
 ### `docs/PHYSICS_RULES.md` (doc)
 - **Used by:** `CHANGELOG.md`
 
+### `docs/PORTING_STATUS.md` (doc)
+
 ### `docs/SIMULATION_API.md` (doc)
 - **Used by:** `CHANGELOG.md`
+
+### `reference/eln-1.7.10/AGENTS.md` (rule)
+
+### `reference/eln-1.7.10/CONTRIBUTING.md` (doc)
+- **Used by:** `reference/eln-1.7.10/README.md`
+
+### `reference/eln-1.7.10/LICENSE.md` (doc)
+- **Used by:** `reference/eln-1.7.10/README.md`
+
+### `reference/eln-1.7.10/README.md` (doc)
+- **Depends on:** `reference/eln-1.7.10/CONTRIBUTING.md`, `reference/eln-1.7.10/LICENSE.md`, `reference/eln-1.7.10/docs/credits.md`
+
+### `reference/eln-1.7.10/docs/biome-climate-schema.md` (doc)
+
+### `reference/eln-1.7.10/docs/changelog.md` (doc)
+
+### `reference/eln-1.7.10/docs/credits.md` (doc)
+- **Used by:** `reference/eln-1.7.10/README.md`
+
+### `reference/eln-1.7.10/docs/electrical-api-v1.md` (doc)
+
+### `reference/eln-1.7.10/docs/explosions.md` (doc)
+
+### `reference/eln-1.7.10/docs/id-mappings.md` (doc)
+
+### `reference/eln-1.7.10/docs/mna-double-double-benchmarks.md` (doc)
+
+### `reference/eln-1.7.10/docs/modrinth.md` (doc)
+
+### `reference/eln-1.7.10/docs/mqtt-signal-controller.md` (doc)
+
+### `reference/eln-1.7.10/docs/mqttmeter.md` (doc)
+
+### `reference/eln-1.7.10/docs/placement.md` (doc)
+
+### `reference/eln-1.7.10/docs/power-tier-audit.md` (doc)
+
+### `reference/eln-1.7.10/docs/signal-system-audit.md` (doc)
+
+### `reference/eln-1.7.10/docs/sim-metrics-mqtt.md` (doc)
+
+### `reference/eln-1.7.10/docs/examples/README.md` (doc)
+- **Depends on:** `reference/eln-1.7.10/docs/examples/metric-prefixes.md`, `reference/eln-1.7.10/docs/examples/parallel-branch-currents/README.md`, `reference/eln-1.7.10/docs/examples/rc-charging/README.md`, `reference/eln-1.7.10/docs/examples/rlc/README.md`, `reference/eln-1.7.10/docs/examples/series-voltage-drops/README.md`
+
+### `reference/eln-1.7.10/docs/examples/metric-prefixes.md` (doc)
+- **Used by:** `reference/eln-1.7.10/docs/examples/README.md`
+
+### `reference/eln-1.7.10/docs/examples/parallel-branch-currents/README.md` (doc)
+- **Used by:** `reference/eln-1.7.10/docs/examples/README.md`
+
+### `reference/eln-1.7.10/docs/examples/rc-charging/README.md` (doc)
+- **Used by:** `reference/eln-1.7.10/docs/examples/README.md`
+
+### `reference/eln-1.7.10/docs/examples/rlc/README.md` (doc)
+- **Used by:** `reference/eln-1.7.10/docs/examples/README.md`
+
+### `reference/eln-1.7.10/docs/examples/series-voltage-drops/README.md` (doc)
+- **Used by:** `reference/eln-1.7.10/docs/examples/README.md`
+
+### `reference/eln-1.7.10/script/blender_export.py` (python-module)
+- **External:** `bpy`, `os`
+
+### `reference/eln-1.7.10/script/extract_benchmark_stats.py` (entry-point)
+- **Symbols:** `def main`, `def build_summary`
+- **External:** `csv`, `os`, `pathlib`, `xml`
+
+### `reference/eln-1.7.10/script/desheet/sheetToSprites.py` (python-module)
+- **External:** `PIL`, `numpy`
+
+### `reference/eln2/LICENSE.md` (doc)
+- **Used by:** `reference/eln2/README.md`
+
+### `reference/eln2/README.md` (doc)
+- **Depends on:** `reference/eln2/LICENSE.md`
+
+### `reference/eln2/.github/CODE_OF_CONDUCT.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/datasets/guidelines.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/datasets/air_thermal_conductivity/src.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/datasets/lead_acid_12v/src.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/datasets/minecraft_temperature/src.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/datasets/rads/human/src.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/sounds/autoclave/src.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/sounds/blacksmithing/src.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/sounds/crusher/src.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/sounds/extruder/src.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/sounds/steam_release/src.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/textures/block/ore_overlay.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/textures/gui/container/src.md` (doc)
+
+### `reference/eln2/src/main/resources/assets/eln2/textures/item/raw_ore_overlay.md` (doc)
+
+### `reference/eln2/src/main/resources/data/eln2/fluid.md` (doc)
 
 ### `scripts/port_obj_model.py` (entry-point)
 - **Symbols:** `def to_snake_case`, `class ObjFace`, `class ObjData`, `def parse_obj`, `def rotate_y_around`, `def rotate_y_normal`, `def transform_point`, `def transform_normal`, `def convert_obj`, `def convert_mtl`, `def write_wrapper_json`, `def main`
