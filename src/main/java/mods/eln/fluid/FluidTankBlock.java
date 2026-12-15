@@ -59,11 +59,13 @@ public class FluidTankBlock extends BaseEntityBlock {
         }
         if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()
                 && level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) {
-            boolean enabled = be.toggleAutoOutput();
+            var face = hit.getDirection();
+            boolean enabled = be.toggleAutoOutput(face);
             level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.5f, enabled ? 1.1f : 0.8f);
             player.displayClientMessage(Component.literal(String.format(
                     Locale.ROOT,
-                    "Fluid Tank: Auto-Output %s",
+                    "Fluid Tank: Auto-Output [%s] %s",
+                    face.getName().toUpperCase(Locale.ROOT),
                     enabled ? "ON" : "OFF"
             )), true);
             return InteractionResult.CONSUME;
@@ -74,13 +76,15 @@ public class FluidTankBlock extends BaseEntityBlock {
         if (level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) {
             FluidStack stack = be.getTank().getFluid();
             String fluidName = stack.isEmpty() ? "empty" : stack.getDisplayName().getString();
+            var face = hit.getDirection();
             player.displayClientMessage(Component.literal(String.format(
                     Locale.ROOT,
-                    "Fluid Tank: %s (%d / %d mB) [Auto-Output: %s | Shift+RMB]",
+                    "Fluid Tank: %s (%d / %d mB) [%s Auto-Output: %s | Shift+RMB]",
                     fluidName,
                     stack.getAmount(),
                     be.getTank().getCapacity(),
-                    be.isAutoOutput() ? "ON" : "OFF"
+                    face.getName().toUpperCase(Locale.ROOT),
+                    be.isAutoOutput(face) ? "ON" : "OFF"
             )), true);
         }
         return InteractionResult.CONSUME;
