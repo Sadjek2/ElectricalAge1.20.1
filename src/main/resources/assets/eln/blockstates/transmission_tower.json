@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/transmission_tower",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "eln:block/transmission_tower",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "eln:block/transmission_tower",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "eln:block/transmission_tower"
+    }
+  }
+}

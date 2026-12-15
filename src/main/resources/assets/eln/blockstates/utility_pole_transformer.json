@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/utility_pole_transformer",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "eln:block/utility_pole_transformer",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "eln:block/utility_pole_transformer",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "eln:block/utility_pole_transformer"
+    }
+  }
+}
