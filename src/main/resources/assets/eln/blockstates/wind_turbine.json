@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "eln:block/wind_turbine", "y": 90 },
+    "facing=east":  { "model": "eln:block/wind_turbine", "y": 180 },
+    "facing=south": { "model": "eln:block/wind_turbine", "y": 270 },
+    "facing=west":  { "model": "eln:block/wind_turbine" }
+  }
+}

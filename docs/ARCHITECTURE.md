@@ -66,7 +66,7 @@ src/
 ```
 
 ### Фактически реализованные модульные пакеты (изолированные `*Registries`, подключаются одной строкой в `ElnMod.java`)
-`battery/`, `breaker/`, `cable/`, `capacitor/`, `cooling/`, `furnace/`, `fuse/`, `gridnode/` (высоковольтные опоры ЛЭП и воздушные линии), `machines/`, `mechanical/` (сеть валов, ручной вал, динамо), `ore/`, `redstoneio/`, `relaydiode/`, `sensors/` (электрические, тепловые и световые датчики 0–5В), `solar/`, `sound/` (43 звука, затухание, зацикленные звуки), `storagebattery/`, `thermal/` (каменный теплогенератор, медный тепловой кабель, тепловые турбины 50В/200В, теплообменник), `transformer/` (силовой трансформатор с GUI), `wiki/`; общий конфиг симуляции — `core/ElnConfig` (`config/eln-common.toml`, секция `simulation`).
+`battery/`, `breaker/`, `cable/`, `capacitor/`, `cooling/`, `furnace/`, `fuse/`, `gridnode/` (высоковольтные опоры ЛЭП и воздушные линии), `machines/`, `mechanical/` (сеть валов, ручной вал, динамо, муфта сцепления, ветрогенератор 200В, водяная турбина 50В), `ore/`, `redstoneio/`, `relaydiode/`, `sensors/` (электрические, тепловые и световые датчики 0–5В), `solar/`, `sound/` (43 звука, затухание, зацикленные звуки), `storagebattery/`, `thermal/` (каменный теплогенератор, медный тепловой кабель, тепловые турбины 50В/200В, теплообменник), `transformer/` (силовой трансформатор с GUI), `wiki/`; общий конфиг симуляции — `core/ElnConfig` (`config/eln-common.toml`, секция `simulation`).
 
 ---
 

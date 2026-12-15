@@ -315,15 +315,20 @@ public class ShaftNetwork {
                 componentNet.parts.add(current);
                 current.element().setShaft(current.side(), componentNet);
 
-                for (ShaftDirection side : current.element().getShaftConnectivity()) {
-                    ShaftPart internalPart = new ShaftPart(current.element(), side);
-                    unseen.remove(internalPart);
-                    if (seen.add(internalPart)) {
-                        bfsOrder.add(internalPart);
+                if (current.element().isInternalShaftCoupled()) {
+                    for (ShaftDirection side : current.element().getShaftConnectivity()) {
+                        ShaftPart internalPart = new ShaftPart(current.element(), side);
+                        unseen.remove(internalPart);
+                        if (seen.add(internalPart)) {
+                            bfsOrder.add(internalPart);
+                        }
                     }
                 }
 
                 for (ShaftNeighbour neighbour : getNeighbours(current.element())) {
+                    if (neighbour.side() != current.side()) {
+                        continue;
+                    }
                     ShaftPart otherPart = neighbour.otherPart();
                     unseen.remove(otherPart);
                     if (!otherPart.element().isShaftElementDestructing() && seen.add(otherPart)) {

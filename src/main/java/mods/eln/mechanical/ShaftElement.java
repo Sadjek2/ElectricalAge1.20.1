@@ -45,6 +45,14 @@ public interface ShaftElement {
     }
 
     /**
+     * @return {@code true} if all ports of this element share one internal shaft network,
+     *         or {@code false} for decoupling elements like {@link ClutchBlockEntity}.
+     */
+    default boolean isInternalShaftCoupled() {
+        return true;
+    }
+
+    /**
      * Optional notification that the network's angular velocity changed significantly.
      */
     default void needPublish() {

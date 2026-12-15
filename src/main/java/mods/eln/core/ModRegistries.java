@@ -261,7 +261,10 @@ public final class ModRegistries {
                         output.accept(mods.eln.solar.SolarRegistries.SOLAR_PANEL_2X3_ROTATING_ITEM.get());
                         output.accept(mods.eln.mechanical.MechanicalRegistries.SIMPLE_SHAFT_ITEM.get());
                         output.accept(mods.eln.mechanical.MechanicalRegistries.CRANKABLE_SHAFT_ITEM.get());
+                        output.accept(mods.eln.mechanical.MechanicalRegistries.CLUTCH_ITEM.get());
                         output.accept(mods.eln.mechanical.MechanicalRegistries.MECHANICAL_GENERATOR_ITEM.get());
+                        output.accept(mods.eln.mechanical.MechanicalRegistries.WIND_TURBINE_ITEM.get());
+                        output.accept(mods.eln.mechanical.MechanicalRegistries.WATER_TURBINE_ITEM.get());
                         for (mods.eln.gridnode.GridPoleVariant variant : mods.eln.gridnode.GridPoleVariant.values()) {
                             var item = mods.eln.gridnode.GridRegistries.POLE_ITEMS.get(variant);
                             if (item != null) {
