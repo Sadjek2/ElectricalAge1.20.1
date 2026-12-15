@@ -200,4 +200,32 @@ class TurbineAndExchangerTest {
         assertFalse(sim.isRegistered(exchanger.getElectricalControlLoad()));
         assertDoesNotThrow(sim::step);
     }
+
+    @Test
+    void defaultPairsConvertColdWaterToHotWaterAndBack() {
+        Simulator sim = newProductionSimulator();
+        ThermalHeatExchangerCore exchanger = new ThermalHeatExchangerCore();
+        exchanger.attachToSimulator(sim);
+
+        assertEquals(200, exchanger.fillInput(ThermalHeatExchangerCore.FLUID_COLD_WATER, 200, false));
+        for (int i = 0; i < 12; i++) {
+            exchanger.setTemperatureRelC(120.0);
+            sim.step();
+        }
+        assertEquals(0, exchanger.getInputMb());
+        assertEquals(ThermalHeatExchangerCore.FLUID_HOT_WATER, exchanger.getOutputFluidId());
+        assertEquals(200, exchanger.getOutputMb());
+        assertEquals(200, exchanger.drainOutput(200, false));
+
+        assertEquals(100, exchanger.fillInput(ThermalHeatExchangerCore.FLUID_HOT_WATER, 100, false));
+        for (int i = 0; i < 6; i++) {
+            exchanger.setTemperatureRelC(0.0);
+            sim.step();
+        }
+        assertEquals(0, exchanger.getInputMb());
+        assertEquals(ThermalHeatExchangerCore.FLUID_COLD_WATER, exchanger.getOutputFluidId());
+        assertEquals(100, exchanger.getOutputMb());
+
+        exchanger.detachFromSimulator(sim);
+    }
 }
