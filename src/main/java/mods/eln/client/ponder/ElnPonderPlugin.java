@@ -20,8 +20,6 @@ import java.util.List;
  * Create Ponder integration plugin registering interactive 3D guides for ElectricalAge.
  */
 public final class ElnPonderPlugin implements PonderPlugin {
-    private static final ResourceLocation BASE_SCHEMATIC = new ResourceLocation(ElnMod.MOD_ID, "base_7x7");
-
     public static void register() {
         PonderIndex.addPlugin(new ElnPonderPlugin());
     }
@@ -40,26 +38,26 @@ public final class ElnPonderPlugin implements PonderPlugin {
                         ThermalRegistries.THERMAL_HEAT_EXCHANGER_ITEM.getId(),
                         ThermalRegistries.THERMAL_CABLE_ITEM.getId()
                 )
-                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::thermalPowerChain);
+                .addStoryBoard(new ResourceLocation(ElnMod.MOD_ID, "thermal_power_chain"), ElnPonderScenes::thermalPowerChain);
 
         helper.forComponents(
                         FluidRegistries.FLUID_TANK_ITEM.getId(),
                         FluidRegistries.FLUID_PIPE_ITEM.getId()
                 )
-                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::fluidClosedLoop);
+                .addStoryBoard(new ResourceLocation(ElnMod.MOD_ID, "fluid_closed_loop"), ElnPonderScenes::fluidClosedLoop);
 
         helper.forComponents(
                         ModRegistries.FUEL_GENERATOR_50V_ITEM.getId(),
                         ModRegistries.FUEL_GENERATOR_200V_ITEM.getId()
                 )
-                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::fuelGeneratorGuide);
+                .addStoryBoard(new ResourceLocation(ElnMod.MOD_ID, "fuel_generator_guide"), ElnPonderScenes::fuelGeneratorGuide);
 
         List<ResourceLocation> lightingIds = new ArrayList<>();
         lightingIds.add(LightingRegistries.LAMP_SUPPLY_ITEM.getId());
         LightingRegistries.SOCKET_ITEMS.values().forEach(r -> lightingIds.add(r.getId()));
         LightingRegistries.BULB_ITEMS.values().forEach(r -> lightingIds.add(r.getId()));
         helper.forComponents(lightingIds)
-                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::lightingWirelessGuide);
+                .addStoryBoard(new ResourceLocation(ElnMod.MOD_ID, "lighting_wireless_guide"), ElnPonderScenes::lightingWirelessGuide);
 
         helper.forComponents(
                         GridRegistries.POLE_ITEMS.get(GridPoleVariant.UTILITY_POLE).getId(),
@@ -67,7 +65,7 @@ public final class ElnPonderPlugin implements PonderPlugin {
                         GridRegistries.POLE_ITEMS.get(GridPoleVariant.DIRECT_UTILITY_POLE).getId(),
                         GridRegistries.POLE_ITEMS.get(GridPoleVariant.TRANSMISSION_TOWER).getId()
                 )
-                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::gridPoleGuide);
+                .addStoryBoard(new ResourceLocation(ElnMod.MOD_ID, "grid_pole_guide"), ElnPonderScenes::gridPoleGuide);
 
         helper.forComponents(
                         MechanicalRegistries.SIMPLE_SHAFT_ITEM.getId(),
@@ -79,6 +77,6 @@ public final class ElnPonderPlugin implements PonderPlugin {
                         MechanicalRegistries.WIND_TURBINE_ITEM.getId(),
                         MechanicalRegistries.WATER_TURBINE_ITEM.getId()
                 )
-                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::mechanicalShaftGuide);
+                .addStoryBoard(new ResourceLocation(ElnMod.MOD_ID, "mechanical_shaft_guide"), ElnPonderScenes::mechanicalShaftGuide);
     }
 }
