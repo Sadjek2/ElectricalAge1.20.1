@@ -36,6 +36,8 @@ public final class FluidRegistries {
     private static final ResourceLocation HOT_FLOW = new ResourceLocation(ElnMod.MOD_ID, "block/fluids/hot_water_flow");
     private static final ResourceLocation COLD_STILL = new ResourceLocation(ElnMod.MOD_ID, "block/fluids/cold_water_still");
     private static final ResourceLocation COLD_FLOW = new ResourceLocation(ElnMod.MOD_ID, "block/fluids/cold_water_flow");
+    private static final ResourceLocation WATER_GRAY_STILL = new ResourceLocation("minecraft", "block/water_still");
+    private static final ResourceLocation WATER_GRAY_FLOW = new ResourceLocation("minecraft", "block/water_flow");
 
     public static final DeferredRegister<FluidType> FLUID_TYPES =
             DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, ElnMod.MOD_ID);
@@ -54,11 +56,11 @@ public final class FluidRegistries {
     public static final RegistryObject<FluidType> COLD_WATER_TYPE = registerFluidType(
             "cold_water", 288, 1000, 1000, COLD_STILL, COLD_FLOW, 0xFFFFFFFF);
     public static final RegistryObject<FluidType> GASOLINE_TYPE = registerFluidType(
-            "gasoline", 293, 745, 600, COLD_STILL, COLD_FLOW, 0xFFE8C85A);
+            "gasoline", 293, 745, 600, WATER_GRAY_STILL, WATER_GRAY_FLOW, 0xFFE8C85A);
     public static final RegistryObject<FluidType> DIESEL_TYPE = registerFluidType(
-            "diesel", 293, 830, 1200, COLD_STILL, COLD_FLOW, 0xFFC88A32);
+            "diesel", 293, 830, 1200, WATER_GRAY_STILL, WATER_GRAY_FLOW, 0xFF9E6B2B);
     public static final RegistryObject<FluidType> STEAM_TYPE = registerFluidType(
-            "steam", 373, -500, 200, HOT_STILL, HOT_FLOW, 0xFFDCDCDC);
+            "steam", 373, -500, 200, WATER_GRAY_STILL, WATER_GRAY_FLOW, 0xFFE8E8E8);
 
     // --- Fluids (Still + Flowing) ---
     public static final RegistryObject<FlowingFluid> HOT_WATER = FLUIDS.register(
