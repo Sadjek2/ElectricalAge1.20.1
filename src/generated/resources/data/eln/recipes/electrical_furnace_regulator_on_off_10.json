@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:repeater"
+    }
+  },
+  "pattern": [
+    " C ",
+    "IRI"
+  ],
+  "result": {
+    "item": "eln:electrical_furnace_regulator_on_off_10"
+  },
+  "show_notification": true
+}

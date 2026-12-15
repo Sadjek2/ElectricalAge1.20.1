@@ -6,6 +6,7 @@
     "eln:tungsten_ore",
     "eln:deepslate_tungsten_ore",
     "eln:cinnabar_ore",
-    "eln:deepslate_cinnabar_ore"
+    "eln:deepslate_cinnabar_ore",
+    "#eln:machines"
   ]
 }

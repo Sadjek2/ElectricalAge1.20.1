@@ -4,6 +4,7 @@ import mods.eln.cable.CableRegistries;
 import mods.eln.cooling.CoolingRegistries;
 import mods.eln.core.ModRegistries;
 import mods.eln.fluid.FluidRegistries;
+import mods.eln.furnace.FurnaceRegistries;
 import mods.eln.fuse.FuseRegistries;
 import mods.eln.gridnode.GridPoleVariant;
 import mods.eln.gridnode.GridRegistries;
@@ -13,6 +14,7 @@ import mods.eln.lighting.LampSocketVariant;
 import mods.eln.lighting.LightingRegistries;
 import mods.eln.logic.LogicGateType;
 import mods.eln.logic.LogicRegistries;
+import mods.eln.machines.MachineRegistries;
 import mods.eln.mechanical.MechanicalRegistries;
 import mods.eln.mqtt.MqttRegistries;
 import mods.eln.ore.OreRegistries;
@@ -577,6 +579,101 @@ public class ElnRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('C', cable)
                 .define('R', Items.REDSTONE)
                 .define('Q', Items.QUARTZ)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        // --- Core Tools, Generators & Upgrades ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModRegistries.MULTIMETER.get())
+                .pattern(" C ")
+                .pattern("RGR")
+                .pattern(" I ")
+                .define('C', cable)
+                .define('R', Items.REDSTONE)
+                .define('G', Items.GLASS_PANE)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModRegistries.DC_GENERATOR_ITEM.get())
+                .pattern(" I ")
+                .pattern("CRC")
+                .pattern(" I ")
+                .define('I', Items.IRON_INGOT)
+                .define('C', cable)
+                .define('R', Items.REDSTONE_BLOCK)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModRegistries.FUEL_GENERATOR_50V_ITEM.get())
+                .pattern("IPI")
+                .pattern("CFC")
+                .pattern("IHI")
+                .define('I', Items.IRON_INGOT)
+                .define('P', Items.PISTON)
+                .define('C', cable)
+                .define('F', Items.FURNACE)
+                .define('H', Items.COPPER_INGOT)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModRegistries.FUEL_GENERATOR_200V_ITEM.get())
+                .pattern("IPI")
+                .pattern("HGH")
+                .pattern("ICI")
+                .define('I', Items.IRON_INGOT)
+                .define('P', Items.PISTON)
+                .define('H', hv200)
+                .define('G', ModRegistries.FUEL_GENERATOR_50V_ITEM.get())
+                .define('C', Items.COPPER_BLOCK)
+                .unlockedBy("has_fuel_gen", has(ModRegistries.FUEL_GENERATOR_50V_ITEM.get()))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MachineRegistries.MACHINE_BOOSTER.get())
+                .pattern(" G ")
+                .pattern("RCR")
+                .pattern("IQI")
+                .define('G', Items.GOLD_INGOT)
+                .define('R', Items.REDSTONE)
+                .define('C', hv200)
+                .define('I', Items.IRON_INGOT)
+                .define('Q', Items.QUARTZ)
+                .unlockedBy("has_hv200", has(hv200))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, FurnaceRegistries.THERMAL_INSULATION_ITEM.get())
+                .pattern("WWW")
+                .pattern("CCC")
+                .pattern("WWW")
+                .define('W', ItemTags.WOOL)
+                .define('C', Items.CLAY_BALL)
+                .unlockedBy("has_clay", has(Items.CLAY_BALL))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, FurnaceRegistries.REGULATOR_ON_OFF_1_ITEM.get())
+                .pattern(" C ")
+                .pattern("IRI")
+                .define('C', cable)
+                .define('I', Items.IRON_INGOT)
+                .define('R', Items.REDSTONE_TORCH)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, FurnaceRegistries.REGULATOR_ON_OFF_10_ITEM.get())
+                .pattern(" C ")
+                .pattern("IRI")
+                .define('C', cable)
+                .define('I', Items.IRON_INGOT)
+                .define('R', Items.REPEATER)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, FurnaceRegistries.REGULATOR_ANALOG_ITEM.get())
+                .pattern("QCQ")
+                .pattern("IRI")
+                .define('Q', Items.QUARTZ)
+                .define('C', cable)
+                .define('I', Items.IRON_INGOT)
+                .define('R', Items.COMPARATOR)
                 .unlockedBy("has_cable", has(cable))
                 .save(writer);
     }
