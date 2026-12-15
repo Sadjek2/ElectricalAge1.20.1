@@ -1,0 +1,108 @@
+package mods.eln.mechanical;
+
+import mods.eln.blocks.IElnConnectable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Locale;
+
+/**
+ * Water Turbine block ({@code 50V / 30W}, {@code transparentnode/waterturbine} in 1.7.10).
+ * <p>
+ * The water wheel extends 1 block forward ({@code FACING}) and 1 block down ({@code below()}),
+ * generating LV electrical power from flowing water. Electrical output is exposed on
+ * {@code FACING} and {@code FACING.getOpposite()}.
+ */
+public class WaterTurbineBlock extends BaseEntityBlock implements IElnConnectable {
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+
+    public WaterTurbineBlock(Properties properties) {
+        super(properties);
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
+    public boolean canConnectOnFace(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        Direction facing = state.getValue(FACING);
+        return direction == facing || direction == facing.getOpposite();
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            BlockHitResult hit
+    ) {
+        if (hand != InteractionHand.MAIN_HAND) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof WaterTurbineBlockEntity be) {
+            WaterTurbineCore core = be.getCore();
+            String flowState = core.getLastWaterFactor() > 0.0
+                    ? String.format(Locale.ROOT, "Flow x%.2f", core.getLastWaterFactor())
+                    : (core.getLastWaterFactor() == 0.0 ? "Still Water" : "No Water");
+            player.displayClientMessage(Component.literal(String.format(
+                    Locale.ROOT,
+                    "[Water Turbine] %s | U: %.1fV | P: %.1fW",
+                    flowState,
+                    core.getOutputVoltageV(),
+                    core.getActualPowerW()
+            )), true);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new WaterTurbineBlockEntity(pos, state);
+    }
+}

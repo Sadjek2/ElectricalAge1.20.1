@@ -310,5 +310,8 @@
   "gui.eln.sensor.temperature": "Темп.",
   "gui.eln.sensor.low": "0% Мин:",
   "gui.eln.sensor.high": "100% Макс:",
-  "gui.eln.sensor.apply": "Прим."
+  "gui.eln.sensor.apply": "Прим.",
+  "block.eln.clutch": "Механическая муфта",
+  "block.eln.wind_turbine": "Ветрогенератор (200В)",
+  "block.eln.water_turbine": "Водяная турбина (50В)"
 }

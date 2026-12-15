@@ -310,5 +310,8 @@
   "gui.eln.sensor.temperature": "Temp",
   "gui.eln.sensor.low": "0% Low:",
   "gui.eln.sensor.high": "100% Hi:",
-  "gui.eln.sensor.apply": "Apply"
+  "gui.eln.sensor.apply": "Apply",
+  "block.eln.clutch": "Mechanical Clutch",
+  "block.eln.wind_turbine": "Wind Turbine (200V)",
+  "block.eln.water_turbine": "Water Turbine (50V)"
 }

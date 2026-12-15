@@ -93,6 +93,66 @@ public final class MechanicalRegistries {
                     ).build(null)
             );
 
+    public static final RegistryObject<Block> CLUTCH_BLOCK = BLOCKS.register(
+            "clutch",
+            () -> new ClutchBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(2.5f, 4.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> CLUTCH_ITEM = ITEMS.register(
+            "clutch",
+            () -> new BlockItem(CLUTCH_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<ClutchBlockEntity>> CLUTCH_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register(
+                    "clutch",
+                    () -> BlockEntityType.Builder.of(ClutchBlockEntity::new, CLUTCH_BLOCK.get()).build(null)
+            );
+
+    public static final RegistryObject<Block> WIND_TURBINE_BLOCK = BLOCKS.register(
+            "wind_turbine",
+            () -> new WindTurbineBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5f, 5.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> WIND_TURBINE_ITEM = ITEMS.register(
+            "wind_turbine",
+            () -> new BlockItem(WIND_TURBINE_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<WindTurbineBlockEntity>> WIND_TURBINE_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register(
+                    "wind_turbine",
+                    () -> BlockEntityType.Builder.of(WindTurbineBlockEntity::new, WIND_TURBINE_BLOCK.get()).build(null)
+            );
+
+    public static final RegistryObject<Block> WATER_TURBINE_BLOCK = BLOCKS.register(
+            "water_turbine",
+            () -> new WaterTurbineBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(3.0f, 4.0f)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> WATER_TURBINE_ITEM = ITEMS.register(
+            "water_turbine",
+            () -> new BlockItem(WATER_TURBINE_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<WaterTurbineBlockEntity>> WATER_TURBINE_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register(
+                    "water_turbine",
+                    () -> BlockEntityType.Builder.of(WaterTurbineBlockEntity::new, WATER_TURBINE_BLOCK.get()).build(null)
+            );
+
     private MechanicalRegistries() {
     }
 
