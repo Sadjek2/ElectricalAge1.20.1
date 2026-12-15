@@ -37,8 +37,8 @@ public class ElnBlockTagsProvider extends BlockTagsProvider {
                 OreRegistries.DEEPSLATE_LEAD_ORE.get(),
                 OreRegistries.TUNGSTEN_ORE.get(),
                 OreRegistries.DEEPSLATE_TUNGSTEN_ORE.get(),
-                OreRegistries.TITANIUM_ORE.get(),
                 OreRegistries.CINNABAR_ORE.get(),
+                OreRegistries.DEEPSLATE_CINNABAR_ORE.get(),
                 FluidRegistries.FLUID_TANK_BLOCK.get(),
                 FluidRegistries.FLUID_PIPE_BLOCK.get(),
                 MechanicalRegistries.SIMPLE_SHAFT_BLOCK.get(),
@@ -57,13 +57,13 @@ public class ElnBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_STONE_TOOL).add(
                 OreRegistries.LEAD_ORE.get(),
                 OreRegistries.DEEPSLATE_LEAD_ORE.get(),
-                OreRegistries.CINNABAR_ORE.get()
+                OreRegistries.CINNABAR_ORE.get(),
+                OreRegistries.DEEPSLATE_CINNABAR_ORE.get()
         );
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(
                 OreRegistries.TUNGSTEN_ORE.get(),
-                OreRegistries.DEEPSLATE_TUNGSTEN_ORE.get(),
-                OreRegistries.TITANIUM_ORE.get()
+                OreRegistries.DEEPSLATE_TUNGSTEN_ORE.get()
         );
     }
 }

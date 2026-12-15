@@ -1,0 +1,4 @@
+// 1.20.1	2026-12-15T21:29:43.940061	Tags for minecraft:block mod id eln
+da1a2e6b485b1a688a54c6625ea1c27b3666399a data/minecraft/tags/blocks/mineable/pickaxe.json
+dde0c5fc3c384568b6a65f42d6bede73ea3428d7 data/minecraft/tags/blocks/needs_iron_tool.json
+5add10e186d787a733d22a618ec64dedf4ce0d91 data/minecraft/tags/blocks/needs_stone_tool.json
