@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "S": {
+      "item": "eln:simple_shaft"
+    }
+  },
+  "pattern": [
+    " C ",
+    "SIS"
+  ],
+  "result": {
+    "item": "eln:clutch"
+  },
+  "show_notification": true
+}

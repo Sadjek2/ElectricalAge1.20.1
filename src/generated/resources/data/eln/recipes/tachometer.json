@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "S": {
+      "item": "eln:simple_shaft"
+    }
+  },
+  "pattern": [
+    " G ",
+    "CSC"
+  ],
+  "result": {
+    "item": "eln:tachometer"
+  },
+  "show_notification": true
+}

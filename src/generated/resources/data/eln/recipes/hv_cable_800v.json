@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "eln:hv_cable_200v"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "CCC"
+  ],
+  "result": {
+    "count": 6,
+    "item": "eln:hv_cable_800v"
+  },
+  "show_notification": true
+}

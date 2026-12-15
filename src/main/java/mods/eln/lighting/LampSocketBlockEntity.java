@@ -1,5 +1,7 @@
 package mods.eln.lighting;
 
+import mods.eln.cable.CableRegistries;
+import mods.eln.core.ModRegistries;
 import mods.eln.node.IElnElectricalNode;
 import mods.eln.node.WorldCircuitManager;
 import mods.eln.sim.ElectricalLoad;
@@ -32,6 +34,10 @@ import org.jetbrains.annotations.Nullable;
  * {@link LampSupplyBlockEntity} power, light emission, bulb aging, and farming crop boost.
  */
 public class LampSocketBlockEntity extends BlockEntity implements IElnElectricalNode, MenuProvider, IDestructible {
+    public static final int SLOT_BULB = 0;
+    public static final int SLOT_CABLE = 1;
+    public static final int INVENTORY_SIZE = 2;
+
     private static final String TAG_BULB_INV = "ElnBulbInv";
     private static final String TAG_WIRELESS = "ElnWirelessSupply";
     private static final String TAG_CHANNEL = "ElnSupplyChannel";
@@ -60,6 +66,7 @@ public class LampSocketBlockEntity extends BlockEntity implements IElnElectrical
                     case 1 -> core.isPoweredByLampSupply() ? 1 : 0;
                     case 2 -> (int) Math.round(getEffectiveVoltage() * 10.0);
                     case 3 -> (int) Math.round(getBulbLifePercent() * 10.0);
+                    case 4 -> hasCable() ? 1 : 0;
                     default -> 0;
                 };
             }
@@ -75,11 +82,27 @@ public class LampSocketBlockEntity extends BlockEntity implements IElnElectrical
         };
     }
 
+    public static boolean isValidCable(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        return stack.is(ModRegistries.COPPER_CABLE_ITEM.get())
+                || stack.is(CableRegistries.HV_CABLE_200V_ITEM.get())
+                || stack.is(CableRegistries.HV_CABLE_800V_ITEM.get())
+                || stack.is(CableRegistries.HV_CABLE_3200V_ITEM.get());
+    }
+
     public static ItemStackHandler createBulbInventory(LampSocketVariant variant, @Nullable Runnable onChanged) {
-        return new ItemStackHandler(1) {
+        return new ItemStackHandler(INVENTORY_SIZE) {
             @Override
             public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-                return stack.getItem() instanceof LampBulbItem bulb && variant.accepts(bulb.getSpec());
+                if (slot == SLOT_BULB) {
+                    return stack.getItem() instanceof LampBulbItem bulb && variant.accepts(bulb.getSpec());
+                }
+                if (slot == SLOT_CABLE) {
+                    return isValidCable(stack);
+                }
+                return false;
             }
 
             @Override
@@ -129,11 +152,17 @@ public class LampSocketBlockEntity extends BlockEntity implements IElnElectrical
         return 0.0;
     }
 
+    public boolean hasCable() {
+        return isValidCable(bulbInventory.getStackInSlot(SLOT_CABLE));
+    }
+
     public void dropInventory(Level level, BlockPos pos) {
-        ItemStack stack = bulbInventory.getStackInSlot(0);
-        if (!stack.isEmpty()) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
-            bulbInventory.setStackInSlot(0, ItemStack.EMPTY);
+        for (int i = 0; i < bulbInventory.getSlots(); i++) {
+            ItemStack stack = bulbInventory.getStackInSlot(i);
+            if (!stack.isEmpty()) {
+                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
+                bulbInventory.setStackInSlot(i, ItemStack.EMPTY);
+            }
         }
     }
 
@@ -208,13 +237,14 @@ public class LampSocketBlockEntity extends BlockEntity implements IElnElectrical
         if (level == null || level.isClientSide()) {
             return;
         }
-        ItemStack stack = bulbInventory.getStackInSlot(0);
+        ItemStack stack = bulbInventory.getStackInSlot(SLOT_BULB);
         LampBulbItem bulbItem = stack.getItem() instanceof LampBulbItem b ? b : null;
         LampBulbSpec spec = bulbItem != null ? bulbItem.getSpec() : null;
         double lifeHours = bulbItem != null ? bulbItem.getLifeHours(stack) : 0.0;
+        boolean hasCable = hasCable();
 
         double wirelessVoltage = 0.0;
-        if (spec != null && core.isPoweredByLampSupply()) {
+        if (spec != null && hasCable && core.isPoweredByLampSupply()) {
             LampSupplyBlockEntity supply = LampSupplyBlockEntity.findActiveSupply(level, core.getChannelName());
             if (supply != null) {
                 supply.getCore().addLoadResistance(spec.getResistance());
@@ -224,13 +254,14 @@ public class LampSocketBlockEntity extends BlockEntity implements IElnElectrical
 
         LampSocketCore.TickResult res = core.step(
                 spec,
+                hasCable,
                 lifeHours,
                 wirelessVoltage,
                 dtSeconds,
                 level.random.nextDouble()
         );
 
-        if (bulbItem != null) {
+        if (bulbItem != null && hasCable) {
             if (res.burnedOut()) {
                 bulbInventory.setStackInSlot(0, ItemStack.EMPTY);
                 setChanged();
@@ -315,6 +346,11 @@ public class LampSocketBlockEntity extends BlockEntity implements IElnElectrical
         super.load(tag);
         if (tag.contains(TAG_BULB_INV)) {
             bulbInventory.deserializeNBT(tag.getCompound(TAG_BULB_INV));
+            if (bulbInventory.getSlots() < INVENTORY_SIZE) {
+                ItemStack existingBulb = bulbInventory.getSlots() > 0 ? bulbInventory.getStackInSlot(0) : ItemStack.EMPTY;
+                bulbInventory.setSize(INVENTORY_SIZE);
+                bulbInventory.setStackInSlot(SLOT_BULB, existingBulb);
+            }
         }
         core.setPoweredByLampSupply(tag.getBoolean(TAG_WIRELESS));
         if (tag.contains(TAG_CHANNEL)) {

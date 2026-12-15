@@ -3,13 +3,15 @@ package mods.eln.client.ponder;
 import mods.eln.ElnMod;
 import mods.eln.core.ModRegistries;
 import mods.eln.fluid.FluidRegistries;
+import mods.eln.gridnode.GridPoleVariant;
+import mods.eln.gridnode.GridRegistries;
 import mods.eln.lighting.LightingRegistries;
+import mods.eln.mechanical.MechanicalRegistries;
 import mods.eln.thermal.ThermalRegistries;
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,5 +60,25 @@ public final class ElnPonderPlugin implements PonderPlugin {
         LightingRegistries.BULB_ITEMS.values().forEach(r -> lightingIds.add(r.getId()));
         helper.forComponents(lightingIds)
                 .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::lightingWirelessGuide);
+
+        helper.forComponents(
+                        GridRegistries.POLE_ITEMS.get(GridPoleVariant.UTILITY_POLE).getId(),
+                        GridRegistries.POLE_ITEMS.get(GridPoleVariant.UTILITY_POLE_TRANSFORMER).getId(),
+                        GridRegistries.POLE_ITEMS.get(GridPoleVariant.DIRECT_UTILITY_POLE).getId(),
+                        GridRegistries.POLE_ITEMS.get(GridPoleVariant.TRANSMISSION_TOWER).getId()
+                )
+                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::gridPoleGuide);
+
+        helper.forComponents(
+                        MechanicalRegistries.SIMPLE_SHAFT_ITEM.getId(),
+                        MechanicalRegistries.CRANKABLE_SHAFT_ITEM.getId(),
+                        MechanicalRegistries.MECHANICAL_GENERATOR_ITEM.getId(),
+                        MechanicalRegistries.CLUTCH_ITEM.getId(),
+                        MechanicalRegistries.FLYWHEEL_ITEM.getId(),
+                        MechanicalRegistries.ELECTRICAL_MOTOR_ITEM.getId(),
+                        MechanicalRegistries.WIND_TURBINE_ITEM.getId(),
+                        MechanicalRegistries.WATER_TURBINE_ITEM.getId()
+                )
+                .addStoryBoard(BASE_SCHEMATIC, ElnPonderScenes::mechanicalShaftGuide);
     }
 }

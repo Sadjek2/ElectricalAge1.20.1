@@ -74,7 +74,8 @@ public class LampSocketScreen extends AbstractContainerScreen<LampSocketMenu> {
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
         ElnGuiWidgets.drawPlayerInventorySlots(g, leftPos, topPos);
-        ElnGuiWidgets.drawSlot(g, leftPos + 26, topPos + 35);
+        ElnGuiWidgets.drawSlot(g, leftPos + LampSocketMenu.BULB_SLOT_X, topPos + LampSocketMenu.BULB_SLOT_Y);
+        ElnGuiWidgets.drawSlot(g, leftPos + LampSocketMenu.CABLE_SLOT_X, topPos + LampSocketMenu.CABLE_SLOT_Y);
     }
 
     @Override
@@ -82,9 +83,15 @@ public class LampSocketScreen extends AbstractContainerScreen<LampSocketMenu> {
         g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
         g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
 
+        g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.slot_bulb"), 6, 24, 0x555555, false);
+        g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.slot_cable"), 6, 48, 0x555555, false);
+
         String info = String.format(Locale.ROOT, "%.1f V | L:%d | %.0f%%",
                 menu.getVoltage(), menu.getLightLevel(), menu.getBulbLifePercent());
-        g.drawString(this.font, info, 54, 60, 0x202020, false);
+        g.drawString(this.font, info, 54, 58, 0x202020, false);
+        if (!menu.hasCable()) {
+            g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.no_cable"), 54, 68, 0xA03030, false);
+        }
     }
 
     @Override
@@ -92,5 +99,12 @@ public class LampSocketScreen extends AbstractContainerScreen<LampSocketMenu> {
         renderBackground(g);
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
+        if (this.hoveredSlot != null && !this.hoveredSlot.hasItem()) {
+            if (this.hoveredSlot.index == LampSocketBlockEntity.SLOT_BULB) {
+                g.renderTooltip(this.font, Component.translatable("gui.eln.lamp_socket.tooltip_bulb"), mouseX, mouseY);
+            } else if (this.hoveredSlot.index == LampSocketBlockEntity.SLOT_CABLE) {
+                g.renderTooltip(this.font, Component.translatable("gui.eln.lamp_socket.tooltip_cable"), mouseX, mouseY);
+            }
+        }
     }
 }

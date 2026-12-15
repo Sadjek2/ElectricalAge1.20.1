@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "P": {
+      "item": "eln:utility_pole"
+    },
+    "T": {
+      "item": "eln:voltage_transformer"
+    }
+  },
+  "pattern": [
+    " P ",
+    " T "
+  ],
+  "result": {
+    "item": "eln:utility_pole_transformer"
+  },
+  "show_notification": true
+}

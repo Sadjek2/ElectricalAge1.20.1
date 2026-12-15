@@ -387,5 +387,10 @@
   "gui.eln.lamp_socket.channel": "Канал",
   "gui.eln.lamp_socket.mode_wireless": "Режим: Блок питания",
   "gui.eln.lamp_socket.mode_wired": "Режим: Проводной",
+  "gui.eln.lamp_socket.slot_bulb": "Л",
+  "gui.eln.lamp_socket.slot_cable": "П",
+  "gui.eln.lamp_socket.tooltip_bulb": "Лампа",
+  "gui.eln.lamp_socket.tooltip_cable": "Провод / Кабель",
+  "gui.eln.lamp_socket.no_cable": "Нет провода",
   "gui.eln.lamp_supply.channel": "Канал %s"
 }

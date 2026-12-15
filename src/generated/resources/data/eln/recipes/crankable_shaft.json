@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "eln:simple_shaft"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " S ",
+    "III"
+  ],
+  "result": {
+    "item": "eln:crankable_shaft"
+  },
+  "show_notification": true
+}

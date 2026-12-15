@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": {
+      "item": "eln:mechanical_generator"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "W W",
+    " G ",
+    "W W"
+  ],
+  "result": {
+    "item": "eln:wind_turbine"
+  },
+  "show_notification": true
+}

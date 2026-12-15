@@ -98,4 +98,37 @@ class LightingCoreTest {
         assertTrue(res1.lightLevel() >= 13);
         assertTrue(res2.lightLevel() >= 13);
     }
+
+    @Test
+    void lampSocketRequiresCableToEmitLight() {
+        Simulator sim = new Simulator(0.05, 0.05, 50, 0.0025);
+        sim.init();
+        ElectricalLoad srcLoad = new ElectricalLoad();
+        srcLoad.setSerialResistance(0.01);
+        VoltageSource source = new VoltageSource("src", srcLoad, null);
+        source.setVoltage(50.0);
+
+        LampSocketCore socket = new LampSocketCore(LampSocketVariant.CLASSIC, () -> 1.0);
+        sim.addElectricalLoad(srcLoad);
+        sim.addElectricalComponent(source);
+        socket.attachToSimulator(sim);
+        sim.addElectricalComponent(new ElectricalConnection(srcLoad, socket.getElectricalLoad()));
+
+        // Without cable installed, lamp stays off and preserves bulb life
+        LampSocketCore.TickResult noCable = socket.step(LampBulbSpec.INCANDESCENT_50V, false, 24.0, 0.0, 0.05, 0.0);
+        sim.step();
+        assertEquals(0, noCable.lightLevel());
+        assertEquals(24.0, noCable.nextLifeHours(), EPS);
+        assertFalse(noCable.burnedOut());
+
+        // With cable installed, lamp conducts and lights up
+        socket.step(LampBulbSpec.INCANDESCENT_50V, true, 24.0, 0.0, 0.05, 0.0);
+        for (int i = 0; i < 5; i++) {
+            sim.step();
+        }
+        LampSocketCore.TickResult withCable = socket.step(LampBulbSpec.INCANDESCENT_50V, true, 24.0, 0.0, 0.05, 0.0);
+        assertTrue(withCable.lightLevel() >= 13);
+        assertTrue(withCable.nextLifeHours() < 24.0);
+        assertFalse(withCable.burnedOut());
+    }
 }
