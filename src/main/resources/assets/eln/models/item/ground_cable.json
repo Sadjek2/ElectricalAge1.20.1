@@ -1,3 +1,6 @@
 {
-  "parent": "eln:item/hv_cable_200v"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/ground_cable"
+  }
 }
