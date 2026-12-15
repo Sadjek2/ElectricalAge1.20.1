@@ -1,3 +1,70 @@
 {
-  "parent": "eln:block/christmas_tree"
+  "parent": "eln:block/christmas_tree",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2.81,
+        0
+      ],
+      "scale": [
+        0.157,
+        0.157,
+        0.157
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.0628,
+        0.0628,
+        0.0628
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.1256,
+        0.1256,
+        0.1256
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.0942,
+        0.0942,
+        0.0942
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.1005,
+        0.1005,
+        0.1005
+      ]
+    }
+  }
 }

@@ -1,8 +1,10 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "eln:models/block/basic_floodlight.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
   "textures": {
-    "top": "eln:block/cowl",
-    "front": "eln:block/flat_lamp_on",
-    "side": "eln:block/base"
+    "particle": "eln:block/basic_floodlight_flood_light_uv_map"
   }
 }

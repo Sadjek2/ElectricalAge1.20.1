@@ -1,3 +1,70 @@
 {
-  "parent": "eln:block/grid_switch"
+  "parent": "eln:block/grid_switch",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -3.05,
+        0
+      ],
+      "scale": [
+        0.1169,
+        0.1169,
+        0.1169
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.0468,
+        0.0468,
+        0.0468
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.0936,
+        0.0936,
+        0.0936
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.0702,
+        0.0702,
+        0.0702
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.0748,
+        0.0748,
+        0.0748
+      ]
+    }
+  }
 }
