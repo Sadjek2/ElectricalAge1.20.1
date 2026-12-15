@@ -1,8 +1,12 @@
 {
-  "variants": {
-    "facing=north": { "model": "eln:block/fe_converter" },
-    "facing=east":  { "model": "eln:block/fe_converter", "y": 90 },
-    "facing=south": { "model": "eln:block/fe_converter", "y": 180 },
-    "facing=west":  { "model": "eln:block/fe_converter", "y": 270 }
-  }
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "eln:block/fe_converter" } },
+    { "when": { "facing": "south" }, "apply": { "model": "eln:block/fe_converter", "y": 180 } },
+    { "when": { "facing": "east" },  "apply": { "model": "eln:block/fe_converter", "y": 90 } },
+    { "when": { "facing": "west" },  "apply": { "model": "eln:block/fe_converter", "y": 270 } },
+    { "when": { "north": "true" },   "apply": { "model": "eln:block/copper_cable_stub" } },
+    { "when": { "south": "true" },   "apply": { "model": "eln:block/copper_cable_stub", "y": 180 } },
+    { "when": { "east": "true" },    "apply": { "model": "eln:block/copper_cable_stub", "y": 90 } },
+    { "when": { "west": "true" },    "apply": { "model": "eln:block/copper_cable_stub", "y": 270 } }
+  ]
 }
