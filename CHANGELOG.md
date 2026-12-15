@@ -7,6 +7,10 @@
 ## [Unreleased]
 
 ### [2026-12-16]
+#### Fixed
+- **Уникальные иконки и верхние маркировки логических, пассивных и MQTT-элементов (`mods.eln.logic`, `passives`, `mqtt`):**
+  - Перенесены 28 оригинальных 2D-иконок из `reference/eln-1.7.10`: 11 логических чипов (`not_gate`..`signal_trimmer`), 15 пассивных/коммутационных элементов (`cable_hub`, `power_socket`, `power_resistor`, `rheostat`, `thermistor`, `signal_inductor`, `power_inductor`, `electrical_relay_mv/hv/vhv`, `current_relay`, `hv_switch_200v/800v`, `creative_voltage/current_source`) и 2 MQTT-устройства (`mqtt_energy_meter`, `mqtt_signal_controller`).
+  - Все модели предметов `models/item/*.json` переведены на `minecraft:item/generated` с уникальными иконками, а блочные модели дополнены символом устройства на верхней грани.
 #### Changed
 - **Пиксель-арт PNG-текстуры и 3 тестовых концепта GUI (`ElnInstrumentWidgets`, `HeatFurnaceScreen`, `ElectricalMachineScreen`, `LampSocketScreen`):**
   - Добавлен [ElnInstrumentWidgets.java](src/main/java/mods/eln/client/screen/ElnInstrumentWidgets.java) (перекидные тумблеры, латунные кнопки-крутилки, DIN-кнопки, полукруглый стрелочный циферблат, анимированные медные шины и живой осциллограф-спарклайн) и генератор [generate_gui_textures.py](scripts/generate_gui_textures.py).

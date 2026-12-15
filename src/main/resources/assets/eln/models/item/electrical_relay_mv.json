@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/electrical_relay_mv"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/electrical_relay_mv"
+  }
 }

@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/schmitt_trigger"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/schmitt_trigger"
+  }
 }

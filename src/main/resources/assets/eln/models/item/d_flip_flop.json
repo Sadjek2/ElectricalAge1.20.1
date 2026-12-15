@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/d_flip_flop"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/d_flip_flop"
+  }
 }
