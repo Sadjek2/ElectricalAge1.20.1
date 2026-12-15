@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "K": {
+      "item": "minecraft:iron_block"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    " K ",
+    "CRC"
+  ],
+  "result": {
+    "item": "eln:power_socket"
+  },
+  "show_notification": true
+}

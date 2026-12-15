@@ -1,6 +1,7 @@
 package mods.eln.datagen;
 
 import mods.eln.cable.CableRegistries;
+import mods.eln.cable.SpecialCableTier;
 import mods.eln.cooling.CoolingRegistries;
 import mods.eln.core.ModRegistries;
 import mods.eln.fluid.FluidRegistries;
@@ -17,6 +18,8 @@ import mods.eln.logic.LogicRegistries;
 import mods.eln.machines.MachineRegistries;
 import mods.eln.mechanical.MechanicalRegistries;
 import mods.eln.mqtt.MqttRegistries;
+import mods.eln.passives.PassiveDeviceType;
+import mods.eln.passives.PassivesRegistries;
 import mods.eln.ore.OreRegistries;
 import mods.eln.railroad.RailroadRegistries;
 import mods.eln.sensors.SensorRegistries;
@@ -676,6 +679,56 @@ public class ElnRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('R', Items.COMPARATOR)
                 .unlockedBy("has_cable", has(cable))
                 .save(writer);
+
+        // --- Specialized Cables & Passives (#26) ---
+        for (SpecialCableTier tier : SpecialCableTier.values()) {
+            ItemLike accent = switch (tier) {
+                case SIGNAL -> Items.REDSTONE;
+                case GROUND -> Items.LIME_DYE;
+                case RS485 -> Items.GOLD_NUGGET;
+                case CURRENT_LOW -> Items.IRON_NUGGET;
+                case CURRENT_MEDIUM -> Items.IRON_INGOT;
+                case CURRENT_HIGH -> Items.GOLD_INGOT;
+            };
+            ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, CableRegistries.SPECIAL_CABLE_ITEMS.get(tier).get(), 6)
+                    .pattern("CCC")
+                    .pattern(" A ")
+                    .define('C', cable)
+                    .define('A', accent)
+                    .unlockedBy("has_cable", has(cable))
+                    .save(writer);
+        }
+
+        for (PassiveDeviceType type : PassiveDeviceType.values()) {
+            if (type.getCategory() == PassiveDeviceType.Category.CREATIVE_VOLTAGE
+                    || type.getCategory() == PassiveDeviceType.Category.CREATIVE_CURRENT) {
+                continue;
+            }
+            ItemLike coreItem = switch (type) {
+                case CABLE_HUB -> Items.COPPER_BLOCK;
+                case POWER_SOCKET -> Items.IRON_BLOCK;
+                case POWER_RESISTOR -> Items.COAL;
+                case RHEOSTAT -> Items.LEVER;
+                case THERMISTOR -> thermalCable;
+                case SIGNAL_INDUCTOR -> Items.STRING;
+                case POWER_INDUCTOR -> Items.IRON_INGOT;
+                case RELAY_MV -> hv200;
+                case RELAY_HV -> hv800;
+                case RELAY_VHV -> hv3200;
+                case CURRENT_RELAY -> Items.COMPARATOR;
+                case HV_SWITCH_200V -> Items.REPEATER;
+                case HV_SWITCH_800V -> Items.OBSERVER;
+                default -> Items.REDSTONE;
+            };
+            ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, PassivesRegistries.ITEMS_MAP.get(type).get())
+                    .pattern(" K ")
+                    .pattern("CRC")
+                    .define('K', coreItem)
+                    .define('C', cable)
+                    .define('R', Items.REDSTONE)
+                    .unlockedBy("has_cable", has(cable))
+                    .save(writer);
+        }
     }
 }
 

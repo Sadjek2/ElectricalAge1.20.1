@@ -1,0 +1,7 @@
+{
+  "loader": "eln:copper_cable",
+  "part_prefix": "hv_cable",
+  "textures": {
+    "particle": "eln:block/hv_cable_wire"
+  }
+}

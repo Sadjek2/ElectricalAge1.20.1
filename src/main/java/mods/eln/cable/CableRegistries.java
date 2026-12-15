@@ -17,6 +17,9 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 /**
  * Isolated Forge {@link DeferredRegister} declarations and client color tinting
  * for high-voltage cables ({@code 200V}, {@code 800V}, {@code 3200V}).
@@ -75,6 +78,32 @@ public final class CableRegistries {
         );
     }
 
+    public static final Map<SpecialCableTier, RegistryObject<Block>> SPECIAL_CABLE_BLOCKS =
+            new EnumMap<>(SpecialCableTier.class);
+    public static final Map<SpecialCableTier, RegistryObject<Item>> SPECIAL_CABLE_ITEMS =
+            new EnumMap<>(SpecialCableTier.class);
+    public static final Map<SpecialCableTier, RegistryObject<BlockEntityType<SpecialCableBlockEntity>>> SPECIAL_CABLE_BLOCK_ENTITIES =
+            new EnumMap<>(SpecialCableTier.class);
+
+    static {
+        for (SpecialCableTier tier : SpecialCableTier.values()) {
+            RegistryObject<Block> block = BLOCKS.register(tier.getId(),
+                    () -> new SpecialCableBlock(tier, BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL).strength(0.6f, 2.0f).sound(SoundType.METAL).noOcclusion()));
+            RegistryObject<Item> item = ITEMS.register(tier.getId(),
+                    () -> new BlockItem(block.get(), new Item.Properties()));
+            RegistryObject<BlockEntityType<SpecialCableBlockEntity>> be = BLOCK_ENTITIES.register(tier.getId(),
+                    () -> BlockEntityType.Builder.of(SpecialCableBlockEntity::new, block.get()).build(null));
+            SPECIAL_CABLE_BLOCKS.put(tier, block);
+            SPECIAL_CABLE_ITEMS.put(tier, item);
+            SPECIAL_CABLE_BLOCK_ENTITIES.put(tier, be);
+        }
+    }
+
+    public static BlockEntityType<SpecialCableBlockEntity> getSpecialCableBlockEntityType(SpecialCableTier tier) {
+        return SPECIAL_CABLE_BLOCK_ENTITIES.get(tier).get();
+    }
+
     public static BlockEntityType<HvCableBlockEntity> getBlockEntityType(HvCableTier tier) {
         return switch (tier) {
             case MV_200V -> HV_CABLE_200V_BLOCK_ENTITY.get();
@@ -114,6 +143,12 @@ public final class CableRegistries {
                             : -1,
                     HV_CABLE_3200V_BLOCK.get()
             );
+            for (SpecialCableTier tier : SpecialCableTier.values()) {
+                event.register(
+                        (state, level, pos, tintIndex) -> tintIndex == 0 ? tier.getTintColor() : -1,
+                        SPECIAL_CABLE_BLOCKS.get(tier).get()
+                );
+            }
         }
     }
 }

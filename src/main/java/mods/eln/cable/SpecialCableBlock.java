@@ -1,0 +1,140 @@
+package mods.eln.cable;
+
+import mods.eln.blocks.CopperCableVisualState;
+import mods.eln.blocks.IElnConnectable;
+import mods.eln.node.WorldCircuitManager;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * 6-face surface-mounted block for {@link SpecialCableTier} cables.
+ */
+public class SpecialCableBlock extends BaseEntityBlock implements IElnConnectable {
+    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+
+    private static final Map<Direction, VoxelShape> CORE_SHAPES = Map.of(
+            Direction.DOWN, Block.box(6.75, 0.0, 6.75, 9.25, 1.5, 9.25),
+            Direction.UP, Block.box(6.75, 14.5, 6.75, 9.25, 16.0, 9.25),
+            Direction.NORTH, Block.box(6.75, 6.75, 0.0, 9.25, 9.25, 1.5),
+            Direction.SOUTH, Block.box(6.75, 6.75, 14.5, 9.25, 9.25, 16.0),
+            Direction.WEST, Block.box(0.0, 6.75, 6.75, 1.5, 9.25, 9.25),
+            Direction.EAST, Block.box(14.5, 6.75, 6.75, 16.0, 9.25, 9.25)
+    );
+
+    private final SpecialCableTier tier;
+
+    public SpecialCableBlock(SpecialCableTier tier, Properties properties) {
+        super(properties);
+        this.tier = tier;
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.DOWN));
+    }
+
+    public SpecialCableTier getTier() {
+        return tier;
+    }
+
+    @Override
+    public boolean isSurfaceCable() {
+        return true;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockGetter level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Direction clickedFace = context.getClickedFace();
+        Direction attachedFace = clickedFace.getOpposite();
+        if (attachedFace.getAxis().isHorizontal()) {
+            BlockPos supportPos = pos.relative(attachedFace);
+            BlockState supportState = level.getBlockState(supportPos);
+            if (supportState.getBlock() instanceof IElnConnectable
+                    || !supportState.isFaceSturdy(level, supportPos, clickedFace)) {
+                attachedFace = Direction.DOWN;
+            }
+        }
+        return defaultBlockState().setValue(FACING, attachedFace);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof SpecialCableBlockEntity cable) {
+            WorldCircuitManager.refreshConnections(level, cable);
+        }
+    }
+
+    @Override
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
+                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (level instanceof Level lvl && lvl.isClientSide()) {
+            if (lvl.getBlockEntity(pos) instanceof SpecialCableBlockEntity cable) {
+                cable.requestModelDataUpdate();
+            }
+            lvl.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+        }
+        return state;
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        CopperCableVisualState vis = CopperCableVisualState.compute(level, pos, state);
+        return CORE_SHAPES.getOrDefault(vis.facing(), CORE_SHAPES.get(Direction.DOWN));
+    }
+
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @Nullable BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.eln." + tier.getId()).withStyle(ChatFormatting.GRAY));
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new SpecialCableBlockEntity(pos, state);
+    }
+}
