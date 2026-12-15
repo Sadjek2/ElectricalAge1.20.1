@@ -244,12 +244,12 @@ class MechanicalExpansionIntegrationIndependentTest {
                     ? (rotX > 0 ? Direction.EAST : Direction.WEST)
                     : (rotZ > 0 ? Direction.SOUTH : Direction.NORTH);
 
-            // WaterTurbineBlockEntity samples worldPosition.relative(getFacing()).below()
+            // WaterTurbineBlockEntity samples worldPosition.relative(getFacing().getOpposite()).below()
             assertEquals(
-                    facing,
+                    facing.getOpposite(),
                     renderedWheelDir,
                     "Water turbine wheel in water_turbine.obj/blockstate extends toward " + renderedWheelDir
-                            + " for facing=" + facing + ", but WaterTurbineBlockEntity samples " + facing
+                            + " for facing=" + facing + ", but WaterTurbineBlockEntity samples " + facing.getOpposite()
             );
         }
     }
