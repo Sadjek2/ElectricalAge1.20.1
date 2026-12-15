@@ -276,6 +276,12 @@ public final class ModRegistries {
                         output.accept(mods.eln.redstoneio.RedstoneIoRegistries.ELECTRICAL_REDSTONE_OUTPUT_ITEM.get());
                         output.accept(mods.eln.relaydiode.RelayDiodeRegistries.DIODE_SIGNAL_ITEM.get());
                         output.accept(mods.eln.relaydiode.RelayDiodeRegistries.ELECTRICAL_RELAY_SIGNAL_ITEM.get());
+                        for (mods.eln.sensors.SensorVariant variant : mods.eln.sensors.SensorVariant.values()) {
+                            var item = mods.eln.sensors.SensorRegistries.SENSOR_ITEMS.get(variant);
+                            if (item != null) {
+                                output.accept(item.get());
+                            }
+                        }
                         output.accept(LAMP_ITEM.get());
                         output.accept(TEST_TRANSFORMER_ITEM.get());
                         output.accept(TEST_CAPACITOR_ITEM.get());
