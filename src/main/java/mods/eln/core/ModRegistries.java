@@ -278,6 +278,10 @@ public final class ModRegistries {
                         output.accept(mods.eln.fluid.FluidRegistries.GASOLINE_BUCKET.get());
                         output.accept(mods.eln.fluid.FluidRegistries.DIESEL_BUCKET.get());
                         output.accept(mods.eln.fluid.FluidRegistries.STEAM_BUCKET.get());
+                        output.accept(mods.eln.railroad.RailroadRegistries.UNDER_TRACK_POWER_ITEM.get());
+                        output.accept(mods.eln.railroad.RailroadRegistries.OVERHEAD_LINES_ITEM.get());
+                        output.accept(mods.eln.railroad.RailroadRegistries.ELECTRIC_MINECART_ITEM.get());
+                        output.accept(mods.eln.entity.EntityRegistries.REPLICATOR_SPAWN_EGG.get());
                         for (mods.eln.gridnode.GridPoleVariant variant : mods.eln.gridnode.GridPoleVariant.values()) {
                             var item = mods.eln.gridnode.GridRegistries.POLE_ITEMS.get(variant);
                             if (item != null) {
@@ -305,6 +309,9 @@ public final class ModRegistries {
                             }
                         }
                         output.accept(LAMP_ITEM.get());
+                        output.accept(mods.eln.lighting.LightingRegistries.LAMP_SUPPLY_ITEM.get());
+                        mods.eln.lighting.LightingRegistries.SOCKET_ITEMS.values().forEach(item -> output.accept(item.get()));
+                        mods.eln.lighting.LightingRegistries.BULB_ITEMS.values().forEach(item -> output.accept(item.get()));
                         output.accept(TEST_TRANSFORMER_ITEM.get());
                         output.accept(TEST_CAPACITOR_ITEM.get());
                     })

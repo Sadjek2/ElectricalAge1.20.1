@@ -1,0 +1,96 @@
+package mods.eln.lighting;
+
+import mods.eln.client.screen.ElnGuiWidgets;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+
+import java.util.Locale;
+
+/**
+ * GUI screen for {@link LampSocketBlockEntity}: bulb slot, Wired/LampSupply toggle, and channel name.
+ */
+public class LampSocketScreen extends AbstractContainerScreen<LampSocketMenu> {
+    private boolean wireless;
+    private Button modeButton;
+    private EditBox channelInput;
+
+    public LampSocketScreen(LampSocketMenu menu, Inventory playerInventory, Component title) {
+        super(menu, playerInventory, title);
+        this.imageWidth = 176;
+        this.imageHeight = 166;
+        this.inventoryLabelY = this.imageHeight - 94;
+        this.wireless = menu.isInitialWireless();
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        this.modeButton = addRenderableWidget(
+                Button.builder(getModeButtonText(), btn -> {
+                            wireless = !wireless;
+                            modeButton.setMessage(getModeButtonText());
+                            sendUpdate();
+                        })
+                        .bounds(leftPos + 54, topPos + 18, 110, 16)
+                        .build()
+        );
+
+        this.channelInput = new EditBox(this.font, leftPos + 54, topPos + 38, 110, 16,
+                Component.translatable("gui.eln.lamp_socket.channel"));
+        this.channelInput.setMaxLength(48);
+        this.channelInput.setValue(menu.getInitialChannel());
+        this.channelInput.setResponder(val -> sendUpdate());
+        addRenderableWidget(this.channelInput);
+    }
+
+    private Component getModeButtonText() {
+        return Component.translatable(wireless ? "gui.eln.lamp_socket.mode_wireless" : "gui.eln.lamp_socket.mode_wired");
+    }
+
+    private void sendUpdate() {
+        String channel = channelInput != null ? channelInput.getValue() : menu.getInitialChannel();
+        LightingNetwork.getChannel().sendToServer(new UpdateLampSocketPacket(menu.getBlockPos(), wireless, channel));
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (channelInput != null && channelInput.isFocused()) {
+            if (keyCode == 256) { // Escape closes screen
+                this.minecraft.player.closeContainer();
+                return true;
+            }
+            if (channelInput.keyPressed(keyCode, scanCode, modifiers) || channelInput.canConsumeInput()) {
+                return true;
+            }
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
+        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiWidgets.drawPlayerInventorySlots(g, leftPos, topPos);
+        ElnGuiWidgets.drawSlot(g, leftPos + 26, topPos + 35);
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+
+        String info = String.format(Locale.ROOT, "%.1f V | L:%d | %.0f%%",
+                menu.getVoltage(), menu.getLightLevel(), menu.getBulbLifePercent());
+        g.drawString(this.font, info, 54, 60, 0x202020, false);
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        renderBackground(g);
+        super.render(g, mouseX, mouseY, partialTick);
+        renderTooltip(g, mouseX, mouseY);
+    }
+}

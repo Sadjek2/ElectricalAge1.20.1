@@ -39,6 +39,7 @@ public final class ClientModEvents {
             mods.eln.thermal.ThermalRegistries.registerClient();
             mods.eln.sensors.SensorRegistries.registerClient();
             mods.eln.mechanical.MechanicalRegistries.registerClient();
+            mods.eln.lighting.LightingRegistries.registerClient();
         });
     }
 
@@ -60,6 +61,22 @@ public final class ClientModEvents {
                 mods.eln.solar.SolarPanelBlockEntityRenderer::new
         );
         mods.eln.gridnode.GridRegistries.registerRenderers(event);
+        event.registerEntityRenderer(
+                mods.eln.railroad.RailroadRegistries.ELECTRIC_MINECART_ENTITY.get(),
+                mods.eln.railroad.ElectricMinecartRenderer::new
+        );
+        event.registerEntityRenderer(
+                mods.eln.entity.EntityRegistries.REPLICATOR.get(),
+                mods.eln.entity.ReplicatorRenderer::new
+        );
+    }
+
+    @SubscribeEvent
+    public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(
+                mods.eln.entity.ReplicatorModel.LAYER_LOCATION,
+                mods.eln.entity.ReplicatorModel::createBodyLayer
+        );
     }
 
     @SubscribeEvent
