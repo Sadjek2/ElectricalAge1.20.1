@@ -7,9 +7,12 @@ import mods.eln.fluid.FluidRegistries;
 import mods.eln.fuse.FuseRegistries;
 import mods.eln.gridnode.GridPoleVariant;
 import mods.eln.gridnode.GridRegistries;
+import mods.eln.integration.IntegrationRegistries;
 import mods.eln.lighting.LampBulbSpec;
 import mods.eln.lighting.LampSocketVariant;
 import mods.eln.lighting.LightingRegistries;
+import mods.eln.logic.LogicGateType;
+import mods.eln.logic.LogicRegistries;
 import mods.eln.mechanical.MechanicalRegistries;
 import mods.eln.ore.OreRegistries;
 import mods.eln.railroad.RailroadRegistries;
@@ -505,6 +508,54 @@ public class ElnRecipeProvider extends RecipeProvider implements IConditionBuild
                     .unlockedBy("has_cable", has(cable))
                     .save(writer);
         }
+
+        // --- Logic Gates & Signal Trimmer ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, LogicRegistries.SIGNAL_TRIMMER_ITEM.get())
+                .pattern(" L ")
+                .pattern("CRC")
+                .define('L', Items.LEVER)
+                .define('C', cable)
+                .define('R', Items.REDSTONE)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        for (LogicGateType gate : LogicGateType.values()) {
+            ItemLike keyItem = switch (gate) {
+                case NOT_GATE -> Items.REDSTONE_TORCH;
+                case AND_GATE -> Items.REDSTONE;
+                case NAND_GATE -> Items.IRON_NUGGET;
+                case OR_GATE -> Items.REPEATER;
+                case NOR_GATE -> Items.GOLD_NUGGET;
+                case XOR_GATE -> Items.COMPARATOR;
+                case XNOR_GATE -> Items.QUARTZ;
+                case SCHMITT_TRIGGER -> Items.AMETHYST_SHARD;
+                case D_FLIP_FLOP -> Items.COPPER_INGOT;
+                case OSCILLATOR -> Items.CLOCK;
+            };
+            ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, LogicRegistries.GATE_ITEMS.get(gate).get())
+                    .pattern(" K ")
+                    .pattern("CRC")
+                    .pattern(" S ")
+                    .define('K', keyItem)
+                    .define('C', cable)
+                    .define('R', Items.REDSTONE)
+                    .define('S', Items.STONE_SLAB)
+                    .unlockedBy("has_cable", has(cable))
+                    .save(writer);
+        }
+
+        // --- Integration ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, IntegrationRegistries.FE_CONVERTER_ITEM.get())
+                .pattern("ICI")
+                .pattern("RTR")
+                .pattern("IHI")
+                .define('I', Items.IRON_INGOT)
+                .define('C', Items.COPPER_BLOCK)
+                .define('R', Items.REDSTONE_BLOCK)
+                .define('T', TransformerRegistries.VOLTAGE_TRANSFORMER_ITEM.get())
+                .define('H', hv200)
+                .unlockedBy("has_transformer", has(TransformerRegistries.VOLTAGE_TRANSFORMER_ITEM.get()))
+                .save(writer);
     }
 }
 
