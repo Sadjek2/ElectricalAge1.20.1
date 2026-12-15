@@ -42,6 +42,14 @@ public final class ElnConfig {
     public static final ForgeConfigSpec.IntValue ELECTRICAL_INTER_SYSTEM_OVERSAMPLING;
     public static final ForgeConfigSpec.DoubleValue THERMAL_FREQUENCY;
 
+    public static final ForgeConfigSpec.BooleanValue MQTT_ENABLED;
+    public static final ForgeConfigSpec.ConfigValue<String> MQTT_HOST;
+    public static final ForgeConfigSpec.IntValue MQTT_PORT;
+    public static final ForgeConfigSpec.ConfigValue<String> MQTT_TOPIC_PREFIX;
+    public static final ForgeConfigSpec.ConfigValue<String> MQTT_USERNAME;
+    public static final ForgeConfigSpec.ConfigValue<String> MQTT_PASSWORD;
+    public static final ForgeConfigSpec.DoubleValue MQTT_PUBLISH_INTERVAL_SECONDS;
+
     public static final ForgeConfigSpec SPEC;
 
     static {
@@ -84,6 +92,31 @@ public final class ElnConfig {
                 );
 
         BUILDER.pop();
+
+        BUILDER.push("mqtt");
+        MQTT_ENABLED = BUILDER
+                .comment("Enable asynchronous MQTT v3.1.1 telemetry client for MqttEnergyMeter and MqttSignalController.")
+                .define("enabled", false);
+        MQTT_HOST = BUILDER
+                .comment("MQTT broker hostname or IP address.")
+                .define("host", "127.0.0.1");
+        MQTT_PORT = BUILDER
+                .comment("MQTT broker TCP port.")
+                .defineInRange("port", 1883, 1, 65535);
+        MQTT_TOPIC_PREFIX = BUILDER
+                .comment("Root topic prefix for published telemetry and subscribed commands.")
+                .define("topicPrefix", "eln");
+        MQTT_USERNAME = BUILDER
+                .comment("Optional MQTT broker username.")
+                .define("username", "");
+        MQTT_PASSWORD = BUILDER
+                .comment("Optional MQTT broker password.")
+                .define("password", "");
+        MQTT_PUBLISH_INTERVAL_SECONDS = BUILDER
+                .comment("Telemetry publish interval in seconds (0.2 .. 60.0).")
+                .defineInRange("publishIntervalSeconds", 1.0, 0.2, 60.0);
+        BUILDER.pop();
+
         SPEC = BUILDER.build();
     }
 
@@ -107,6 +140,33 @@ public final class ElnConfig {
             }
         }
         return SimulationSettings.defaults();
+    }
+
+    public static double getMqttPublishIntervalSeconds() {
+        if (SPEC.isLoaded()) {
+            try {
+                return Math.max(0.2, Math.min(60.0, MQTT_PUBLISH_INTERVAL_SECONDS.get()));
+            } catch (RuntimeException ignored) {
+            }
+        }
+        return 1.0;
+    }
+
+    public static void applyMqttConfig() {
+        if (!SPEC.isLoaded()) {
+            return;
+        }
+        try {
+            mods.eln.mqtt.MqttClientService.configure(
+                    MQTT_ENABLED.get(),
+                    MQTT_HOST.get(),
+                    MQTT_PORT.get(),
+                    MQTT_TOPIC_PREFIX.get(),
+                    MQTT_USERNAME.get(),
+                    MQTT_PASSWORD.get()
+            );
+        } catch (RuntimeException ignored) {
+        }
     }
 
     /**

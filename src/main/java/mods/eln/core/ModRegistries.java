@@ -315,6 +315,8 @@ public final class ModRegistries {
                         mods.eln.lighting.LightingRegistries.BULB_ITEMS.values().forEach(item -> output.accept(item.get()));
                         output.accept(mods.eln.logic.LogicRegistries.SIGNAL_TRIMMER_ITEM.get());
                         mods.eln.logic.LogicRegistries.GATE_ITEMS.values().forEach(item -> output.accept(item.get()));
+                        output.accept(mods.eln.mqtt.MqttRegistries.MQTT_ENERGY_METER_ITEM.get());
+                        output.accept(mods.eln.mqtt.MqttRegistries.MQTT_SIGNAL_CONTROLLER_ITEM.get());
                         output.accept(TEST_TRANSFORMER_ITEM.get());
                         output.accept(TEST_CAPACITOR_ITEM.get());
                     })

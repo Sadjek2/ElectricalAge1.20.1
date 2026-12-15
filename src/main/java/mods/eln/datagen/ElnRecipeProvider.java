@@ -14,6 +14,7 @@ import mods.eln.lighting.LightingRegistries;
 import mods.eln.logic.LogicGateType;
 import mods.eln.logic.LogicRegistries;
 import mods.eln.mechanical.MechanicalRegistries;
+import mods.eln.mqtt.MqttRegistries;
 import mods.eln.ore.OreRegistries;
 import mods.eln.railroad.RailroadRegistries;
 import mods.eln.sensors.SensorRegistries;
@@ -555,6 +556,28 @@ public class ElnRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('T', TransformerRegistries.VOLTAGE_TRANSFORMER_ITEM.get())
                 .define('H', hv200)
                 .unlockedBy("has_transformer", has(TransformerRegistries.VOLTAGE_TRANSFORMER_ITEM.get()))
+                .save(writer);
+
+        // --- MQTT Telemetry ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, MqttRegistries.MQTT_ENERGY_METER_ITEM.get())
+                .pattern(" R ")
+                .pattern("CGC")
+                .pattern(" I ")
+                .define('R', Items.REDSTONE)
+                .define('C', cable)
+                .define('G', Items.GOLD_INGOT)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, MqttRegistries.MQTT_SIGNAL_CONTROLLER_ITEM.get())
+                .pattern("CRC")
+                .pattern("RQR")
+                .pattern("CRC")
+                .define('C', cable)
+                .define('R', Items.REDSTONE)
+                .define('Q', Items.QUARTZ)
+                .unlockedBy("has_cable", has(cable))
                 .save(writer);
     }
 }

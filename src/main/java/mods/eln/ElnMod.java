@@ -55,6 +55,7 @@ public final class ElnMod {
         mods.eln.entity.EntityRegistries.register(modEventBus);
         mods.eln.lighting.LightingRegistries.register(modEventBus);
         mods.eln.logic.LogicRegistries.register(modEventBus);
+        mods.eln.mqtt.MqttRegistries.register(modEventBus);
         mods.eln.integration.IntegrationRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);

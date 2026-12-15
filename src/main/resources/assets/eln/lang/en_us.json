@@ -446,5 +446,13 @@
   "jei.eln.magnetizer": "Magnetizer",
   "config.jade.plugin_eln.electrical_node": "ElectricalAge Telemetry",
   "jade.eln.electrical": "ELN: %s V | %s A",
-  "jade.eln.temperature": "Temp: %s °C"
+  "jade.eln.temperature": "Temp: %s °C",
+  "block.eln.mqtt_energy_meter": "MQTT Energy Meter",
+  "block.eln.mqtt_signal_controller": "MQTT Signal Controller",
+  "tooltip.eln.mqtt_energy_meter": "Publishes voltage/current/power/Wh to MQTT and supports remote switching",
+  "tooltip.eln.mqtt_signal_controller": "4-port 0-5V bidirectional MQTT signal bridge",
+  "gui.eln.mqtt.name": "Topic Name",
+  "gui.eln.mqtt.closed": "State: CLOSED",
+  "gui.eln.mqtt.open": "State: OPEN",
+  "gui.eln.mqtt.reset": "Reset Wh"
 }

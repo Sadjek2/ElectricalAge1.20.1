@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-15T23:58:40.8576843	Recipes
+// 1.20.1	2026-12-16T00:06:04.9969978	Recipes
 6369b77c9c998f460dac5b0a3b10fc54a20d4472 data/eln/advancements/recipes/decorations/carbon_lamp_50v.json
 8fe0661d2a6a808f15a8fd6c2f711cdc108449fe data/eln/advancements/recipes/decorations/classic_lamp_socket.json
 e0dbfe361222c1020553acdd5b2df0b61ef0719e data/eln/advancements/recipes/decorations/farming_lamp_50v.json
@@ -49,6 +49,8 @@ ad48302e1b7bf2bc5a74740ca831222f284bcbf3 data/eln/advancements/recipes/redstone/
 f690cfe1824d6c6ebfdc5224a9b716be02b6fafe data/eln/advancements/recipes/redstone/lamp_supply.json
 9fc780ae4ae51d0ffa6b7a260bee7dbe07e2866a data/eln/advancements/recipes/redstone/light_sensor.json
 5b14b81a5824f38369d5fd09cf46690ca78de87f data/eln/advancements/recipes/redstone/mechanical_generator.json
+a96fb140945e0239bf5eb8b6fee7438a4d42e5e0 data/eln/advancements/recipes/redstone/mqtt_energy_meter.json
+7ff1d3f8332277278a0ae0d4aced5250e8ddae89 data/eln/advancements/recipes/redstone/mqtt_signal_controller.json
 2f13e8f717b31df917fd0f39377fadbd5b127f9a data/eln/advancements/recipes/redstone/nand_gate.json
 1a2551c024dcdf2b9275b492c97fb5d1379f8361 data/eln/advancements/recipes/redstone/nor_gate.json
 617ac9305ede377b8834e6c9b8eddfd1c3c30ed6 data/eln/advancements/recipes/redstone/not_gate.json
@@ -114,6 +116,8 @@ dc2eefb3f1caca16e792432f141ad32240b32a33 data/eln/recipes/lamp_supply.json
 4a00eba0e086a02c474e2d4217e6289575ac7446 data/eln/recipes/led_lamp_50v.json
 9dc677f871dedac8eb4adcf8265e4cb99a0428f5 data/eln/recipes/light_sensor.json
 917395a19c5ffd152d0f26fb53b96b02f8795f89 data/eln/recipes/mechanical_generator.json
+fe6cee39ed2ff1acc0df8c5295a0b3775d7f9cc6 data/eln/recipes/mqtt_energy_meter.json
+153f80a967c86f3f454412464d8a8e2409f4c375 data/eln/recipes/mqtt_signal_controller.json
 63556247966108c84a154ef68e5dfe715ceb665e data/eln/recipes/nand_gate.json
 59724624660223887d143d3f07192079a67b94a0 data/eln/recipes/nor_gate.json
 22cf79bc4ec749ded2884a8005af2212024a48ed data/eln/recipes/not_gate.json

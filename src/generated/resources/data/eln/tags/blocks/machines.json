@@ -21,6 +21,8 @@
     "eln:overhead_lines",
     "eln:fe_converter",
     "eln:signal_trimmer",
+    "eln:mqtt_energy_meter",
+    "eln:mqtt_signal_controller",
     "eln:not_gate",
     "eln:and_gate",
     "eln:nand_gate",

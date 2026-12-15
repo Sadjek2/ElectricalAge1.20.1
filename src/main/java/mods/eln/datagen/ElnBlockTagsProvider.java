@@ -7,6 +7,7 @@ import mods.eln.integration.IntegrationRegistries;
 import mods.eln.logic.LogicGateType;
 import mods.eln.logic.LogicRegistries;
 import mods.eln.mechanical.MechanicalRegistries;
+import mods.eln.mqtt.MqttRegistries;
 import mods.eln.ore.OreRegistries;
 import mods.eln.railroad.RailroadRegistries;
 import net.minecraft.core.HolderLookup;
@@ -66,7 +67,9 @@ public class ElnBlockTagsProvider extends BlockTagsProvider {
                 RailroadRegistries.UNDER_TRACK_POWER_BLOCK.get(),
                 RailroadRegistries.OVERHEAD_LINES_BLOCK.get(),
                 IntegrationRegistries.FE_CONVERTER_BLOCK.get(),
-                LogicRegistries.SIGNAL_TRIMMER_BLOCK.get()
+                LogicRegistries.SIGNAL_TRIMMER_BLOCK.get(),
+                MqttRegistries.MQTT_ENERGY_METER_BLOCK.get(),
+                MqttRegistries.MQTT_SIGNAL_CONTROLLER_BLOCK.get()
         );
         for (LogicGateType gateType : LogicGateType.values()) {
             tag(ELN_MACHINES).add(LogicRegistries.GATE_BLOCKS.get(gateType).get());

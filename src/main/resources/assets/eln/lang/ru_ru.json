@@ -446,5 +446,13 @@
   "jei.eln.magnetizer": "Намагничиватель",
   "config.jade.plugin_eln.electrical_node": "Телеметрия ElectricalAge",
   "jade.eln.electrical": "ELN: %s В | %s А",
-  "jade.eln.temperature": "Темп.: %s °C"
+  "jade.eln.temperature": "Темп.: %s °C",
+  "block.eln.mqtt_energy_meter": "Счётчик энергии MQTT",
+  "block.eln.mqtt_signal_controller": "Сигнальный контроллер MQTT",
+  "tooltip.eln.mqtt_energy_meter": "Публикует В/А/Вт/Вт·ч в MQTT и поддерживает удалённое отключение",
+  "tooltip.eln.mqtt_signal_controller": "4-портовый двунаправленный мост сигналов 0–5 В по MQTT",
+  "gui.eln.mqtt.name": "Имя топика",
+  "gui.eln.mqtt.closed": "Сост.: ЗАМКНУТ",
+  "gui.eln.mqtt.open": "Сост.: РАЗОМКНУТ",
+  "gui.eln.mqtt.reset": "Сброс Вт·ч"
 }
