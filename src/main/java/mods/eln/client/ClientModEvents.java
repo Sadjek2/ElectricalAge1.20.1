@@ -58,6 +58,7 @@ public final class ClientModEvents {
                 mods.eln.solar.SolarRegistries.SOLAR_PANEL_BLOCK_ENTITY.get(),
                 mods.eln.solar.SolarPanelBlockEntityRenderer::new
         );
+        mods.eln.gridnode.GridRegistries.registerRenderers(event);
     }
 
     @SubscribeEvent

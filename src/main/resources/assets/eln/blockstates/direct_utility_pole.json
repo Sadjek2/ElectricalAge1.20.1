@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/direct_utility_pole",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "eln:block/direct_utility_pole",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "eln:block/direct_utility_pole",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "eln:block/direct_utility_pole"
+    }
+  }
+}
