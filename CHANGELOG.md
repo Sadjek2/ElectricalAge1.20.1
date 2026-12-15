@@ -6,6 +6,14 @@
 
 ## [Unreleased]
 
+### [2026-12-16]
+#### Added
+- **Недостающие рецепты выживания и теги добычи (`mods.eln.datagen`, задача #8):**
+  - В [ElnRecipeProvider.java](src/main/java/mods/eln/datagen/ElnRecipeProvider.java) добавлены рецепты для `multimeter`, `dc_generator`, `fuel_generator_50v`, `fuel_generator_200v`, `machine_booster` и апгрейдов печи (`thermal_insulation`, `regulator_on_off_1`, `regulator_on_off_10`, `regulator_analog`).
+  - В [ElnBlockTagsProvider.java](src/main/java/mods/eln/datagen/ElnBlockTagsProvider.java) тег `eln:machines` расширен на все машинные/силовые блоки мода, а в [pickaxe.json](src/main/resources/data/minecraft/tags/blocks/mineable/pickaxe.json) подключён `#eln:machines`.
+#### Changed
+- Актуализирована сводка портированных блоков в [PORTING_STATUS.md](docs/PORTING_STATUS.md) по фактическому состоянию реестров в `dev`.
+
 ### [2026-12-15]
 #### Added
 - **Опциональная MQTT-телеметрия и управление (`mods.eln.mqtt`, задача #15):**
