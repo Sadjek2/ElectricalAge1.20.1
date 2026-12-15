@@ -82,7 +82,7 @@ public class WaterTurbineBlockEntity extends BlockEntity implements IElnElectric
         refreshTimer -= dtSeconds;
         if (refreshTimer <= 0.0) {
             refreshTimer = REFRESH_PERIOD_S;
-            BlockPos wheelPos = worldPosition.relative(getFacing()).below();
+            BlockPos wheelPos = worldPosition.relative(getFacing().getOpposite()).below();
             double waterFactor = -1.0;
             if (level.isLoaded(wheelPos)) {
                 FluidState fluid = level.getFluidState(wheelPos);

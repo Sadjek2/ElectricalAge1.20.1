@@ -326,6 +326,9 @@ public class ShaftNetwork {
                 }
 
                 for (ShaftNeighbour neighbour : getNeighbours(current.element())) {
+                    if (neighbour.side() != current.side()) {
+                        continue;
+                    }
                     ShaftPart otherPart = neighbour.otherPart();
                     unseen.remove(otherPart);
                     if (!otherPart.element().isShaftElementDestructing() && seen.add(otherPart)) {

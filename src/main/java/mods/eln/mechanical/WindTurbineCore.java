@@ -190,7 +190,7 @@ public class WindTurbineCore {
      * Advances rotor dynamics for one server tick ({@code dtSeconds}).
      */
     public void stepSlow(double dtSeconds, double ambientWindMs) {
-        if (dtSeconds <= 0.0) {
+        if (!Double.isFinite(dtSeconds) || dtSeconds <= 0.0) {
             return;
         }
         double effectiveWind = Double.isFinite(ambientWindMs) && ambientWindMs > 0.0

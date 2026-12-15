@@ -218,6 +218,7 @@ public class ClutchBlockEntity extends BlockEntity implements ShaftElement, IEln
     public void onChunkUnloaded() {
         if (level != null && !level.isClientSide()) {
             WorldCircuitManager.unregister(level, this);
+            disconnectFromShaftNetworks();
         }
         super.onChunkUnloaded();
     }
@@ -235,8 +236,10 @@ public class ClutchBlockEntity extends BlockEntity implements ShaftElement, IEln
         super.saveAdditional(tag);
         tag.putDouble(TAG_WEAR, core.getWear());
         tag.putBoolean(TAG_PIN, core.isPinEngaged());
-        tag.putDouble(TAG_LEFT_RADS, core.getLeftShaft().getRads());
-        tag.putDouble(TAG_RIGHT_RADS, core.getRightShaft().getRads());
+        double leftRads = pendingLeftRads > 0.0 ? pendingLeftRads : core.getLeftShaft().getRads();
+        double rightRads = pendingRightRads > 0.0 ? pendingRightRads : core.getRightShaft().getRads();
+        tag.putDouble(TAG_LEFT_RADS, leftRads);
+        tag.putDouble(TAG_RIGHT_RADS, rightRads);
     }
 
     @Override

@@ -88,7 +88,7 @@ public class WaterTurbineCore {
      * Advances filtered power output for {@code dtSeconds} given {@code waterFactor}.
      */
     public void stepSlow(double dtSeconds, double waterFactor) {
-        if (dtSeconds <= 0.0 || !Double.isFinite(waterFactor)) {
+        if (!Double.isFinite(dtSeconds) || dtSeconds <= 0.0 || !Double.isFinite(waterFactor)) {
             return;
         }
         this.lastWaterFactor = waterFactor;

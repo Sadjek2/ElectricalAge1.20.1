@@ -28,7 +28,7 @@ import java.util.Locale;
 /**
  * Water Turbine block ({@code 50V / 30W}, {@code transparentnode/waterturbine} in 1.7.10).
  * <p>
- * The water wheel extends 1 block forward ({@code FACING}) and 1 block down ({@code below()}),
+ * The water wheel extends 1 block behind ({@code FACING.getOpposite()}) and 1 block down ({@code below()}),
  * generating LV electrical power from flowing water. Electrical output is exposed on
  * {@code FACING} and {@code FACING.getOpposite()}.
  */
