@@ -37,7 +37,51 @@ public class FluidPipeBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, FluidPipeBlockEntity pipe) {
-        if (level.isClientSide() || pipe.core.getBuffer().getAmountMb() <= 0) {
+        if (level.isClientSide()) {
+            return;
+        }
+
+        // Pull from output-only neighbor ports (e.g. Heat Exchanger top output where fill() returns 0)
+        if (pipe.core.getBuffer().getAmountMb() < FluidPipeCore.PIPE_CAPACITY_MB) {
+            for (Direction dir : Direction.values()) {
+                int space = FluidPipeCore.PIPE_CAPACITY_MB - pipe.core.getBuffer().getAmountMb();
+                if (space <= 0) {
+                    break;
+                }
+                BlockEntity neighborBe = level.getBlockEntity(pos.relative(dir));
+                if (neighborBe == null || neighborBe instanceof FluidPipeBlockEntity || neighborBe instanceof FluidTankBlockEntity) {
+                    continue;
+                }
+                neighborBe.getCapability(ForgeCapabilities.FLUID_HANDLER, dir.getOpposite()).ifPresent(target -> {
+                    FluidStack available = target.drain(
+                            Math.min(FluidPipeCore.MAX_TRANSFER_MB_PER_TICK, space),
+                            IFluidHandler.FluidAction.SIMULATE
+                    );
+                    if (available.isEmpty()) {
+                        return;
+                    }
+                    // Only auto-pull from output-only ports (cannot push that fluid back in)
+                    if (target.fill(new FluidStack(available.getFluid(), 1), IFluidHandler.FluidAction.SIMULATE) > 0) {
+                        return;
+                    }
+                    ResourceLocation key = ForgeRegistries.FLUIDS.getKey(available.getFluid());
+                    if (key == null) {
+                        return;
+                    }
+                    int accepted = pipe.core.getBuffer().fill(key.toString(), available.getAmount(), true);
+                    if (accepted <= 0) {
+                        return;
+                    }
+                    FluidStack drained = target.drain(accepted, IFluidHandler.FluidAction.EXECUTE);
+                    if (!drained.isEmpty()) {
+                        pipe.core.getBuffer().fill(key.toString(), drained.getAmount(), false);
+                        pipe.setChanged();
+                    }
+                });
+            }
+        }
+
+        if (pipe.core.getBuffer().getAmountMb() <= 0) {
             return;
         }
         String fluidId = pipe.core.getBuffer().getFluidId();

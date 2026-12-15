@@ -42,6 +42,8 @@ public class ThermalHeatExchangerCore {
 
     public static final String FLUID_WATER = "minecraft:water";
     public static final String FLUID_LAVA = "minecraft:lava";
+    public static final String FLUID_COLD_WATER = "eln:cold_water";
+    public static final String FLUID_HOT_WATER = "eln:hot_water";
 
     /**
      * Pure-Java fluid thermal conversion rule.
@@ -86,6 +88,10 @@ public class ThermalHeatExchangerCore {
         return List.of(
                 // Water boiling: absorbs 200 J/mB at >= 80 °C rel (100 °C abs), up to 20 mB/tick (80 kW max cooling)
                 new ThermalFluidPair(FLUID_WATER, null, -200.0, 20, 1.0, 80.0, null),
+                // Cold water heating -> Hot water: absorbs 188 J/mB at >= 40 °C rel, up to 20 mB/tick (75.2 kW max cooling)
+                new ThermalFluidPair(FLUID_COLD_WATER, FLUID_HOT_WATER, -188.0, 20, 1.0, 40.0, null),
+                // Hot water cooling -> Cold water: releases 188 J/mB at <= 20 °C rel, up to 20 mB/tick
+                new ThermalFluidPair(FLUID_HOT_WATER, FLUID_COLD_WATER, 188.0, 20, 1.0, null, 20.0),
                 // Lava cooling: releases 250 J/mB at <= 600 °C rel, up to 4 mB/tick (20 kW max heating)
                 new ThermalFluidPair(FLUID_LAVA, null, 250.0, 4, 1.0, null, 600.0)
         );

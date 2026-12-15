@@ -2,6 +2,8 @@ package mods.eln.fluid;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -9,6 +11,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.fluids.FluidStack;
@@ -53,6 +57,17 @@ public class FluidTankBlock extends BaseEntityBlock {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
+        if (player.isShiftKeyDown() && player.getItemInHand(hand).isEmpty()
+                && level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) {
+            boolean enabled = be.toggleAutoOutput();
+            level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.5f, enabled ? 1.1f : 0.8f);
+            player.displayClientMessage(Component.literal(String.format(
+                    Locale.ROOT,
+                    "Fluid Tank: Auto-Output %s",
+                    enabled ? "ON" : "OFF"
+            )), true);
+            return InteractionResult.CONSUME;
+        }
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
             return InteractionResult.CONSUME;
         }
@@ -61,13 +76,24 @@ public class FluidTankBlock extends BaseEntityBlock {
             String fluidName = stack.isEmpty() ? "empty" : stack.getDisplayName().getString();
             player.displayClientMessage(Component.literal(String.format(
                     Locale.ROOT,
-                    "Fluid Tank: %s (%d / %d mB)",
+                    "Fluid Tank: %s (%d / %d mB) [Auto-Output: %s | Shift+RMB]",
                     fluidName,
                     stack.getAmount(),
-                    be.getTank().getCapacity()
+                    be.getTank().getCapacity(),
+                    be.isAutoOutput() ? "ON" : "OFF"
             )), true);
         }
         return InteractionResult.CONSUME;
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide() ? null : createTickerHelper(
+                type,
+                FluidRegistries.FLUID_TANK_BLOCK_ENTITY.get(),
+                FluidTankBlockEntity::serverTick
+        );
     }
 
     @Nullable

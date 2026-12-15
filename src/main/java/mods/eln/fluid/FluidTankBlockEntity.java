@@ -3,11 +3,13 @@ package mods.eln.fluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.NotNull;
@@ -19,6 +21,9 @@ import org.jetbrains.annotations.Nullable;
 public class FluidTankBlockEntity extends BlockEntity {
     public static final int CAPACITY_MB = 16_000;
     private static final String TAG_TANK = "FluidTank";
+    private static final String TAG_AUTO_OUTPUT = "AutoOutput";
+
+    private boolean autoOutput = false;
 
     private final FluidTank tank = new FluidTank(CAPACITY_MB) {
         @Override
@@ -38,6 +43,42 @@ public class FluidTankBlockEntity extends BlockEntity {
 
     public FluidTank getTank() {
         return tank;
+    }
+
+    public boolean isAutoOutput() {
+        return autoOutput;
+    }
+
+    public boolean toggleAutoOutput() {
+        this.autoOutput = !this.autoOutput;
+        setChanged();
+        return this.autoOutput;
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, FluidTankBlockEntity tankBe) {
+        if (level.isClientSide() || !tankBe.autoOutput || tankBe.tank.getFluidAmount() <= 0) {
+            return;
+        }
+        for (Direction dir : Direction.values()) {
+            if (tankBe.tank.getFluidAmount() <= 0) {
+                break;
+            }
+            BlockEntity neighborBe = level.getBlockEntity(pos.relative(dir));
+            if (neighborBe == null || neighborBe instanceof FluidTankBlockEntity) {
+                continue;
+            }
+            neighborBe.getCapability(ForgeCapabilities.FLUID_HANDLER, dir.getOpposite()).ifPresent(target -> {
+                FluidStack toPush = tankBe.tank.drain(FluidPipeCore.MAX_TRANSFER_MB_PER_TICK, IFluidHandler.FluidAction.SIMULATE);
+                if (toPush.isEmpty()) {
+                    return;
+                }
+                int filled = target.fill(toPush, IFluidHandler.FluidAction.EXECUTE);
+                if (filled > 0) {
+                    tankBe.tank.drain(filled, IFluidHandler.FluidAction.EXECUTE);
+                    tankBe.setChanged();
+                }
+            });
+        }
     }
 
     @Override
@@ -66,6 +107,7 @@ public class FluidTankBlockEntity extends BlockEntity {
         CompoundTag tankTag = new CompoundTag();
         tank.writeToNBT(tankTag);
         tag.put(TAG_TANK, tankTag);
+        tag.putBoolean(TAG_AUTO_OUTPUT, autoOutput);
     }
 
     @Override
@@ -74,5 +116,6 @@ public class FluidTankBlockEntity extends BlockEntity {
         if (tag.contains(TAG_TANK)) {
             tank.readFromNBT(tag.getCompound(TAG_TANK));
         }
+        this.autoOutput = tag.getBoolean(TAG_AUTO_OUTPUT);
     }
 }
