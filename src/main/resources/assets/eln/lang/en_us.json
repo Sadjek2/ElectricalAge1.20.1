@@ -278,5 +278,14 @@
   "item.eln.electrical_fuse_20a_50v": "Electrical Fuse (20A / 50V)",
   "item.eln.electrical_fuse_25a_200v": "Electrical Fuse (25A / 200V)",
   "item.eln.electrical_fuse_40a_800v": "Electrical Fuse (40A / 800V)",
-  "item.eln.blown_electrical_fuse": "Blown Electrical Fuse"
+  "item.eln.blown_electrical_fuse": "Blown Electrical Fuse",
+  "block.eln.thermal_cable": "Copper Thermal Cable",
+  "block.eln.heat_furnace": "Stone Heat Furnace",
+  "item.eln.combustion_chamber": "Combustion Chamber",
+  "tooltip.eln.combustion_chamber.desc": "Increases Stone Heat Furnace nominal thermal power.",
+  "tooltip.eln.combustion_chamber.bonus": "+%s W per chamber (max %s)",
+  "gui.eln.heat_furnace.fuel_on": "Fuel: ON",
+  "gui.eln.heat_furnace.fuel_off": "Fuel: OFF",
+  "gui.eln.heat_furnace.ctrl_local": "Ctrl: Local",
+  "gui.eln.heat_furnace.ctrl_ext": "Ctrl: Ext 0-5V"
 }

@@ -278,5 +278,14 @@
   "item.eln.electrical_fuse_20a_50v": "Предохранитель (20А / 50В)",
   "item.eln.electrical_fuse_25a_200v": "Предохранитель (25А / 200В)",
   "item.eln.electrical_fuse_40a_800v": "Предохранитель (40А / 800В)",
-  "item.eln.blown_electrical_fuse": "Перегоревший предохранитель"
+  "item.eln.blown_electrical_fuse": "Перегоревший предохранитель",
+  "block.eln.thermal_cable": "Медный тепловой кабель",
+  "block.eln.heat_furnace": "Каменный теплогенератор",
+  "item.eln.combustion_chamber": "Камера сгорания",
+  "tooltip.eln.combustion_chamber.desc": "Увеличивает номинальную тепловую мощность каменного теплогенератора.",
+  "tooltip.eln.combustion_chamber.bonus": "+%s Вт за камеру (макс. %s)",
+  "gui.eln.heat_furnace.fuel_on": "Топливо: ВКЛ",
+  "gui.eln.heat_furnace.fuel_off": "Топливо: ВЫКЛ",
+  "gui.eln.heat_furnace.ctrl_local": "Упр.: Локал.",
+  "gui.eln.heat_furnace.ctrl_ext": "Упр.: Внеш. 0-5В"
 }

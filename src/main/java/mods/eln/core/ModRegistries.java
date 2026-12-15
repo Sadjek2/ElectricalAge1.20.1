@@ -245,6 +245,9 @@ public final class ModRegistries {
                         output.accept(mods.eln.storagebattery.StorageBatteryRegistries.STORAGE_BATTERY_MV_ITEM.get());
                         output.accept(mods.eln.cooling.CoolingRegistries.PASSIVE_THERMAL_DISSIPATOR_ITEM.get());
                         output.accept(mods.eln.cooling.CoolingRegistries.ACTIVE_THERMAL_DISSIPATOR_ITEM.get());
+                        output.accept(mods.eln.thermal.ThermalRegistries.THERMAL_CABLE_ITEM.get());
+                        output.accept(mods.eln.thermal.ThermalRegistries.HEAT_FURNACE_ITEM.get());
+                        output.accept(mods.eln.thermal.ThermalRegistries.COMBUSTION_CHAMBER_ITEM.get());
                         // Generators & mechanical transmission
                         output.accept(FUEL_GENERATOR_50V_ITEM.get());
                         output.accept(FUEL_GENERATOR_200V_ITEM.get());
