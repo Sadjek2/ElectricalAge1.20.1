@@ -8,6 +8,7 @@
 
 ### [2026-12-15]
 #### Changed
+- Обновлены скрипты настройки окружения [setup.ps1](scripts/setup.ps1), [setup.sh](scripts/setup.sh) и документация в [README.md](README.md): референс `reference/eln-1.7.10/` переведён на форк `TheBuilderBoy76/ElectricalAge`, добавлен технический справочник `reference/eln2/` (`age-series/ElectricalAge2`) и инструкции по их клонированию/обновлению.
 - Удалена из индекса Git локальная референсная копия `reference/eln-1.7.10/` (`git rm -r --cached`), чтобы она оставалась исключительно локальной согласно `.gitignore` и `README.md`.
 
 ### [2026-12-14] — Разработчик: `heck43`
