@@ -66,7 +66,7 @@ src/
 ```
 
 ### Фактически реализованные модульные пакеты (изолированные `*Registries`, подключаются одной строкой в `ElnMod.java`)
-`battery/`, `breaker/`, `capacitor/`, `furnace/`, `mechanical/` (сеть валов, ручной вал, динамо), `ore/`, `redstoneio/`, `relaydiode/`, `solar/`, `sound/` (43 звука, затухание, зацикленные звуки), `transformer/` (силовой трансформатор с GUI), `wiki/`; общий конфиг симуляции — `core/ElnConfig` (`config/eln-common.toml`, секция `simulation`).
+`battery/`, `breaker/`, `cable/`, `capacitor/`, `cooling/`, `furnace/`, `fuse/`, `machines/`, `mechanical/` (сеть валов, ручной вал, динамо), `ore/`, `redstoneio/`, `relaydiode/`, `solar/`, `sound/` (43 звука, затухание, зацикленные звуки), `storagebattery/`, `thermal/` (каменный теплогенератор и медный тепловой кабель), `transformer/` (силовой трансформатор с GUI), `wiki/`; общий конфиг симуляции — `core/ElnConfig` (`config/eln-common.toml`, секция `simulation`).
 
 ---
 

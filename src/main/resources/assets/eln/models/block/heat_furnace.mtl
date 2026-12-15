@@ -9,7 +9,6 @@ Ni 1.000000
 d 1.000000
 illum 2
 map_Kd eln:block/all
-map_d all.png
 
 newmtl Material.002
 Ns 92.156863
@@ -20,4 +19,3 @@ Ni 1.000000
 d 1.000000
 illum 2
 map_Kd eln:block/all
-map_d all.png

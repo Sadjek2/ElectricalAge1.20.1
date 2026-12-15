@@ -154,7 +154,7 @@ public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> 
 
         String telemetry = String.format(
                 Locale.ROOT,
-                "T: %.1f C  P: %d/%d W",
+                "T:%.0fC %d/%dW",
                 menu.getTemperatureAbsC(),
                 menu.getPowerW(),
                 menu.getNominalPowerW()
@@ -163,11 +163,11 @@ public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> 
 
         String modeLine;
         if (menu.isControlExternal()) {
-            modeLine = String.format(Locale.ROOT, "Ext 0-5V | Gain: %d%%", menu.getGainPct());
+            modeLine = String.format(Locale.ROOT, "Ext 0-5V (%d%%)", menu.getGainPct());
         } else if (menu.hasRegulator()) {
-            modeLine = String.format(Locale.ROOT, "Target: %d C | %d%%", menu.getTargetTempAbsC(), menu.getGainPct());
+            modeLine = String.format(Locale.ROOT, "Set:%dC (%d%%)", menu.getTargetTempAbsC(), menu.getGainPct());
         } else {
-            modeLine = String.format(Locale.ROOT, "Manual | Gain: %d%%", menu.getGainPct());
+            modeLine = String.format(Locale.ROOT, "Manual (%d%%)", menu.getGainPct());
         }
         graphics.drawString(font, modeLine, 8, 60, 0x404040, false);
     }

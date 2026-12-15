@@ -56,7 +56,7 @@ public class HeatFurnaceCore {
     /**
      * Series thermal resistance (K/W) tuned for unconditional non-oscillatory stability on
      * the 20 Hz slow thermal step ({@code dt = 0.05 s}) when connected to {@link ThermalCableCore}
-     * ({@code 0.001 K/W}) or {@link mods.eln.cooling.ThermalDissipatorCore}.
+     * ({@code 0.002 K/W}) or {@link mods.eln.cooling.ThermalDissipatorCore}.
      */
     public static final double THERMAL_RS = 0.002;
 
@@ -309,7 +309,8 @@ public class HeatFurnaceCore {
      * @return {@code true} if the insulation melted (caller should consume the insulation item)
      */
     public boolean applyThermalInsulation(double conductionFactor, double maxTempRelC) {
-        if (conductionFactor <= 0.0 || !Double.isFinite(conductionFactor) || conductionFactor >= 1.0) {
+        if (conductionFactor <= 0.0 || !Double.isFinite(conductionFactor) || conductionFactor >= 1.0
+                || Double.isNaN(maxTempRelC)) {
             thermalLoad.setRp(BASE_THERMAL_RP);
             return false;
         }

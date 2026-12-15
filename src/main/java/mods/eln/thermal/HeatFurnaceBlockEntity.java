@@ -69,6 +69,8 @@ public class HeatFurnaceBlockEntity extends BlockEntity implements IElnElectrica
     private static final String TAG_HIT_LAST = "ElnHeatFurnaceHitLast";
 
     private final HeatFurnaceCore core;
+    private double lastSavedTempRel = 0.0;
+    private double lastSavedCombustibleJ = 0.0;
 
     private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
         @Override
@@ -275,12 +277,13 @@ public class HeatFurnaceBlockEntity extends BlockEntity implements IElnElectrica
                 int burnTicks = ForgeHooks.getBurnTime(fuelStack, RecipeType.SMELTING);
                 double energyJ = HeatFurnaceCore.getFuelEnergyJ(burnTicks);
                 if (energyJ > 0.0 && core.feedFuelEnergyJ(energyJ)) {
+                    boolean wasLavaBucket = fuelStack.is(Items.LAVA_BUCKET);
                     ItemStack remainder = fuelStack.getCraftingRemainingItem();
                     fuelStack.shrink(1);
                     if (fuelStack.isEmpty()) {
                         if (!remainder.isEmpty()) {
                             inventory.setStackInSlot(SLOT_FUEL, remainder);
-                        } else if (fuelStack.is(Items.LAVA_BUCKET)) {
+                        } else if (wasLavaBucket) {
                             inventory.setStackInSlot(SLOT_FUEL, new ItemStack(Items.BUCKET));
                         }
                     }
@@ -292,14 +295,25 @@ public class HeatFurnaceBlockEntity extends BlockEntity implements IElnElectrica
 
     @Override
     public void postSimulatorStep(double dtSeconds) {
+        boolean dirty = false;
         if (level != null && !level.isClientSide()) {
             BlockState state = getBlockState();
             boolean shouldBeLit = core.isLit();
             if (state.hasProperty(HeatFurnaceBlock.LIT) && state.getValue(HeatFurnaceBlock.LIT) != shouldBeLit) {
                 level.setBlock(worldPosition, state.setValue(HeatFurnaceBlock.LIT, shouldBeLit), Block.UPDATE_ALL);
+                dirty = true;
             }
         }
-        setChanged();
+        double tempRel = core.getTemperatureRelC();
+        double fuelJ = core.getCombustibleEnergyJ();
+        if (Math.abs(tempRel - lastSavedTempRel) >= 0.25 || Math.abs(fuelJ - lastSavedCombustibleJ) >= 10.0) {
+            lastSavedTempRel = tempRel;
+            lastSavedCombustibleJ = fuelJ;
+            dirty = true;
+        }
+        if (dirty) {
+            setChanged();
+        }
     }
 
     // --- GUI Packet Actions ---
@@ -434,12 +448,14 @@ public class HeatFurnaceBlockEntity extends BlockEntity implements IElnElectrica
         }
         core.setTakeFuel(tag.getBoolean(TAG_TAKE_FUEL));
         core.setControlExternal(tag.getBoolean(TAG_CONTROL_EXTERNAL));
+        syncUpgradesToCore();
         if (tag.contains(TAG_ERR_INTEGRATED)) {
             core.setErrorIntegrated(tag.getDouble(TAG_ERR_INTEGRATED));
         }
         if (tag.contains(TAG_HIT_LAST)) {
             core.setHitLast(tag.getDouble(TAG_HIT_LAST));
         }
-        syncUpgradesToCore();
+        lastSavedTempRel = core.getTemperatureRelC();
+        lastSavedCombustibleJ = core.getCombustibleEnergyJ();
     }
 }
