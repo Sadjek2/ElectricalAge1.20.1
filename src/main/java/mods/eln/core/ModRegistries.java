@@ -292,6 +292,11 @@ public final class ModRegistries {
                             }
                         }
                         output.accept(mods.eln.integration.IntegrationRegistries.FE_CONVERTER_ITEM.get());
+                        output.accept(mods.eln.largemachines.LargeMachinesRegistries.GRID_SWITCH_ITEM.get());
+                        output.accept(mods.eln.largemachines.LargeMachinesRegistries.GRID_TRANSFORMER_ITEM.get());
+                        output.accept(mods.eln.largemachines.LargeMachinesRegistries.LARGE_WIND_TURBINE_ITEM.get());
+                        output.accept(mods.eln.largemachines.LargeMachinesRegistries.LARGE_SHAFT_MOTOR_ITEM.get());
+                        mods.eln.largemachines.LargeMachinesRegistries.TURBINE_ITEMS.values().forEach(i -> output.accept(i.get()));
                     })
                     .build()
     );

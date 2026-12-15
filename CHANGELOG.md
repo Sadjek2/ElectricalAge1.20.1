@@ -7,6 +7,11 @@
 ## [Unreleased]
 
 ### [2026-12-16]
+#### Added
+- **Разъединитель/преобразователь ЛЭП и крупные турбины/моторы (`mods.eln.largemachines`, задача #28):**
+  - Портированы 51.2 кВ сетевой разъединитель ЛЭП (`grid_switch`, [GridSwitchCore.java](src/main/java/mods/eln/largemachines/GridSwitchCore.java)) с ручным и `0–5 В` управлением и высоковольтный сетевой трансформатор (`grid_transformer`, `120 кВ <-> 30 кВ`, [GridTransformerCore.java](src/main/java/mods/eln/largemachines/GridTransformerCore.java)).
+  - Портированы крупные приводные турбины и моторы на `ShaftNetwork` ([LargeTurbineCore.java](src/main/java/mods/eln/largemachines/LargeTurbineCore.java): `large_steam_turbine`, `large_gas_turbine`, `radial_motor` с `PreciseFluidTank` и `IFluidHandler`), 200 В / 10 кВт крупный ветрогенератор (`large_wind_turbine`, [LargeWindTurbineCore.java](src/main/java/mods/eln/largemachines/LargeWindTurbineCore.java)) и 800 В / 10 кВт вальный электродвигатель (`large_shaft_motor`, [LargeShaftMotorCore.java](src/main/java/mods/eln/largemachines/LargeShaftMotorCore.java)).
+  - Подключён [LargeMachinesRegistries.java](src/main/java/mods/eln/largemachines/LargeMachinesRegistries.java) в `ElnMod` и `ENERGY_TAB`, добавлены блокстейты/модели/текстуры из 1.7.10/таблицы лута, локализация `en_us`/`ru_ru` и тесты [LargeMachinesCoresTest.java](src/test/java/mods/eln/largemachines/LargeMachinesCoresTest.java).
 #### Fixed
 - **Уникальные иконки и верхние маркировки логических, пассивных и MQTT-элементов (`mods.eln.logic`, `passives`, `mqtt`):**
   - Перенесены 28 оригинальных 2D-иконок из `reference/eln-1.7.10`: 11 логических чипов (`not_gate`..`signal_trimmer`), 15 пассивных/коммутационных элементов (`cable_hub`, `power_socket`, `power_resistor`, `rheostat`, `thermistor`, `signal_inductor`, `power_inductor`, `electrical_relay_mv/hv/vhv`, `current_relay`, `hv_switch_200v/800v`, `creative_voltage/current_source`) и 2 MQTT-устройства (`mqtt_energy_meter`, `mqtt_signal_controller`).

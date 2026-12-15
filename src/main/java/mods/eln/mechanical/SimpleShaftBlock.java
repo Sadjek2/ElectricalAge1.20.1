@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
@@ -34,7 +35,9 @@ public class SimpleShaftBlock extends BaseEntityBlock {
 
     public SimpleShaftBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+        if (this.stateDefinition.getProperties().contains(FACING)) {
+            this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+        }
     }
 
     @Override
@@ -59,6 +62,9 @@ public class SimpleShaftBlock extends BaseEntityBlock {
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (!state.hasProperty(FACING)) {
+            return Shapes.block();
+        }
         return switch (state.getValue(FACING).getAxis()) {
             case X -> SHAPE_X;
             case Y -> SHAPE_Y;

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/radial_motor"
+    },
+    "facing=east": {
+      "model": "eln:block/radial_motor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eln:block/radial_motor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eln:block/radial_motor",
+      "y": 270
+    }
+  }
+}

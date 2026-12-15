@@ -515,5 +515,12 @@
   "block.eln.motorized_floodlight": "200V Motorized Floodlight",
   "block.eln.christmas_tree": "Christmas Tree",
   "block.eln.holiday_candle": "Holiday Candle",
-  "block.eln.string_lights": "String Lights"
+  "block.eln.string_lights": "String Lights",
+  "block.eln.grid_switch": "51.2kV Grid Switch",
+  "block.eln.grid_transformer": "HV Grid DC-DC Transformer",
+  "block.eln.large_wind_turbine": "Large Wind Turbine (200V / 10kW)",
+  "block.eln.large_shaft_motor": "Large Shaft Motor (800V / 10kW)",
+  "block.eln.large_steam_turbine": "Large Steam Turbine",
+  "block.eln.large_gas_turbine": "Large Gas Turbine",
+  "block.eln.radial_motor": "Radial Combustion Motor"
 }
