@@ -1,6 +1,7 @@
 package mods.eln.gridnode;
 
 import mods.eln.node.IElnElectricalNode;
+import mods.eln.node.WorldCircuitManager;
 import mods.eln.sim.ElectricalLoad;
 import mods.eln.sim.Simulator;
 import mods.eln.sim.destruct.IDestructible;
@@ -164,6 +165,38 @@ public class GridPoleBlockEntity extends BlockEntity implements IElnElectricalNo
         core.detachFromSimulator(simulator);
         if (this.attachedSimulator == simulator) {
             this.attachedSimulator = null;
+        }
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide()) {
+            WorldCircuitManager.register(level, this);
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        if (level != null && !level.isClientSide()) {
+            WorldCircuitManager.unregister(level, this);
+        }
+        super.setRemoved();
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        if (level != null && !level.isClientSide()) {
+            WorldCircuitManager.unregister(level, this);
+        }
+        super.onChunkUnloaded();
+    }
+
+    @Override
+    public void setBlockState(BlockState state) {
+        super.setBlockState(state);
+        if (level != null && !level.isClientSide()) {
+            WorldCircuitManager.refreshConnections(level, this);
         }
     }
 
