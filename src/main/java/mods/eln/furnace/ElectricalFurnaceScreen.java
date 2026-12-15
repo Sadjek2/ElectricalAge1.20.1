@@ -1,5 +1,6 @@
 package mods.eln.furnace;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import mods.eln.sim.PhysicalConstant;
 import net.minecraft.client.gui.GuiGraphics;
@@ -130,29 +131,28 @@ public class ElectricalFurnaceScreen extends AbstractContainerScreen<ElectricalF
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
-        ElnGuiWidgets.drawPlayerInventorySlots(g, leftPos, topPos);
+        ElnGuiTheme theme = ElnGuiTheme.FURNACE_IRON;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawInventorySeparator(g, leftPos, topPos, imageWidth, 80, theme);
+        ElnGuiWidgets.drawThemedPlayerInventorySlots(g, leftPos, topPos, theme);
 
         // Machine slots
-        ElnGuiWidgets.drawSlot(g, leftPos + ElectricalFurnaceMenu.INPUT_SLOT_X, topPos + ElectricalFurnaceMenu.INPUT_SLOT_Y);
-        ElnGuiWidgets.drawSlot(g, leftPos + ElectricalFurnaceMenu.OUTPUT_SLOT_X, topPos + ElectricalFurnaceMenu.OUTPUT_SLOT_Y);
-        ElnGuiWidgets.drawSlot(g, leftPos + ElectricalFurnaceMenu.HEATER_SLOT_X, topPos + ElectricalFurnaceMenu.HEATER_SLOT_Y);
-        ElnGuiWidgets.drawSlot(g, leftPos + ElectricalFurnaceMenu.REGULATOR_SLOT_X, topPos + ElectricalFurnaceMenu.REGULATOR_SLOT_Y);
-        ElnGuiWidgets.drawSlot(g, leftPos + ElectricalFurnaceMenu.INSULATION_SLOT_X, topPos + ElectricalFurnaceMenu.INSULATION_SLOT_Y);
+        ElnGuiWidgets.drawThemedSlot(g, leftPos + ElectricalFurnaceMenu.INPUT_SLOT_X, topPos + ElectricalFurnaceMenu.INPUT_SLOT_Y, theme);
+        ElnGuiWidgets.drawThemedSlot(g, leftPos + ElectricalFurnaceMenu.OUTPUT_SLOT_X, topPos + ElectricalFurnaceMenu.OUTPUT_SLOT_Y, theme);
+        ElnGuiWidgets.drawAccentSlot(g, leftPos + ElectricalFurnaceMenu.HEATER_SLOT_X, topPos + ElectricalFurnaceMenu.HEATER_SLOT_Y, theme);
+        ElnGuiWidgets.drawThemedSlot(g, leftPos + ElectricalFurnaceMenu.REGULATOR_SLOT_X, topPos + ElectricalFurnaceMenu.REGULATOR_SLOT_Y, theme);
+        ElnGuiWidgets.drawThemedSlot(g, leftPos + ElectricalFurnaceMenu.INSULATION_SLOT_X, topPos + ElectricalFurnaceMenu.INSULATION_SLOT_Y, theme);
+
+        // Recessed readout box
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 89, topPos + 51, 42, 24, theme);
 
         // Smelting progress bar
-        g.fill(leftPos + PROG_X, topPos + PROG_Y, leftPos + PROG_X + PROG_W, topPos + PROG_Y + PROG_H, 0xFF404040);
-        g.fill(leftPos + PROG_X + 1, topPos + PROG_Y + 1, leftPos + PROG_X + PROG_W - 1, topPos + PROG_Y + PROG_H - 1, 0xFF282828);
-        int fillW = (int) Math.round(menu.getSmeltProgress() * (PROG_W - 2));
-        if (fillW > 0) {
-            g.fill(leftPos + PROG_X + 1, topPos + PROG_Y + 1,
-                    leftPos + PROG_X + 1 + fillW, topPos + PROG_Y + PROG_H - 1, 0xFFFF9500);
-        }
+        ElnGuiWidgets.drawThemedHorizontalGauge(g, leftPos + PROG_X, topPos + PROG_Y, PROG_W, PROG_H, menu.getSmeltProgress(), 0xFFFF9500, theme);
 
         // Temperature gauge (0..800 °C relative)
         double tempFrac = menu.getTemperatureRel() / ElectricalFurnaceLogic.MAX_TARGET_TEMP_REL;
         int tempColor = tempFrac > 0.75 ? 0xFFFF3B30 : (tempFrac > 0.35 ? 0xFFFF8C00 : 0xFFE86A17);
-        ElnGuiWidgets.drawVerticalBar(g, leftPos + TEMP_X, topPos + BAR_Y, BAR_W, BAR_H, tempFrac, tempColor);
+        ElnGuiWidgets.drawThemedVerticalGauge(g, leftPos + TEMP_X, topPos + BAR_Y, BAR_W, BAR_H, tempFrac, tempColor, theme);
 
         // Target temperature setpoint line
         double targetFrac = Math.max(0.0, Math.min(1.0,
@@ -163,18 +163,19 @@ public class ElectricalFurnaceScreen extends AbstractContainerScreen<ElectricalF
         // Voltage supply bar
         double voltFrac = menu.hasHeatingElement() ? (menu.getVoltage() / menu.getNominalVoltage()) : 0.0;
         int voltColor = voltFrac > 1.1 ? 0xFFFF3B30 : 0xFF38B6FF;
-        ElnGuiWidgets.drawVerticalBar(g, leftPos + VOLT_X, topPos + BAR_Y, BAR_W, BAR_H, voltFrac, voltColor);
+        ElnGuiWidgets.drawThemedVerticalGauge(g, leftPos + VOLT_X, topPos + BAR_Y, BAR_W, BAR_H, voltFrac, voltColor, theme);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.FURNACE_IRON;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, theme.labelColor, false);
 
         String tempText = String.format(Locale.ROOT, "%.0f°C", menu.getTemperatureAbs());
         String powerText = String.format(Locale.ROOT, "%.0fW", menu.getHeaterPower());
-        g.drawString(this.font, tempText, 92, 54, 0x202020, false);
-        g.drawString(this.font, powerText, 92, 64, 0x404040, false);
+        g.drawString(this.font, tempText, 92, 54, theme.readoutColor, false);
+        g.drawString(this.font, powerText, 92, 64, theme.mutedColor, false);
     }
 
     @Override

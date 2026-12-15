@@ -1,5 +1,6 @@
 package mods.eln.logic;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -48,15 +49,20 @@ public class SignalTrimmerScreen extends AbstractContainerScreen<SignalTrimmerMe
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiTheme theme = ElnGuiTheme.INSTRUMENT_LAB;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 14, topPos + 19, imageWidth - 28, 22, theme);
+        ElnGuiWidgets.drawThemedHorizontalGauge(g, leftPos + 18, topPos + 33, imageWidth - 36, 5,
+                voltage / SignalTrimmerCore.MAX_VOLTAGE, theme.accent, theme);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.INSTRUMENT_LAB;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
         String label = String.format(Locale.ROOT, "%.2f V", voltage);
         int w = this.font.width(label);
-        g.drawString(this.font, label, (imageWidth - w) / 2, 22, 0x105010, false);
+        g.drawString(this.font, label, (imageWidth - w) / 2, 22, theme.readoutColor, false);
     }
 
     @Override

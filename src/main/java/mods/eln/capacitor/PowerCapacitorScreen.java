@@ -1,5 +1,6 @@
 package mods.eln.capacitor;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -28,21 +29,25 @@ public class PowerCapacitorScreen extends AbstractContainerScreen<PowerCapacitor
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
-        ElnGuiWidgets.drawPlayerInventorySlots(g, leftPos, topPos);
+        ElnGuiTheme theme = ElnGuiTheme.HV_SWITCHGEAR;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawInventorySeparator(g, leftPos, topPos, imageWidth, 80, theme);
+        ElnGuiWidgets.drawThemedPlayerInventorySlots(g, leftPos, topPos, theme);
 
-        ElnGuiWidgets.drawSlot(g, leftPos + PowerCapacitorMenu.REDSTONE_SLOT_X, topPos + PowerCapacitorMenu.REDSTONE_SLOT_Y);
-        ElnGuiWidgets.drawSlot(g, leftPos + PowerCapacitorMenu.DIELECTRIC_SLOT_X, topPos + PowerCapacitorMenu.DIELECTRIC_SLOT_Y);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 6, topPos + 17, 102, 61, theme);
+        ElnGuiWidgets.drawAccentSlot(g, leftPos + PowerCapacitorMenu.REDSTONE_SLOT_X, topPos + PowerCapacitorMenu.REDSTONE_SLOT_Y, theme);
+        ElnGuiWidgets.drawAccentSlot(g, leftPos + PowerCapacitorMenu.DIELECTRIC_SLOT_X, topPos + PowerCapacitorMenu.DIELECTRIC_SLOT_Y, theme);
 
         double pct = menu.getChargePercent() / 100.0;
-        int color = pct > 0.9 ? 0xFFE6A100 : 0xFF2EA043;
-        ElnGuiWidgets.drawVerticalBar(g, leftPos + BAR_X, topPos + BAR_Y, BAR_W, BAR_H, pct, color);
+        int color = pct > 0.9 ? 0xFFE6A100 : 0xFF4CE07A;
+        ElnGuiWidgets.drawThemedVerticalGauge(g, leftPos + BAR_X, topPos + BAR_Y, BAR_W, BAR_H, pct, color, theme);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.HV_SWITCHGEAR;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, theme.labelColor, false);
 
         String capLine = "C: " + formatUnit(menu.getCapacitance(), "F");
         String nomLine = "Unom: " + formatUnit(menu.getNominalVoltage(), "V");
@@ -53,12 +58,12 @@ public class PowerCapacitorScreen extends AbstractContainerScreen<PowerCapacitor
         String pwrLine = "P: " + stateTag + formatUnit(Math.abs(power), "W");
         String energyLine = "E: " + formatUnit(menu.getEnergy(), "J");
 
-        g.drawString(this.font, capLine, 8, 18, 0x202020, false);
-        g.drawString(this.font, nomLine, 8, 28, 0x202020, false);
-        g.drawString(this.font, voltLine, 8, 38, 0x202020, false);
-        g.drawString(this.font, currLine, 8, 48, 0x202020, false);
-        g.drawString(this.font, pwrLine, 8, 58, 0x202020, false);
-        g.drawString(this.font, energyLine, 8, 68, 0x202020, false);
+        g.drawString(this.font, capLine, 9, 19, theme.mutedColor, false);
+        g.drawString(this.font, nomLine, 9, 29, theme.mutedColor, false);
+        g.drawString(this.font, voltLine, 9, 39, theme.readoutColor, false);
+        g.drawString(this.font, currLine, 9, 49, theme.labelColor, false);
+        g.drawString(this.font, pwrLine, 9, 59, theme.labelColor, false);
+        g.drawString(this.font, energyLine, 9, 69, theme.readoutColor, false);
     }
 
     @Override

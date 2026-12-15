@@ -1,5 +1,6 @@
 package mods.eln.lighting;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -72,25 +73,31 @@ public class LampSocketScreen extends AbstractContainerScreen<LampSocketMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
-        ElnGuiWidgets.drawPlayerInventorySlots(g, leftPos, topPos);
-        ElnGuiWidgets.drawSlot(g, leftPos + LampSocketMenu.BULB_SLOT_X, topPos + LampSocketMenu.BULB_SLOT_Y);
-        ElnGuiWidgets.drawSlot(g, leftPos + LampSocketMenu.CABLE_SLOT_X, topPos + LampSocketMenu.CABLE_SLOT_Y);
+        ElnGuiTheme theme = ElnGuiTheme.LIGHTING_WARM;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawInventorySeparator(g, leftPos, topPos, imageWidth, 80, theme);
+        ElnGuiWidgets.drawThemedPlayerInventorySlots(g, leftPos, topPos, theme);
+        ElnGuiWidgets.drawAccentSlot(g, leftPos + LampSocketMenu.BULB_SLOT_X, topPos + LampSocketMenu.BULB_SLOT_Y, theme);
+        ElnGuiWidgets.drawThemedSlot(g, leftPos + LampSocketMenu.CABLE_SLOT_X, topPos + LampSocketMenu.CABLE_SLOT_Y, theme);
+
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 52, topPos + 56, 114, 21, theme);
+        ElnGuiWidgets.drawStatusLed(g, leftPos + 158, topPos + 61, menu.getLightLevel() > 0, 0xFFFFD166, 0xFF3E352B);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.LIGHTING_WARM;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, theme.labelColor, false);
 
-        g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.slot_bulb"), 6, 24, 0x555555, false);
-        g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.slot_cable"), 6, 48, 0x555555, false);
+        g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.slot_bulb"), 6, 24, theme.mutedColor, false);
+        g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.slot_cable"), 6, 48, theme.mutedColor, false);
 
         String info = String.format(Locale.ROOT, "%.1f V | L:%d | %.0f%%",
                 menu.getVoltage(), menu.getLightLevel(), menu.getBulbLifePercent());
-        g.drawString(this.font, info, 54, 58, 0x202020, false);
+        g.drawString(this.font, info, 55, 58, theme.readoutColor, false);
         if (!menu.hasCable()) {
-            g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.no_cable"), 54, 68, 0xA03030, false);
+            g.drawString(this.font, Component.translatable("gui.eln.lamp_socket.no_cable"), 55, 68, 0xFFFF6B6B, false);
         }
     }
 

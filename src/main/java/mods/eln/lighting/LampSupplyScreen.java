@@ -1,5 +1,6 @@
 package mods.eln.lighting;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -81,14 +82,18 @@ public class LampSupplyScreen extends AbstractContainerScreen<LampSupplyMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiTheme theme = ElnGuiTheme.LIGHTING_WARM;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 8, topPos + imageHeight - 20, imageWidth - 16, 14, theme);
+        ElnGuiWidgets.drawStatusLed(g, leftPos + imageWidth - 18, topPos + imageHeight - 15, menu.getVoltage() > 1.0, 0xFFFFD166, 0xFF3E352B);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.LIGHTING_WARM;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
         String stats = String.format(Locale.ROOT, "%.1f V | %.0f W", menu.getVoltage(), menu.getPower());
-        g.drawString(this.font, stats, 12, imageHeight - 16, 0x202020, false);
+        g.drawString(this.font, stats, 12, imageHeight - 17, theme.readoutColor, false);
     }
 
     @Override

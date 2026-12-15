@@ -1,5 +1,6 @@
 package mods.eln.mqtt;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -88,20 +89,29 @@ public class MqttSignalControllerScreen extends AbstractContainerScreen<MqttSign
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiTheme theme = ElnGuiTheme.SCADA_TELEMETRY;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        for (int i = 0; i < MqttSignalControllerCore.PORT_COUNT; i++) {
+            int rowY = topPos + 43 + i * 22;
+            ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 120, rowY, 44, 15, theme);
+            ElnGuiWidgets.drawStatusLed(g, leftPos + 157, rowY + 5, outputModes[i], 0xFF4CE07A, 0xFF5AD1F5);
+        }
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 8, topPos + 129, imageWidth - 16, 14, theme);
+        ElnGuiWidgets.drawStatusLed(g, leftPos + imageWidth - 18, topPos + 134, menu.isMqttConnected(), 0xFF4CE07A, 0xFFFF5252);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.SCADA_TELEMETRY;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
         for (int i = 0; i < MqttSignalControllerCore.PORT_COUNT; i++) {
             int y = 47 + i * 22;
-            g.drawString(this.font, PORT_LABELS[i], 12, y, 0x303030, false);
+            g.drawString(this.font, PORT_LABELS[i], 12, y, theme.labelColor, false);
             String vStr = String.format(Locale.ROOT, "%.1fV", menu.getMeasuredVoltage(i));
-            g.drawString(this.font, vStr, 124, y, 0x202020, false);
+            g.drawString(this.font, vStr, 124, y, theme.readoutColor, false);
         }
         String status = menu.isMqttConnected() ? "MQTT: Connected" : "MQTT: Offline";
-        g.drawString(this.font, status, 12, 132, menu.isMqttConnected() ? 0x106010 : 0x803030, false);
+        g.drawString(this.font, status, 12, 132, menu.isMqttConnected() ? 0xFF5CE094 : 0xFFFF6B6B, false);
     }
 
     @Override

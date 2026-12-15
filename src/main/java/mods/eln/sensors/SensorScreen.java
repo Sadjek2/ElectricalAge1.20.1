@@ -1,5 +1,6 @@
 package mods.eln.sensors;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -128,22 +129,26 @@ public class SensorScreen extends AbstractContainerScreen<SensorMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiTheme theme = ElnGuiTheme.INSTRUMENT_LAB;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 8, topPos + 118, imageWidth - 16, 22, theme);
+        ElnGuiWidgets.drawThemedHorizontalGauge(g, leftPos + 12, topPos + 133, imageWidth - 24, 5, menu.getOutputVoltage() / 5.0, theme.accent, theme);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, 8, 6, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.INSTRUMENT_LAB;
+        g.drawString(this.font, this.title, 8, 6, theme.titleColor, false);
 
         SensorVariant variant = menu.getVariant();
         int rangeY = variant.isSinglePortOnly() ? 36 : 70;
-        g.drawString(this.font, Component.translatable("gui.eln.sensor.low"), 10, rangeY, 0x404040, false);
-        g.drawString(this.font, Component.translatable("gui.eln.sensor.high"), 10, rangeY + 20, 0x404040, false);
+        g.drawString(this.font, Component.translatable("gui.eln.sensor.low"), 10, rangeY, theme.labelColor, false);
+        g.drawString(this.font, Component.translatable("gui.eln.sensor.high"), 10, rangeY + 20, theme.labelColor, false);
 
         String unit = resolveUnit(variant, menu.getModeOrdinal());
         String measuredLine = String.format(Locale.ROOT, "%.2f %s -> %.2f V",
                 menu.getMeasuredValue(), unit, menu.getOutputVoltage());
-        g.drawString(this.font, measuredLine, 10, 124, 0x1E5AA8, false);
+        g.drawString(this.font, measuredLine, 12, 122, theme.readoutColor, false);
     }
 
     private static String resolveUnit(SensorVariant variant, int modeOrd) {

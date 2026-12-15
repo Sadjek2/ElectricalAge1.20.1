@@ -1,5 +1,6 @@
 package mods.eln.solar;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -30,49 +31,55 @@ public class SolarPanelScreen extends AbstractContainerScreen<SolarPanelMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
-        ElnGuiWidgets.drawSlot(g, leftPos + 68, topPos + 35);
-        ElnGuiWidgets.drawPlayerInventorySlots(g, leftPos, topPos);
+        ElnGuiTheme theme = ElnGuiTheme.SOLAR_PHOTOVOLTAIC;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawInventorySeparator(g, leftPos, topPos, imageWidth, 80, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 6, topPos + 19, 57, 57, theme);
+        ElnGuiWidgets.drawAccentSlot(g, leftPos + 68, topPos + 35, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 123, topPos + 34, 44, 18, theme);
+        ElnGuiWidgets.drawThemedPlayerInventorySlots(g, leftPos, topPos, theme);
 
         SolarPanelTier tier = menu.getTier();
         double minDeg = Math.toDegrees(tier.alphaMin);
         double maxDeg = Math.toDegrees(tier.alphaMax);
         double span = Math.max(1.0e-4, maxDeg - minDeg);
         double fraction = (menu.getPanelAlphaDegrees() - minDeg) / span;
-        int fillColor = menu.hasTracker() ? 0xFF3E8E41 : 0xFF2B7CE9;
-        ElnGuiWidgets.drawVerticalBar(
+        int fillColor = menu.hasTracker() ? 0xFF4CE07A : 0xFF4CA6E8;
+        ElnGuiWidgets.drawThemedVerticalGauge(
                 g,
                 leftPos + TRACKBAR_X,
                 topPos + TRACKBAR_Y,
                 TRACKBAR_W,
                 TRACKBAR_H,
                 fraction,
-                fillColor
+                fillColor,
+                theme
         );
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.SOLAR_PHOTOVOLTAIC;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
 
         int tiltDeg = (int) Math.round(menu.getPanelAlphaDegrees() - 90.0);
         int sunDeg = (int) Math.round(menu.getSolarAlphaDegrees() - 90.0);
         boolean isNight = Math.abs(sunDeg) > 90;
 
-        g.drawString(this.font, String.format(Locale.ROOT, "P: %.1f W", menu.getPower()), 8, 20, 0x202020, false);
-        g.drawString(this.font, String.format(Locale.ROOT, "U: %.1f V", menu.getVoltage()), 8, 31, 0x202020, false);
-        g.drawString(this.font, String.format(Locale.ROOT, "I: %.2f A", menu.getCurrent()), 8, 42, 0x202020, false);
-        g.drawString(this.font, String.format(Locale.ROOT, "Tilt: %d\u00B0", tiltDeg), 8, 53, 0x202020, false);
+        g.drawString(this.font, String.format(Locale.ROOT, "P: %.1f W", menu.getPower()), 9, 21, theme.readoutColor, false);
+        g.drawString(this.font, String.format(Locale.ROOT, "U: %.1f V", menu.getVoltage()), 9, 32, theme.labelColor, false);
+        g.drawString(this.font, String.format(Locale.ROOT, "I: %.2f A", menu.getCurrent()), 9, 43, theme.labelColor, false);
+        g.drawString(this.font, String.format(Locale.ROOT, "Tilt: %d\u00B0", tiltDeg), 9, 54, theme.mutedColor, false);
 
         String sunLine = isNight
                 ? "Sun: Night"
                 : String.format(Locale.ROOT, "Sun: %d\u00B0", sunDeg);
-        g.drawString(this.font, sunLine, 8, 64, isNight ? 0x606060 : 0x202020, false);
+        g.drawString(this.font, sunLine, 9, 65, isNight ? theme.mutedColor : 0xFFFFD166, false);
 
         if (menu.hasTracker()) {
-            g.drawString(this.font, "Auto", 126, 39, 0x1E7E34, false);
+            g.drawString(this.font, "Auto", 127, 39, 0xFF5CE094, false);
         } else {
-            g.drawString(this.font, String.format(Locale.ROOT, "%d%%", menu.getSkyLightPercent()), 126, 39, 0x404040, false);
+            g.drawString(this.font, String.format(Locale.ROOT, "%d%%", menu.getSkyLightPercent()), 127, 39, theme.readoutColor, false);
         }
     }
 
