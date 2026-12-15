@@ -248,6 +248,9 @@ public final class ModRegistries {
                         output.accept(mods.eln.thermal.ThermalRegistries.THERMAL_CABLE_ITEM.get());
                         output.accept(mods.eln.thermal.ThermalRegistries.HEAT_FURNACE_ITEM.get());
                         output.accept(mods.eln.thermal.ThermalRegistries.COMBUSTION_CHAMBER_ITEM.get());
+                        output.accept(mods.eln.thermal.ThermalRegistries.HEAT_TURBINE_50V_ITEM.get());
+                        output.accept(mods.eln.thermal.ThermalRegistries.HEAT_TURBINE_200V_ITEM.get());
+                        output.accept(mods.eln.thermal.ThermalRegistries.THERMAL_HEAT_EXCHANGER_ITEM.get());
                         // Generators & mechanical transmission
                         output.accept(FUEL_GENERATOR_50V_ITEM.get());
                         output.accept(FUEL_GENERATOR_200V_ITEM.get());

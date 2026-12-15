@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "eln:block/thermal_heat_exchanger", "y": 180 },
+    "facing=east":  { "model": "eln:block/thermal_heat_exchanger", "y": 270 },
+    "facing=south": { "model": "eln:block/thermal_heat_exchanger" },
+    "facing=west":  { "model": "eln:block/thermal_heat_exchanger", "y": 90 }
+  }
+}
