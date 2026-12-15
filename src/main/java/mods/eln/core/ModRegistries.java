@@ -262,6 +262,12 @@ public final class ModRegistries {
                         output.accept(mods.eln.mechanical.MechanicalRegistries.SIMPLE_SHAFT_ITEM.get());
                         output.accept(mods.eln.mechanical.MechanicalRegistries.CRANKABLE_SHAFT_ITEM.get());
                         output.accept(mods.eln.mechanical.MechanicalRegistries.MECHANICAL_GENERATOR_ITEM.get());
+                        for (mods.eln.gridnode.GridPoleVariant variant : mods.eln.gridnode.GridPoleVariant.values()) {
+                            var item = mods.eln.gridnode.GridRegistries.POLE_ITEMS.get(variant);
+                            if (item != null) {
+                                output.accept(item.get());
+                            }
+                        }
                     })
                     .build()
     );
