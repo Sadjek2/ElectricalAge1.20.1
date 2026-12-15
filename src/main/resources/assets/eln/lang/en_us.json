@@ -341,5 +341,17 @@
   "block.eln.rolling_shaft_machine": "Rolling Shaft Machine",
   "gui.eln.tachometer.min": "Min rad/s:",
   "gui.eln.tachometer.max": "Max rad/s:",
-  "gui.eln.tachometer.apply": "Apply Range"
+  "gui.eln.tachometer.apply": "Apply Range",
+  "block.eln.fluid_tank": "Fluid Tank",
+  "block.eln.fluid_pipe": "Fluid Pipe",
+  "item.eln.hot_water_bucket": "Hot Water Bucket",
+  "item.eln.cold_water_bucket": "Cold Water Bucket",
+  "item.eln.gasoline_bucket": "Gasoline Bucket",
+  "item.eln.diesel_bucket": "Diesel Bucket",
+  "item.eln.steam_bucket": "Steam Bucket",
+  "fluid_type.eln.hot_water": "Hot Water",
+  "fluid_type.eln.cold_water": "Cold Water",
+  "fluid_type.eln.gasoline": "Gasoline",
+  "fluid_type.eln.diesel": "Diesel",
+  "fluid_type.eln.steam": "Steam"
 }

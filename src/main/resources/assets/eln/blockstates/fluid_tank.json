@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "eln:block/fluid_tank" }
+  }
+}

@@ -341,5 +341,17 @@
   "block.eln.rolling_shaft_machine": "Механический прокатный станок",
   "gui.eln.tachometer.min": "Мин. рад/с:",
   "gui.eln.tachometer.max": "Макс. рад/с:",
-  "gui.eln.tachometer.apply": "Применить"
+  "gui.eln.tachometer.apply": "Применить",
+  "block.eln.fluid_tank": "Жидкостный резервуар",
+  "block.eln.fluid_pipe": "Жидкостная труба",
+  "item.eln.hot_water_bucket": "Ведро горячей воды",
+  "item.eln.cold_water_bucket": "Ведро холодной воды",
+  "item.eln.gasoline_bucket": "Ведро бензина",
+  "item.eln.diesel_bucket": "Ведро дизеля",
+  "item.eln.steam_bucket": "Ведро пара",
+  "fluid_type.eln.hot_water": "Горячая вода",
+  "fluid_type.eln.cold_water": "Холодная вода",
+  "fluid_type.eln.gasoline": "Бензин",
+  "fluid_type.eln.diesel": "Дизель",
+  "fluid_type.eln.steam": "Пар"
 }
