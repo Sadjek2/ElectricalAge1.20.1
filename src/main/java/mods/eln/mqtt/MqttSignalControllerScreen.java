@@ -1,12 +1,14 @@
 package mods.eln.mqtt;
 
-import mods.eln.client.screen.ElnGuiTheme;
+import mods.eln.ElnMod;
 import mods.eln.client.screen.ElnGuiWidgets;
+import mods.eln.client.screen.ElnInstrumentWidgets;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.Locale;
@@ -15,17 +17,21 @@ import java.util.Locale;
  * GUI screen for {@link MqttSignalControllerBlockEntity}.
  */
 public class MqttSignalControllerScreen extends AbstractContainerScreen<MqttSignalControllerMenu> {
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(ElnMod.MOD_ID, "textures/gui/mqtt_signal_controller.png");
     private static final String[] PORT_LABELS = {"F", "R", "B", "L"};
 
     private final boolean[] outputModes = new boolean[MqttSignalControllerCore.PORT_COUNT];
     private final double[] targets = new double[MqttSignalControllerCore.PORT_COUNT];
-    private final Button[] modeButtons = new Button[MqttSignalControllerCore.PORT_COUNT];
+    private final AbstractButton[] modeButtons = new AbstractButton[MqttSignalControllerCore.PORT_COUNT];
     private EditBox nameInput;
 
     public MqttSignalControllerScreen(MqttSignalControllerMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 148;
+        this.titleLabelX = 11;
+        this.titleLabelY = 6;
         for (int i = 0; i < MqttSignalControllerCore.PORT_COUNT; i++) {
             outputModes[i] = menu.isInitialOutput(i);
             targets[i] = menu.getInitialTarget(i);
@@ -35,7 +41,7 @@ public class MqttSignalControllerScreen extends AbstractContainerScreen<MqttSign
     @Override
     protected void init() {
         super.init();
-        this.nameInput = new EditBox(this.font, leftPos + 12, topPos + 20, 152, 16,
+        this.nameInput = new EditBox(this.font, leftPos + 12, topPos + 19, 152, 16,
                 Component.translatable("gui.eln.mqtt.name"));
         this.nameInput.setMaxLength(48);
         this.nameInput.setValue(menu.getInitialName());
@@ -44,22 +50,28 @@ public class MqttSignalControllerScreen extends AbstractContainerScreen<MqttSign
 
         for (int i = 0; i < MqttSignalControllerCore.PORT_COUNT; i++) {
             final int idx = i;
-            int y = topPos + 42 + i * 22;
-            modeButtons[i] = addRenderableWidget(Button.builder(getModeLabel(idx), b -> {
-                outputModes[idx] = !outputModes[idx];
-                modeButtons[idx].setMessage(getModeLabel(idx));
-                sendUpdate();
-            }).bounds(leftPos + 28, y, 48, 18).build());
+            int y = topPos + 40 + i * 21;
+            modeButtons[i] = addRenderableWidget(new ElnInstrumentWidgets.ToggleSwitchButton(
+                    leftPos + 26, y, 50, 17,
+                    getModeLabel(idx),
+                    () -> outputModes[idx],
+                    () -> {
+                        outputModes[idx] = !outputModes[idx];
+                        modeButtons[idx].setMessage(getModeLabel(idx));
+                        sendUpdate();
+                    }));
 
-            addRenderableWidget(Button.builder(Component.literal("-"), b -> {
-                targets[idx] = Math.max(0.0, Math.round((targets[idx] - 1.0) * 10.0) / 10.0);
-                sendUpdate();
-            }).bounds(leftPos + 80, y, 18, 18).build());
+            addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                    leftPos + 80, y, 17, 17, Component.literal("-"), () -> {
+                        targets[idx] = Math.max(0.0, Math.round((targets[idx] - 1.0) * 10.0) / 10.0);
+                        sendUpdate();
+                    }));
 
-            addRenderableWidget(Button.builder(Component.literal("+"), b -> {
-                targets[idx] = Math.min(5.0, Math.round((targets[idx] + 1.0) * 10.0) / 10.0);
-                sendUpdate();
-            }).bounds(leftPos + 100, y, 18, 18).build());
+            addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                    leftPos + 99, y, 17, 17, Component.literal("+"), () -> {
+                        targets[idx] = Math.min(5.0, Math.round((targets[idx] + 1.0) * 10.0) / 10.0);
+                        sendUpdate();
+                    }));
         }
     }
 
@@ -89,29 +101,27 @@ public class MqttSignalControllerScreen extends AbstractContainerScreen<MqttSign
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.SCADA_TELEMETRY;
-        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        g.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         for (int i = 0; i < MqttSignalControllerCore.PORT_COUNT; i++) {
-            int rowY = topPos + 43 + i * 22;
-            ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 120, rowY, 44, 15, theme);
-            ElnGuiWidgets.drawStatusLed(g, leftPos + 157, rowY + 5, outputModes[i], 0xFF4CE07A, 0xFF5AD1F5);
+            int rowY = topPos + 41 + i * 21;
+            g.fill(leftPos + 120, rowY, leftPos + 164, rowY + 15, 0xFF68645A);
+            g.fill(leftPos + 121, rowY + 1, leftPos + 163, rowY + 14, 0xFFDEDAD0);
+            ElnGuiWidgets.drawStatusLed(g, leftPos + 156, rowY + 5, outputModes[i], 0xFF34A853, 0xFF2E78B8);
         }
-        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 8, topPos + 129, imageWidth - 16, 14, theme);
-        ElnGuiWidgets.drawStatusLed(g, leftPos + imageWidth - 18, topPos + 134, menu.isMqttConnected(), 0xFF4CE07A, 0xFFFF5252);
+        ElnGuiWidgets.drawStatusLed(g, leftPos + imageWidth - 18, topPos + 133, menu.isMqttConnected(), 0xFF34A853, 0xFFD93B30);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.SCADA_TELEMETRY;
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x2E343E, false);
         for (int i = 0; i < MqttSignalControllerCore.PORT_COUNT; i++) {
-            int y = 47 + i * 22;
-            g.drawString(this.font, PORT_LABELS[i], 12, y, theme.labelColor, false);
+            int y = 44 + i * 21;
+            g.drawString(this.font, PORT_LABELS[i], 13, y, 0x32363E, false);
             String vStr = String.format(Locale.ROOT, "%.1fV", menu.getMeasuredVoltage(i));
-            g.drawString(this.font, vStr, 124, y, theme.readoutColor, false);
+            g.drawString(this.font, vStr, 124, y, 0x1E5288, false);
         }
         String status = menu.isMqttConnected() ? "MQTT: Connected" : "MQTT: Offline";
-        g.drawString(this.font, status, 12, 132, menu.isMqttConnected() ? 0xFF5CE094 : 0xFFFF6B6B, false);
+        g.drawString(this.font, status, 12, 131, menu.isMqttConnected() ? 0x1E6E38 : 0xA82424, false);
     }
 
     @Override

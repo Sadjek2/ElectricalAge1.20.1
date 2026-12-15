@@ -1,13 +1,15 @@
 package mods.eln.client.screen;
 
+import mods.eln.ElnMod;
 import mods.eln.menu.DcGeneratorMenu;
 import mods.eln.network.ElnNetwork;
 import mods.eln.network.UpdateDcGeneratorPacket;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import org.lwjgl.glfw.GLFW;
 
@@ -18,19 +20,22 @@ import java.util.Locale;
  * GUI screen for the configurable DC Generator (inspired by 1.7.10 {@code ElectricalSourceGui}).
  */
 public class DcGeneratorScreen extends AbstractContainerScreen<DcGeneratorMenu> {
-    private static final int BAR_X = 152;
-    private static final int BAR_Y = 20;
-    private static final int BAR_W = 12;
-    private static final int BAR_H = 74;
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(ElnMod.MOD_ID, "textures/gui/dc_generator.png");
+    private static final int DIAL_CX = 154;
+    private static final int DIAL_CY = 86;
+    private static final int DIAL_R = 14;
 
     private EditBox voltageInput;
-    private Button toggleButton;
+    private AbstractButton toggleButton;
     private double lastSyncedVoltage = -1.0;
 
     public DcGeneratorScreen(DcGeneratorMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 110;
+        this.titleLabelX = 11;
+        this.titleLabelY = 6;
     }
 
     @Override
@@ -42,32 +47,42 @@ public class DcGeneratorScreen extends AbstractContainerScreen<DcGeneratorMenu> 
                 leftPos + 12,
                 topPos + 22,
                 64,
-                18,
+                17,
                 Component.translatable("gui.eln.dc_generator.voltage_input")
         ));
         voltageInput.setMaxLength(8);
         lastSyncedVoltage = menu.getConfiguredVoltage();
         voltageInput.setValue(String.format(Locale.ROOT, "%.1f", lastSyncedVoltage));
 
-        addRenderableWidget(Button.builder(Component.translatable("gui.eln.apply"), btn -> applyVoltageFromInput())
-                .bounds(leftPos + 80, topPos + 22, 62, 18)
-                .build());
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                leftPos + 80, topPos + 22, 62, 17,
+                Component.translatable("gui.eln.apply"),
+                this::applyVoltageFromInput
+        ));
 
         // Quick voltage presets
-        addRenderableWidget(Button.builder(Component.literal("12V"), btn -> sendUpdate(12.0, menu.isPowered()))
-                .bounds(leftPos + 12, topPos + 44, 40, 16)
-                .build());
-        addRenderableWidget(Button.builder(Component.literal("50V"), btn -> sendUpdate(50.0, menu.isPowered()))
-                .bounds(leftPos + 56, topPos + 44, 40, 16)
-                .build());
-        addRenderableWidget(Button.builder(Component.literal("200V"), btn -> sendUpdate(200.0, menu.isPowered()))
-                .bounds(leftPos + 100, topPos + 44, 42, 16)
-                .build());
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                leftPos + 12, topPos + 43, 40, 16,
+                Component.literal("12V"),
+                () -> sendUpdate(12.0, menu.isPowered())
+        ));
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                leftPos + 56, topPos + 43, 40, 16,
+                Component.literal("50V"),
+                () -> sendUpdate(50.0, menu.isPowered())
+        ));
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                leftPos + 100, topPos + 43, 42, 16,
+                Component.literal("200V"),
+                () -> sendUpdate(200.0, menu.isPowered())
+        ));
 
-        toggleButton = addRenderableWidget(Button.builder(getToggleText(), btn ->
-                        sendUpdate(menu.getConfiguredVoltage(), !menu.isPowered()))
-                .bounds(leftPos + 12, topPos + 64, 56, 18)
-                .build());
+        toggleButton = addRenderableWidget(new ElnInstrumentWidgets.ToggleSwitchButton(
+                leftPos + 12, topPos + 64, 54, 18,
+                getToggleText(),
+                menu::isPowered,
+                () -> sendUpdate(menu.getConfiguredVoltage(), !menu.isPowered())
+        ));
     }
 
     private Component getToggleText() {
@@ -117,23 +132,19 @@ public class DcGeneratorScreen extends AbstractContainerScreen<DcGeneratorMenu> 
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.GENERATOR_BRASS;
-        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
-        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 71, topPos + 63, 76, 26, theme);
-        ElnGuiWidgets.drawStatusLed(g, leftPos + 14, topPos + 88, menu.isPowered(), 0xFF4CE07A, 0xFF4A2622);
+        g.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         double voltFrac = menu.getVoltage() / Math.max(1.0, menu.getConfiguredVoltage());
-        ElnGuiWidgets.drawThemedVerticalGauge(g, leftPos + BAR_X, topPos + BAR_Y, BAR_W, BAR_H, voltFrac, 0xFF38B6FF, theme);
+        ElnInstrumentWidgets.drawAnalogDial(g, leftPos + DIAL_CX, topPos + DIAL_CY, DIAL_R, voltFrac, 0.90);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.GENERATOR_BRASS;
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x32382E, false);
 
-        String outLine = String.format(Locale.ROOT, "%.1f V | %.2f A", menu.getVoltage(), menu.getCurrent());
-        String pwrLine = String.format(Locale.ROOT, "%.0f W | %.1f °C", menu.getPower(), menu.getTemperature());
-        g.drawString(this.font, outLine, 74, 66, theme.readoutColor, false);
-        g.drawString(this.font, pwrLine, 74, 78, theme.mutedColor, false);
+        String outLine = String.format(Locale.ROOT, "%.1fV %.1fA", menu.getVoltage(), menu.getCurrent());
+        String pwrLine = String.format(Locale.ROOT, "%.0fW %.0fC", menu.getPower(), menu.getTemperature());
+        g.drawString(this.font, outLine, 73, 68, 0x1E5288, false);
+        g.drawString(this.font, pwrLine, 73, 81, 0x9C3D12, false);
     }
 
     @Override
@@ -142,7 +153,7 @@ public class DcGeneratorScreen extends AbstractContainerScreen<DcGeneratorMenu> 
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
 
-        if (ElnGuiWidgets.isMouseOver(mouseX, mouseY, leftPos + BAR_X, topPos + BAR_Y, BAR_W, BAR_H)) {
+        if (ElnGuiWidgets.isMouseOver(mouseX, mouseY, leftPos + DIAL_CX - DIAL_R, topPos + DIAL_CY - DIAL_R, DIAL_R * 2, DIAL_R + 4)) {
             ElnGuiWidgets.renderSimpleTooltip(g, this.font, mouseX, mouseY, List.of(
                     Component.translatable("gui.eln.voltage",
                             String.format(Locale.ROOT, "%.1f", menu.getVoltage()))

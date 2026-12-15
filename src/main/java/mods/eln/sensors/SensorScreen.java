@@ -1,12 +1,13 @@
 package mods.eln.sensors;
 
-import mods.eln.client.screen.ElnGuiTheme;
-import mods.eln.client.screen.ElnGuiWidgets;
+import mods.eln.ElnMod;
+import mods.eln.client.screen.ElnInstrumentWidgets;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.Locale;
@@ -15,18 +16,22 @@ import java.util.Locale;
  * GUI screen for configurable electrical and thermal sensors.
  */
 public class SensorScreen extends AbstractContainerScreen<SensorMenu> {
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(ElnMod.MOD_ID, "textures/gui/sensor.png");
     private EditBox lowBox;
     private EditBox highBox;
-    private Button modeBtn1;
-    private Button modeBtn2;
-    private Button modeBtn3;
-    private Button dirBtn;
+    private AbstractButton modeBtn1;
+    private AbstractButton modeBtn2;
+    private AbstractButton modeBtn3;
+    private AbstractButton dirBtn;
     private boolean boxesInitialized = false;
 
     public SensorScreen(SensorMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 148;
+        this.titleLabelX = 11;
+        this.titleLabelY = 6;
     }
 
     @Override
@@ -37,26 +42,32 @@ public class SensorScreen extends AbstractContainerScreen<SensorMenu> {
         boolean isThermalFull = variant == SensorVariant.THERMAL_SENSOR;
 
         if (isElectricalFull) {
-            modeBtn1 = addRenderableWidget(Button.builder(Component.translatable("gui.eln.sensor.voltage"),
-                    b -> sendMode(ElectricalSensorCore.Mode.VOLTAGE.ordinal()))
-                    .bounds(leftPos + 10, topPos + 20, 50, 18).build());
-            modeBtn2 = addRenderableWidget(Button.builder(Component.translatable("gui.eln.sensor.current"),
-                    b -> sendMode(ElectricalSensorCore.Mode.CURRENT.ordinal()))
-                    .bounds(leftPos + 63, topPos + 20, 50, 18).build());
-            modeBtn3 = addRenderableWidget(Button.builder(Component.translatable("gui.eln.sensor.power"),
-                    b -> sendMode(ElectricalSensorCore.Mode.POWER.ordinal()))
-                    .bounds(leftPos + 116, topPos + 20, 50, 18).build());
+            modeBtn1 = addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                    leftPos + 10, topPos + 20, 50, 18,
+                    Component.translatable("gui.eln.sensor.voltage"),
+                    () -> sendMode(ElectricalSensorCore.Mode.VOLTAGE.ordinal())));
+            modeBtn2 = addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                    leftPos + 63, topPos + 20, 50, 18,
+                    Component.translatable("gui.eln.sensor.current"),
+                    () -> sendMode(ElectricalSensorCore.Mode.CURRENT.ordinal())));
+            modeBtn3 = addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                    leftPos + 116, topPos + 20, 50, 18,
+                    Component.translatable("gui.eln.sensor.power"),
+                    () -> sendMode(ElectricalSensorCore.Mode.POWER.ordinal())));
 
-            dirBtn = addRenderableWidget(Button.builder(Component.literal("<=>"),
-                    b -> SensorNetwork.getChannel().sendToServer(UpdateSensorPacket.cycleDirection(menu.getBlockPos())))
-                    .bounds(leftPos + 10, topPos + 42, 156, 18).build());
+            dirBtn = addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                    leftPos + 10, topPos + 42, 156, 18,
+                    Component.literal("<=>"),
+                    () -> SensorNetwork.getChannel().sendToServer(UpdateSensorPacket.cycleDirection(menu.getBlockPos()))));
         } else if (isThermalFull) {
-            modeBtn1 = addRenderableWidget(Button.builder(Component.translatable("gui.eln.sensor.temperature"),
-                    b -> sendMode(ThermalSensorCore.Mode.TEMPERATURE.ordinal()))
-                    .bounds(leftPos + 10, topPos + 20, 76, 18).build());
-            modeBtn2 = addRenderableWidget(Button.builder(Component.translatable("gui.eln.sensor.power"),
-                    b -> sendMode(ThermalSensorCore.Mode.POWER.ordinal()))
-                    .bounds(leftPos + 90, topPos + 20, 76, 18).build());
+            modeBtn1 = addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                    leftPos + 10, topPos + 20, 76, 18,
+                    Component.translatable("gui.eln.sensor.temperature"),
+                    () -> sendMode(ThermalSensorCore.Mode.TEMPERATURE.ordinal())));
+            modeBtn2 = addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                    leftPos + 90, topPos + 20, 76, 18,
+                    Component.translatable("gui.eln.sensor.power"),
+                    () -> sendMode(ThermalSensorCore.Mode.POWER.ordinal())));
         }
 
         int rangeY = variant.isSinglePortOnly() ? topPos + 32 : topPos + 66;
@@ -69,8 +80,10 @@ public class SensorScreen extends AbstractContainerScreen<SensorMenu> {
         highBox.setMaxLength(10);
         highBox.setValue(formatNum(menu.getHighValue()));
 
-        addRenderableWidget(Button.builder(Component.translatable("gui.eln.sensor.apply"), b -> sendRange())
-                .bounds(leftPos + 114, rangeY + 8, 52, 20).build());
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                leftPos + 114, rangeY + 8, 52, 20,
+                Component.translatable("gui.eln.sensor.apply"),
+                this::sendRange));
 
         boxesInitialized = false;
     }
@@ -129,26 +142,24 @@ public class SensorScreen extends AbstractContainerScreen<SensorMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.INSTRUMENT_LAB;
-        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
-        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 8, topPos + 118, imageWidth - 16, 22, theme);
-        ElnGuiWidgets.drawThemedHorizontalGauge(g, leftPos + 12, topPos + 133, imageWidth - 24, 5, menu.getOutputVoltage() / 5.0, theme.accent, theme);
+        g.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        // Live semicircular 0..5V analog output dial on bottom-right
+        ElnInstrumentWidgets.drawAnalogDial(g, leftPos + 150, topPos + 134, 14, menu.getOutputVoltage() / 5.0, 0.90);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.INSTRUMENT_LAB;
-        g.drawString(this.font, this.title, 8, 6, theme.titleColor, false);
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x2C3838, false);
 
         SensorVariant variant = menu.getVariant();
         int rangeY = variant.isSinglePortOnly() ? 36 : 70;
-        g.drawString(this.font, Component.translatable("gui.eln.sensor.low"), 10, rangeY, theme.labelColor, false);
-        g.drawString(this.font, Component.translatable("gui.eln.sensor.high"), 10, rangeY + 20, theme.labelColor, false);
+        g.drawString(this.font, Component.translatable("gui.eln.sensor.low"), 10, rangeY, 0x323A3C, false);
+        g.drawString(this.font, Component.translatable("gui.eln.sensor.high"), 10, rangeY + 20, 0x323A3C, false);
 
         String unit = resolveUnit(variant, menu.getModeOrdinal());
-        String measuredLine = String.format(Locale.ROOT, "%.2f %s -> %.2f V",
+        String measuredLine = String.format(Locale.ROOT, "%.1f%s -> %.2fV",
                 menu.getMeasuredValue(), unit, menu.getOutputVoltage());
-        g.drawString(this.font, measuredLine, 12, 122, theme.readoutColor, false);
+        g.drawString(this.font, measuredLine, 12, 124, 0x1E5288, false);
     }
 
     private static String resolveUnit(SensorVariant variant, int modeOrd) {

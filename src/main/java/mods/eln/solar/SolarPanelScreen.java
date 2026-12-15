@@ -1,10 +1,11 @@
 package mods.eln.solar;
 
-import mods.eln.client.screen.ElnGuiTheme;
+import mods.eln.ElnMod;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.List;
@@ -16,10 +17,12 @@ import java.util.Locale;
  * and live power/voltage/current/sun-angle telemetry.
  */
 public class SolarPanelScreen extends AbstractContainerScreen<SolarPanelMenu> {
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(ElnMod.MOD_ID, "textures/gui/solar_panel.png");
     private static final int TRACKBAR_X = 100;
     private static final int TRACKBAR_Y = 8;
     private static final int TRACKBAR_W = 20;
-    private static final int TRACKBAR_H = 69;
+    private static final int TRACKBAR_H = 60;
 
     private boolean draggingSlider = false;
 
@@ -27,59 +30,52 @@ public class SolarPanelScreen extends AbstractContainerScreen<SolarPanelMenu> {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 166;
+        this.titleLabelX = 11;
+        this.titleLabelY = 6;
+        this.inventoryLabelX = 10;
+        this.inventoryLabelY = 75;
     }
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.SOLAR_PHOTOVOLTAIC;
-        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
-        ElnGuiWidgets.drawInventorySeparator(g, leftPos, topPos, imageWidth, 80, theme);
-        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 6, topPos + 19, 57, 57, theme);
-        ElnGuiWidgets.drawAccentSlot(g, leftPos + 68, topPos + 35, theme);
-        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 123, topPos + 34, 44, 18, theme);
-        ElnGuiWidgets.drawThemedPlayerInventorySlots(g, leftPos, topPos, theme);
+        g.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
 
         SolarPanelTier tier = menu.getTier();
         double minDeg = Math.toDegrees(tier.alphaMin);
         double maxDeg = Math.toDegrees(tier.alphaMax);
         double span = Math.max(1.0e-4, maxDeg - minDeg);
-        double fraction = (menu.getPanelAlphaDegrees() - minDeg) / span;
-        int fillColor = menu.hasTracker() ? 0xFF4CE07A : 0xFF4CA6E8;
-        ElnGuiWidgets.drawThemedVerticalGauge(
-                g,
-                leftPos + TRACKBAR_X,
-                topPos + TRACKBAR_Y,
-                TRACKBAR_W,
-                TRACKBAR_H,
-                fraction,
-                fillColor,
-                theme
-        );
+        double fraction = Math.max(0.0, Math.min(1.0, (menu.getPanelAlphaDegrees() - minDeg) / span));
+        int fillColor = menu.hasTracker() ? 0xFF34A853 : 0xFF3B8CD9;
+        int innerH = TRACKBAR_H - 4;
+        int fillH = (int) Math.round(fraction * innerH);
+        if (fillH > 0) {
+            int fy = topPos + TRACKBAR_Y + TRACKBAR_H - 2 - fillH;
+            g.fill(leftPos + TRACKBAR_X + 2, fy, leftPos + TRACKBAR_X + TRACKBAR_W - 2, topPos + TRACKBAR_Y + TRACKBAR_H - 2, fillColor);
+            g.fill(leftPos + TRACKBAR_X + 2, fy, leftPos + TRACKBAR_X + TRACKBAR_W - 2, fy + 1, 0x88FFFFFF);
+        }
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.SOLAR_PHOTOVOLTAIC;
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x26384C, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFFF3E4CE, true);
 
         int tiltDeg = (int) Math.round(menu.getPanelAlphaDegrees() - 90.0);
         int sunDeg = (int) Math.round(menu.getSolarAlphaDegrees() - 90.0);
         boolean isNight = Math.abs(sunDeg) > 90;
 
-        g.drawString(this.font, String.format(Locale.ROOT, "P: %.1f W", menu.getPower()), 9, 21, theme.readoutColor, false);
-        g.drawString(this.font, String.format(Locale.ROOT, "U: %.1f V", menu.getVoltage()), 9, 32, theme.labelColor, false);
-        g.drawString(this.font, String.format(Locale.ROOT, "I: %.2f A", menu.getCurrent()), 9, 43, theme.labelColor, false);
-        g.drawString(this.font, String.format(Locale.ROOT, "Tilt: %d\u00B0", tiltDeg), 9, 54, theme.mutedColor, false);
+        g.drawString(this.font, String.format(Locale.ROOT, "P:%.0fW", menu.getPower()), 9, 19, 0x1E5288, false);
+        g.drawString(this.font, String.format(Locale.ROOT, "U:%.1fV", menu.getVoltage()), 9, 29, 0x303842, false);
+        g.drawString(this.font, String.format(Locale.ROOT, "I:%.2fA", menu.getCurrent()), 9, 39, 0x303842, false);
+        g.drawString(this.font, String.format(Locale.ROOT, "T:%d\u00B0", tiltDeg), 9, 49, 0x525C66, false);
 
-        String sunLine = isNight
-                ? "Sun: Night"
-                : String.format(Locale.ROOT, "Sun: %d\u00B0", sunDeg);
-        g.drawString(this.font, sunLine, 9, 65, isNight ? theme.mutedColor : 0xFFFFD166, false);
+        String sunLine = isNight ? "Night" : String.format(Locale.ROOT, "Sun:%d\u00B0", sunDeg);
+        g.drawString(this.font, sunLine, 9, 59, isNight ? 0x6A7480 : 0xB86214, false);
 
         if (menu.hasTracker()) {
-            g.drawString(this.font, "Auto", 127, 39, 0xFF5CE094, false);
+            g.drawString(this.font, "Auto", 129, 39, 0x1E6E38, false);
         } else {
-            g.drawString(this.font, String.format(Locale.ROOT, "%d%%", menu.getSkyLightPercent()), 127, 39, theme.readoutColor, false);
+            g.drawString(this.font, String.format(Locale.ROOT, "%d%%", menu.getSkyLightPercent()), 129, 39, 0x1E5288, false);
         }
     }
 

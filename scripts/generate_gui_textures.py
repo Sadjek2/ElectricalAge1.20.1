@@ -360,6 +360,96 @@ ICON_CABLE = [
     "............",
 ]
 
+ICON_CANISTER = [
+    ".....####...",
+    "....#....#..",
+    "..########..",
+    ".#........#.",
+    ".#.##..##.#.",
+    ".#..####..#.",
+    ".#..####..#.",
+    ".#.##..##.#.",
+    ".#........#.",
+    ".#........#.",
+    "..########..",
+    "............",
+]
+
+ICON_BATTERY = [
+    "....####....",
+    "..########..",
+    ".#........#.",
+    ".#...##...#.",
+    ".#..####..#.",
+    ".#...##...#.",
+    ".#........#.",
+    ".#..####..#.",
+    ".#........#.",
+    ".#........#.",
+    "..########..",
+    "............",
+]
+
+ICON_COIL = [
+    "............",
+    "..########..",
+    ".#........#.",
+    "..########..",
+    ".#........#.",
+    "..########..",
+    ".#........#.",
+    "..########..",
+    ".#........#.",
+    "..########..",
+    "............",
+    "............",
+]
+
+ICON_DUST = [
+    "............",
+    ".....##.....",
+    "....####....",
+    "...######...",
+    "..###..###..",
+    ".####..####.",
+    ".##########.",
+    "..########..",
+    "...######...",
+    "............",
+    "............",
+    "............",
+]
+
+ICON_COMPASS = [
+    "....####....",
+    "..##....##..",
+    ".#...##...#.",
+    ".#..###...#.",
+    "#..###.#...#",
+    "#..##..##..#",
+    "#...#..##..#",
+    "#...####...#",
+    ".#...##...#.",
+    ".#........#.",
+    "..##....##..",
+    "....####....",
+]
+
+ICON_PLATE = [
+    "............",
+    "............",
+    ".##########.",
+    "#..........#",
+    "#..######..#",
+    "#..........#",
+    "#..######..#",
+    "#..........#",
+    ".##########.",
+    "............",
+    "............",
+    "............",
+]
+
 FLAME_14 = [
     "......o.......",
     ".....ooo......",
@@ -454,37 +544,141 @@ def build_heat_furnace_concept1() -> None:
     c.save_png(OUT_DIR / "heat_furnace.png")
 
 
-def build_electrical_machine_concept2() -> None:
+def draw_wooden_inventory_drawer(c: Canvas, top_y: int, inv_y: int, hotbar_y: int, total_h: int) -> None:
+    """Shared Concept 1 oak workbench inventory drawer with brass mounting brackets."""
+    # Brass mounting brackets bridging the 2px gap
+    c.fill(18, top_y - 2, 26, top_y + 1, (72, 62, 48, 255))
+    c.fill(19, top_y - 2, 25, top_y + 1, (132, 108, 66, 255))
+    c.fill(150, top_y - 2, 158, top_y + 1, (72, 62, 48, 255))
+    c.fill(151, top_y - 2, 157, top_y + 1, (132, 108, 66, 255))
+
+    drawer_h = total_h - top_y
+    draw_mc_box(
+        c, 0, top_y, 176, drawer_h,
+        base=(158, 122, 84),
+        light=(204, 166, 122),
+        shadow=(88, 62, 38),
+        seed=505 + top_y,
+        wood=True,
+    )
+    for sx, sy in [(4, top_y + 4), (169, top_y + 4), (4, total_h - 7), (169, total_h - 7)]:
+        draw_screw(c, sx, sy, (62, 54, 48), (186, 176, 164))
+
+    draw_player_inventory(c, inv_y, hotbar_y, bg=(126, 106, 84), dark=(64, 46, 28), light=(214, 182, 142))
+
+
+def draw_hazard_stripe(c: Canvas, x0: int, y0: int, w: int, h: int) -> None:
+    c.fill(x0, y0, x0 + w, y0 + h, (32, 32, 34, 255))
+    for dy in range(h):
+        for dx in range(w):
+            if ((dx + dy) // 3) % 2 == 0:
+                c.set_px(x0 + dx, y0 + dy, (218, 164, 38, 255))
+
+
+def build_fuel_generator_concept1() -> None:
     """
-    CONCEPT 2: Live Interactive Mechanical/Electrical Schematic.
-    Blueprint/workshop plate with millimeter schematic grid, copper busbar channels,
-    and central live-animated machine chamber.
+    CONCEPT 1 adaptation for Fuel Generator (176x166):
+    Top olive-brass powerhouse panel (0..70) with glass fuel sight-tube, canister slot,
+    engraved readout plate, and dual analog dial bay + bottom wooden workbench drawer (72..166).
     """
     c = Canvas(256, 256)
 
-    # Brushed workshop steel housing (176x166)
+    # Top olive-steel generator faceplate (0, 0, 176, 70)
     draw_mc_box(
-        c, 0, 0, 176, 166,
+        c, 0, 0, 176, 70,
+        base=(184, 190, 176),
+        light=(236, 240, 230),
+        shadow=(88, 94, 82),
+        grain=4,
+        seed=601,
+    )
+    for sx, sy in [(5, 5), (168, 5), (5, 62), (168, 62)]:
+        draw_screw(c, sx, sy, (118, 92, 46), (242, 220, 168))
+
+    # Left glass fuel sight-tube bay (11, 17) -> (25, 65) with brass collars
+    draw_recessed_bay(c, 11, 17, 25, 65, bg=(66, 62, 56), dark=(38, 36, 32), light=(220, 224, 214), grain=1)
+    # Top & bottom brass tube collars
+    c.fill(10, 16, 26, 19, (168, 134, 68, 255))
+    c.fill(10, 63, 26, 66, (168, 134, 68, 255))
+
+    # Fuel canister slot (34, 36) with copper rim & canister icon
+    draw_mc_slot(c, 34, 36, bg=(134, 138, 128), rim_accent=(196, 138, 48))
+    c.draw_sprite(36, 38, ICON_CANISTER, {"#": (96, 100, 90, 195)})
+
+    # Center engraved telemetry plaque (55, 36) -> (125, 66)
+    draw_recessed_bay(c, 55, 36, 125, 66, bg=(220, 214, 198), dark=(104, 98, 84), light=(248, 244, 234), grain=2)
+
+    # Bottom wooden workbench drawer (72..166)
+    draw_wooden_inventory_drawer(c, 72, 84, 142, 166)
+
+    c.save_png(OUT_DIR / "fuel_generator.png")
+
+
+def build_electrical_breaker_concept1() -> None:
+    """
+    CONCEPT 1 adaptation for Electrical Breaker (176x148, no inventory):
+    Wall-mounted substation enamel cabinet with HV hazard stripe, copper busbar,
+    threshold input bay, telemetry plaque, and analog thermal-trip dial.
+    """
+    c = Canvas(256, 256)
+
+    draw_mc_box(
+        c, 0, 0, 176, 148,
+        base=(190, 194, 200),
+        light=(244, 246, 250),
+        shadow=(88, 92, 98),
+        grain=3,
+        seed=701,
+    )
+    for sx, sy in [(5, 5), (168, 5), (5, 140), (168, 140)]:
+        draw_screw(c, sx, sy, (118, 92, 46), (242, 220, 168))
+
+    # HV caution hazard stripe in top-right header
+    draw_hazard_stripe(c, 130, 5, 34, 7)
+
+    # Threshold configuration bay (8, 41) -> (168, 86)
+    draw_recessed_bay(c, 8, 41, 168, 86, bg=(174, 178, 184), dark=(98, 102, 110), light=(234, 238, 244), grain=2)
+
+    # Horizontal copper busbar divider (y=89..91)
+    c.fill(8, 89, 168, 91, (192, 116, 56, 255))
+    c.fill(8, 91, 168, 92, (112, 66, 30, 255))
+
+    # Bottom-left engraved telemetry plaque (8, 95) -> (118, 140)
+    draw_recessed_bay(c, 8, 95, 118, 140, bg=(222, 218, 206), dark=(104, 100, 90), light=(250, 248, 240), grain=2)
+
+    c.save_png(OUT_DIR / "electrical_breaker.png")
+
+
+def build_electrical_machine_concept2() -> None:
+    """
+    CONCEPT 1 unified adaptation for Electrical Machines (176x166):
+    Top brushed-steel workshop faceplate (0..70) with drafting-grid schematic bay,
+    animated central mechanism chamber, analog load dial + bottom wooden workbench drawer (72..166).
+    """
+    c = Canvas(256, 256)
+
+    # Top brushed workshop steel housing (0, 0, 176, 70)
+    draw_mc_box(
+        c, 0, 0, 176, 70,
         base=(194, 198, 204),
         light=(246, 248, 252),
         shadow=(88, 92, 98),
         grain=3,
         seed=202,
     )
-    for sx, sy in [(5, 5), (168, 5), (5, 158), (168, 158)]:
-        draw_screw(c, sx, sy, (112, 118, 126), (240, 244, 250))
+    for sx, sy in [(5, 5), (168, 5), (5, 62), (168, 62)]:
+        draw_screw(c, sx, sy, (118, 92, 46), (242, 220, 168))
 
-    # Recessed engineering blueprint/schematic bay (8, 18) -> (168, 60)
-    draw_recessed_bay(c, 8, 18, 168, 60, bg=(214, 222, 232), dark=(94, 106, 122), light=(244, 248, 254), grain=1)
-    # Subtle 8x8 drafting grid lines inside schematic bay
+    # Recessed engineering blueprint/schematic bay (7, 17) -> (148, 58)
+    draw_recessed_bay(c, 7, 17, 148, 58, bg=(214, 222, 232), dark=(94, 106, 122), light=(244, 248, 254), grain=1)
     grid_col = (196, 208, 222, 255)
-    for gx in range(16, 168, 8):
-        c.fill(gx, 19, gx + 1, 59, grid_col)
-    for gy in range(26, 60, 8):
-        c.fill(9, gy, 167, gy + 1, grid_col)
+    for gx in range(15, 148, 8):
+        c.fill(gx, 18, gx + 1, 57, grid_col)
+    for gy in range(25, 58, 8):
+        c.fill(8, gy, 147, gy + 1, grid_col)
 
-    # Central animated mechanism housing chamber (68, 25) -> (104, 55)
-    draw_recessed_bay(c, 68, 25, 104, 55, bg=(166, 172, 180), dark=(82, 88, 96), light=(232, 236, 242), grain=2)
+    # Central animated mechanism housing chamber (68, 24) -> (104, 54)
+    draw_recessed_bay(c, 68, 24, 104, 54, bg=(166, 172, 180), dark=(82, 88, 96), light=(232, 236, 242), grain=2)
 
     ghost_pal = {"#": (96, 104, 114, 195)}
 
@@ -496,17 +690,17 @@ def build_electrical_machine_concept2() -> None:
     draw_mc_slot(c, 44, 34, bg=(138, 142, 148), rim_accent=(76, 114, 156))
     c.draw_sprite(46, 36, ICON_INGOT, ghost_pal)
 
-    # 2x2 Output tray (112, 25) .. (130, 43)
+    # 2x2 Output tray (112, 25) .. (130, 43) — wait: 43+17=60, so keep bay cleanly framing it
     draw_mc_slot(c, 112, 25, bg=(138, 142, 148))
     draw_mc_slot(c, 130, 25, bg=(138, 142, 148))
     draw_mc_slot(c, 112, 43, bg=(138, 142, 148))
     draw_mc_slot(c, 130, 43, bg=(138, 142, 148))
 
-    # Recessed brass/enamel telemetry tag (8, 62) -> (168, 72)
-    draw_recessed_bay(c, 8, 62, 168, 72, bg=(226, 224, 214), dark=(106, 104, 96), light=(250, 248, 242), grain=1)
+    # Compact cream telemetry strip (8, 59) -> (110, 68)
+    draw_recessed_bay(c, 8, 59, 110, 68, bg=(226, 224, 214), dark=(106, 104, 96), light=(250, 248, 242), grain=1)
 
-    # Player inventory (84, 142)
-    draw_player_inventory(c, 84, 142, bg=(139, 142, 147), dark=(56, 59, 64), light=(248, 250, 252))
+    # Bottom wooden workbench drawer (72..166)
+    draw_wooden_inventory_drawer(c, 72, 84, 142, 166)
 
     c.save_png(OUT_DIR / "electrical_machine.png")
 
@@ -588,11 +782,257 @@ def build_lamp_socket_concept3() -> None:
     c.save_png(OUT_DIR / "lamp_socket.png")
 
 
+def build_electrical_furnace_concept1() -> None:
+    """Electrical Furnace (176x166): warm stone/iron top faceplate (0..73) + oak workbench drawer (74..166)."""
+    c = Canvas(256, 256)
+    draw_mc_box(c, 0, 0, 176, 73, base=(198, 190, 180), light=(246, 240, 232), shadow=(96, 88, 80), grain=4, seed=111)
+    for sx, sy in [(5, 5), (168, 5), (5, 65), (168, 65)]:
+        draw_screw(c, sx, sy, (124, 96, 48), (242, 220, 168))
+
+    ghost = {"#": (104, 96, 88, 190)}
+    # Upgrade bay: Heater (62,28), Regulator (82,28), Insulation (102,28)
+    draw_recessed_bay(c, 59, 25, 121, 47, bg=(174, 166, 156), dark=(104, 96, 88), light=(236, 230, 222), grain=3)
+    draw_mc_slot(c, 62, 28, bg=(136, 130, 122), rim_accent=(202, 108, 42))
+    c.draw_sprite(64, 30, ICON_COIL, ghost)
+    draw_mc_slot(c, 82, 28, bg=(136, 130, 122))
+    c.draw_sprite(84, 30, ICON_REGULATOR, ghost)
+    draw_mc_slot(c, 102, 28, bg=(136, 130, 122))
+    c.draw_sprite(104, 30, ICON_INSULATION, ghost)
+
+    # Smelting input (12,54) & output (72,54)
+    draw_mc_slot(c, 12, 54, bg=(136, 130, 122))
+    c.draw_sprite(14, 56, ICON_INGOT, ghost)
+    draw_mc_slot(c, 72, 54, bg=(136, 130, 122), rim_accent=(196, 136, 56))
+
+    # Recessed smelting bar track (34, 58) -> (66, 66)
+    draw_recessed_bay(c, 34, 58, 66, 66, bg=(72, 66, 60), dark=(42, 38, 34), light=(226, 220, 212), grain=1)
+
+    # Cream readout plaque (91, 51) -> (131, 70)
+    draw_recessed_bay(c, 91, 51, 131, 70, bg=(220, 212, 198), dark=(108, 100, 88), light=(248, 244, 236), grain=1)
+
+    # Wooden drawer slightly compact top_y=74
+    draw_wooden_inventory_drawer(c, 74, 84, 142, 166)
+    c.save_png(OUT_DIR / "electrical_furnace.png")
+
+
+def build_battery_charger_concept1() -> None:
+    """Battery Charger (176x166): cool teal-steel faceplate (0..70) + oak workbench drawer (72..166)."""
+    c = Canvas(256, 256)
+    draw_mc_box(c, 0, 0, 176, 70, base=(184, 196, 196), light=(236, 244, 244), shadow=(86, 98, 98), grain=3, seed=112)
+    for sx, sy in [(5, 5), (168, 5), (5, 62), (168, 62)]:
+        draw_screw(c, sx, sy, (118, 92, 46), (242, 220, 168))
+
+    # + / - terminal caps in top right
+    c.fill(144, 5, 150, 11, (196, 66, 58, 255))
+    c.fill(153, 5, 159, 11, (64, 124, 196, 255))
+
+    # Left telemetry plaque (7, 17) -> (102, 49)
+    draw_recessed_bay(c, 7, 17, 102, 49, bg=(220, 226, 224), dark=(94, 108, 108), light=(248, 252, 250), grain=1)
+
+    # Right 4-slot charger bay (111, 17) -> (160, 66)
+    draw_recessed_bay(c, 111, 17, 160, 66, bg=(164, 176, 176), dark=(90, 102, 102), light=(230, 240, 240), grain=2)
+    ghost = {"#": (94, 108, 108, 195)}
+    for sx, sy in [(116, 20), (138, 20), (116, 44), (138, 44)]:
+        draw_mc_slot(c, sx, sy, bg=(134, 144, 144), rim_accent=(68, 148, 106))
+        c.draw_sprite(sx + 2, sy + 2, ICON_BATTERY, ghost)
+
+    draw_wooden_inventory_drawer(c, 72, 84, 142, 166)
+    c.save_png(OUT_DIR / "battery_charger.png")
+
+
+def build_power_capacitor_concept1() -> None:
+    """Power Capacitor (176x166): substation enamel faceplate (0..70) + HV stripe + oak drawer (72..166)."""
+    c = Canvas(256, 256)
+    draw_mc_box(c, 0, 0, 176, 70, base=(190, 194, 200), light=(244, 246, 250), shadow=(88, 92, 98), grain=3, seed=113)
+    for sx, sy in [(5, 5), (168, 5), (5, 62), (168, 62)]:
+        draw_screw(c, sx, sy, (118, 92, 46), (242, 220, 168))
+    draw_hazard_stripe(c, 130, 5, 34, 7)
+
+    # Left cream telemetry plaque (6, 16) -> (108, 68)
+    draw_recessed_bay(c, 6, 16, 108, 68, bg=(222, 218, 206), dark=(102, 98, 88), light=(250, 248, 240), grain=1)
+
+    # Charge glass tube bay (112, 17) -> (126, 66)
+    draw_recessed_bay(c, 112, 17, 126, 66, bg=(56, 60, 66), dark=(34, 38, 42), light=(226, 230, 236), grain=1)
+
+    # Config slots: Redstone (132,18), Dielectric (152,18)
+    ghost = {"#": (96, 102, 110, 195)}
+    draw_mc_slot(c, 132, 18, bg=(136, 140, 146), rim_accent=(192, 68, 58))
+    c.draw_sprite(134, 20, ICON_DUST, ghost)
+    draw_mc_slot(c, 152, 18, bg=(136, 140, 146), rim_accent=(186, 142, 56))
+    c.draw_sprite(154, 20, ICON_INSULATION, ghost)
+
+    draw_wooden_inventory_drawer(c, 72, 84, 142, 166)
+    c.save_png(OUT_DIR / "power_capacitor.png")
+
+
+def build_solar_panel_concept1() -> None:
+    """Solar Panel (176x166): brushed aluminum + photovoltaic blue trim (0..70) + oak drawer (72..166)."""
+    c = Canvas(256, 256)
+    draw_mc_box(c, 0, 0, 176, 70, base=(192, 200, 210), light=(242, 248, 254), shadow=(86, 98, 112), grain=3, seed=114)
+    for sx, sy in [(5, 5), (168, 5), (5, 62), (168, 62)]:
+        draw_screw(c, sx, sy, (118, 92, 46), (242, 220, 168))
+
+    # Mini silicon cell grid badge top-right
+    c.fill(134, 5, 164, 13, (34, 68, 108, 255))
+    for gx in range(134, 165, 10):
+        c.fill(gx, 5, gx + 1, 13, (150, 198, 238, 255))
+    c.fill(134, 9, 164, 10, (150, 198, 238, 255))
+
+    # Left telemetry plaque (6, 17) -> (62, 68)
+    draw_recessed_bay(c, 6, 17, 62, 68, bg=(222, 228, 236), dark=(92, 106, 122), light=(248, 252, 255), grain=1)
+
+    # Tracker slot (68, 35) with brass rim & compass/tracker icon
+    draw_mc_slot(c, 68, 35, bg=(136, 144, 154), rim_accent=(76, 136, 198))
+    c.draw_sprite(70, 37, ICON_COMPASS, {"#": (92, 102, 116, 195)})
+
+    # Tilt trackbar housing (100, 8) -> (120, 68)
+    draw_recessed_bay(c, 100, 8, 120, 68, bg=(54, 64, 78), dark=(32, 40, 52), light=(226, 234, 244), grain=1)
+
+    # Right sky-light plaque (124, 34) -> (168, 52)
+    draw_recessed_bay(c, 124, 34, 168, 52, bg=(222, 228, 236), dark=(92, 106, 122), light=(248, 252, 255), grain=1)
+
+    draw_wooden_inventory_drawer(c, 72, 84, 142, 166)
+    c.save_png(OUT_DIR / "solar_panel.png")
+
+
+def build_lamp_socket_concept1() -> None:
+    """Lamp Socket (176x166): warm architectural brass/limestone faceplate (0..70) + oak drawer (72..166)."""
+    c = Canvas(256, 256)
+    draw_mc_box(c, 0, 0, 176, 70, base=(204, 198, 188), light=(248, 245, 238), shadow=(96, 90, 82), grain=3, seed=303)
+    for sx, sy in [(5, 5), (168, 5), (5, 62), (168, 62)]:
+        draw_screw(c, sx, sy, (132, 104, 58), (242, 224, 178))
+
+    # Left fixture socket bay (7, 17) -> (48, 66)
+    draw_recessed_bay(c, 7, 17, 48, 66, bg=(182, 174, 162), dark=(110, 102, 92), light=(238, 233, 224), grain=3)
+    ghost = {"#": (106, 98, 88, 195)}
+    draw_mc_slot(c, 26, 20, bg=(140, 134, 126), rim_accent=(204, 152, 56))
+    c.draw_sprite(28, 22, ICON_BULB, ghost)
+    draw_mc_slot(c, 26, 44, bg=(140, 134, 126), rim_accent=(178, 108, 64))
+    c.draw_sprite(28, 46, ICON_CABLE, ghost)
+
+    # Unlit status icons left of slots
+    c.draw_sprite(10, 22, ICON_BULB, {"#": (132, 124, 114, 210)})
+    c.draw_sprite(10, 46, ICON_CABLE, {"#": (132, 124, 114, 210)})
+
+    # Recessed status readout plate (52, 53) -> (140, 67)
+    draw_recessed_bay(c, 52, 53, 140, 67, bg=(222, 216, 204), dark=(112, 104, 94), light=(250, 246, 240), grain=1)
+
+    draw_wooden_inventory_drawer(c, 72, 84, 142, 166)
+
+    # Lit sprites
+    c.draw_sprite(176, 0, ICON_BULB, {"#": (246, 194, 48, 255)})
+    c.draw_sprite(176, 16, ICON_CABLE, {"#": (208, 112, 46, 255)})
+    c.save_png(OUT_DIR / "lamp_socket.png")
+
+
+def build_rolling_shaft_concept1() -> None:
+    """Rolling Shaft Machine (176x166): brushed steel faceplate (0..70) + oak workbench drawer (72..166)."""
+    c = Canvas(256, 256)
+    draw_mc_box(c, 0, 0, 176, 70, base=(194, 198, 204), light=(246, 248, 252), shadow=(88, 92, 98), grain=3, seed=115)
+    for sx, sy in [(5, 5), (168, 5), (5, 62), (168, 62)]:
+        draw_screw(c, sx, sy, (118, 92, 46), (242, 220, 168))
+
+    # Drafting bay (8, 17) -> (138, 57)
+    draw_recessed_bay(c, 8, 17, 138, 57, bg=(214, 222, 232), dark=(94, 106, 122), light=(244, 248, 254), grain=1)
+    for gx in range(16, 138, 8):
+        c.fill(gx, 18, gx + 1, 56, (196, 208, 222, 255))
+    for gy in range(25, 57, 8):
+        c.fill(9, gy, 137, gy + 1, (196, 208, 222, 255))
+
+    # Input (56,35) & Output (116,35) slots + center rolling chamber (77, 25) -> (111, 53)
+    draw_recessed_bay(c, 77, 25, 111, 53, bg=(166, 172, 180), dark=(82, 88, 96), light=(232, 236, 242), grain=2)
+    ghost = {"#": (96, 104, 114, 195)}
+    draw_mc_slot(c, 56, 35, bg=(138, 142, 148), rim_accent=(76, 114, 156))
+    c.draw_sprite(58, 37, ICON_INGOT, ghost)
+    draw_mc_slot(c, 116, 35, bg=(138, 142, 148), rim_accent=(196, 124, 52))
+    c.draw_sprite(118, 37, ICON_PLATE, ghost)
+
+    # Telemetry strip (8, 59) -> (138, 68)
+    draw_recessed_bay(c, 8, 59, 138, 68, bg=(226, 224, 214), dark=(106, 104, 96), light=(250, 248, 242), grain=1)
+
+    draw_wooden_inventory_drawer(c, 72, 84, 142, 166)
+    c.save_png(OUT_DIR / "rolling_shaft_machine.png")
+
+
+def build_wall_panel(
+    filename: str,
+    w: int,
+    h: int,
+    base: tuple[int, int, int],
+    light: tuple[int, int, int],
+    shadow: tuple[int, int, int],
+    seed: int,
+    hazard: bool = False,
+    busbar_y: int | None = None,
+    plaque: tuple[int, int, int, int] | None = None,
+    extra_bay: tuple[int, int, int, int] | None = None,
+    terminals: bool = False,
+    cal_ticks: bool = False,
+) -> None:
+    """Builds a Concept 1 wall-mounted / benchtop instrument panel (no inventory)."""
+    c = Canvas(256, 256)
+    draw_mc_box(c, 0, 0, w, h, base=base, light=light, shadow=shadow, grain=3, seed=seed)
+    for sx, sy in [(5, 5), (w - 8, 5), (5, h - 8), (w - 8, h - 8)]:
+        draw_screw(c, sx, sy, (118, 92, 46), (242, 220, 168))
+    if hazard:
+        draw_hazard_stripe(c, w - 46, 5, 34, 7)
+    if terminals:
+        c.fill(w - 32, 5, w - 26, 11, (196, 66, 58, 255))
+        c.fill(w - 23, 5, w - 17, 11, (64, 124, 196, 255))
+    if cal_ticks:
+        for i in range(6):
+            tx = w - 36 + i * 4
+            th = 6 if i % 2 == 0 else 3
+            c.fill(tx, 12 - th, tx + 1, 12, (74, 88, 92, 255))
+    if extra_bay is not None:
+        draw_recessed_bay(c, *extra_bay, bg=(base[0] - 16, base[1] - 16, base[2] - 16),
+                          dark=(shadow[0] + 10, shadow[1] + 10, shadow[2] + 10),
+                          light=(min(255, light[0] - 8), min(255, light[1] - 8), min(255, light[2] - 8)), grain=2)
+    if busbar_y is not None:
+        c.fill(8, busbar_y, w - 8, busbar_y + 2, (192, 116, 56, 255))
+        c.fill(8, busbar_y + 2, w - 8, busbar_y + 3, (112, 66, 30, 255))
+    if plaque is not None:
+        draw_recessed_bay(c, *plaque, bg=(222, 218, 206), dark=(104, 100, 90), light=(250, 248, 240), grain=1)
+    c.save_png(OUT_DIR / filename)
+
+
 def main() -> None:
+    # Split faceplate + wooden workbench drawer screens (with player inventory)
     build_heat_furnace_concept1()
+    build_fuel_generator_concept1()
     build_electrical_machine_concept2()
-    build_lamp_socket_concept3()
-    print(f"Generated 3 distinct concept GUI textures in {OUT_DIR}")
+    build_electrical_furnace_concept1()
+    build_battery_charger_concept1()
+    build_power_capacitor_concept1()
+    build_solar_panel_concept1()
+    build_lamp_socket_concept1()
+    build_rolling_shaft_concept1()
+
+    # Wall-mounted / benchtop instrument panels (no player inventory)
+    build_electrical_breaker_concept1()
+    build_wall_panel("dc_generator.png", 176, 110, (184, 190, 176), (236, 240, 230), (88, 94, 82), 801,
+                     plaque=(70, 64, 134, 100))
+    build_wall_panel("transformer.png", 186, 148, (190, 194, 200), (244, 246, 250), (88, 92, 98), 802,
+                     hazard=True, busbar_y=73, plaque=(8, 19, 132, 70))
+    build_wall_panel("electrical_relay.png", 176, 96, (190, 194, 200), (244, 246, 250), (88, 92, 98), 803,
+                     hazard=True, plaque=(10, 44, 126, 89))
+    build_wall_panel("storage_battery.png", 236, 128, (184, 196, 196), (236, 244, 244), (86, 98, 98), 804,
+                     terminals=True, plaque=(10, 49, 172, 112))
+    build_wall_panel("lamp_supply.png", 196, 122, (204, 198, 188), (248, 245, 238), (96, 90, 82), 805,
+                     plaque=(10, 96, 144, 114))
+    build_wall_panel("sensor.png", 176, 148, (190, 198, 198), (242, 248, 248), (86, 96, 96), 806,
+                     cal_ticks=True, plaque=(8, 116, 128, 140))
+    build_wall_panel("signal_trimmer.png", 176, 96, (190, 198, 198), (242, 248, 248), (86, 96, 96), 807,
+                     cal_ticks=True, plaque=(12, 18, 86, 42))
+    build_wall_panel("tachometer.png", 196, 132, (190, 198, 198), (242, 248, 248), (86, 96, 96), 808,
+                     cal_ticks=True, plaque=(10, 72, 136, 98))
+    build_wall_panel("mqtt_energy_meter.png", 176, 132, (188, 194, 202), (240, 244, 250), (84, 90, 98), 809,
+                     cal_ticks=True, plaque=(8, 66, 124, 122))
+    build_wall_panel("mqtt_signal_controller.png", 176, 148, (188, 194, 202), (240, 244, 250), (84, 90, 98), 810,
+                     cal_ticks=True, plaque=(8, 128, 168, 142))
+    build_wall_panel("fe_converter.png", 176, 132, (188, 194, 202), (240, 244, 250), (84, 90, 98), 811,
+                     busbar_y=39, plaque=(10, 44, 124, 92))
+    print(f"Generated all 21 Concept 1 GUI textures in {OUT_DIR}")
 
 
 if __name__ == "__main__":

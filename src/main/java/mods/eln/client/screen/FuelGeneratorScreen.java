@@ -1,12 +1,14 @@
 package mods.eln.client.screen;
 
+import mods.eln.ElnMod;
 import mods.eln.menu.FuelGeneratorMenu;
 import mods.eln.network.ElnNetwork;
 import mods.eln.network.ToggleFuelGeneratorPacket;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.List;
@@ -16,33 +18,40 @@ import java.util.Locale;
  * GUI screen for the 50V / 200V Fuel Generator.
  */
 public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMenu> {
-    private static final int TANK_X = 14;
-    private static final int TANK_Y = 18;
-    private static final int BAR_W = 12;
-    private static final int BAR_H = 54;
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(ElnMod.MOD_ID, "textures/gui/fuel_generator.png");
+    private static final int TANK_X = 12;
+    private static final int TANK_Y = 19;
+    private static final int TANK_W = 12;
+    private static final int TANK_H = 44;
 
-    private static final int VOLT_X = 136;
-    private static final int POWER_X = 152;
-    private static final int METER_Y = 18;
+    private static final int VOLT_CX = 148;
+    private static final int VOLT_CY = 36;
+    private static final int PWR_CX = 148;
+    private static final int PWR_CY = 61;
+    private static final int DIAL_R = 13;
 
-    private Button toggleButton;
+    private AbstractButton toggleButton;
 
     public FuelGeneratorScreen(FuelGeneratorMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 166;
-        this.inventoryLabelY = this.imageHeight - 94;
+        this.titleLabelX = 11;
+        this.titleLabelY = 6;
+        this.inventoryLabelX = 10;
+        this.inventoryLabelY = 75;
     }
 
     @Override
     protected void init() {
         super.init();
-        this.toggleButton = addRenderableWidget(
-                Button.builder(getToggleButtonText(), btn ->
-                                ElnNetwork.getChannel().sendToServer(new ToggleFuelGeneratorPacket(menu.getBlockPos())))
-                        .bounds(leftPos + 58, topPos + 18, 68, 18)
-                        .build()
-        );
+        this.toggleButton = addRenderableWidget(new ElnInstrumentWidgets.ToggleSwitchButton(
+                leftPos + 55, topPos + 17, 70, 17,
+                getToggleButtonText(),
+                menu::isRunning,
+                () -> ElnNetwork.getChannel().sendToServer(new ToggleFuelGeneratorPacket(menu.getBlockPos()))
+        ));
     }
 
     private Component getToggleButtonText() {
@@ -59,71 +68,42 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.GENERATOR_BRASS;
-        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
-        ElnGuiWidgets.drawInventorySeparator(g, leftPos, topPos, imageWidth, 80, theme);
-        ElnGuiWidgets.drawThemedPlayerInventorySlots(g, leftPos, topPos, theme);
-        ElnGuiWidgets.drawAccentSlot(g, leftPos + 34, topPos + 36, theme);
+        g.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
 
-        // Recessed telemetry bay & running status LED
-        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 55, topPos + 38, 76, 40, theme);
-        ElnGuiWidgets.drawStatusLed(g, leftPos + 38, topPos + 24, menu.isRunning(), 0xFF4CE07A, 0xFF4A2622);
+        // Glass fuel sight-tube fill (gasoline gold with glass reflection & graduation ticks)
+        double tankFrac = Math.max(0.0, Math.min(1.0, menu.getTankFraction()));
+        int fillH = (int) Math.round(tankFrac * TANK_H);
+        if (fillH > 0) {
+            int fy = topPos + TANK_Y + TANK_H - fillH;
+            g.fill(leftPos + TANK_X, fy, leftPos + TANK_X + TANK_W, topPos + TANK_Y + TANK_H, 0xFFE2B944);
+            g.fill(leftPos + TANK_X + 1, fy, leftPos + TANK_X + 3, topPos + TANK_Y + TANK_H, 0xFFF7DC7E);
+            g.fill(leftPos + TANK_X, fy, leftPos + TANK_X + TANK_W, fy + 1, 0xFFFFF0A8);
+        }
+        for (int i = 1; i <= 3; i++) {
+            int ty = topPos + TANK_Y + (TANK_H * i) / 4;
+            g.fill(leftPos + TANK_X + TANK_W - 3, ty, leftPos + TANK_X + TANK_W, ty + 1, 0x88FFFFFF);
+        }
 
-        // Tank bar (gasoline gold)
-        ElnGuiWidgets.drawThemedVerticalGauge(
-                g,
-                leftPos + TANK_X,
-                topPos + TANK_Y,
-                BAR_W,
-                BAR_H,
-                menu.getTankFraction(),
-                0xFFE8C85A,
-                theme
-        );
+        // Dual semicircular analog dials: top = Voltage, bottom = Power load
+        double voltFrac = menu.getVoltage() / Math.max(1.0, menu.getMaxVoltage());
+        ElnInstrumentWidgets.drawAnalogDial(g, leftPos + VOLT_CX, topPos + VOLT_CY, DIAL_R, voltFrac, 0.90);
 
-        // Voltage bar (cyan/blue)
-        double voltFrac = menu.getVoltage() / menu.getMaxVoltage();
-        ElnGuiWidgets.drawThemedVerticalGauge(
-                g,
-                leftPos + VOLT_X,
-                topPos + METER_Y,
-                BAR_W,
-                BAR_H,
-                voltFrac,
-                0xFF38B6FF,
-                theme
-        );
-
-        // Power/load bar (green -> amber under high load)
-        double powerFrac = menu.getPower() / menu.getNominalPower();
-        int powerColor = powerFrac > 0.85 ? 0xFFFF9500 : 0xFF4CD964;
-        ElnGuiWidgets.drawThemedVerticalGauge(
-                g,
-                leftPos + POWER_X,
-                topPos + METER_Y,
-                BAR_W,
-                BAR_H,
-                powerFrac,
-                powerColor,
-                theme
-        );
+        double powerFrac = menu.getPower() / Math.max(1.0, menu.getNominalPower());
+        ElnInstrumentWidgets.drawAnalogDial(g, leftPos + PWR_CX, topPos + PWR_CY, DIAL_R, powerFrac, 0.80);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.GENERATOR_BRASS;
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, theme.labelColor, false);
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x32382E, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFFF3E4CE, true);
 
-        String voltLine = String.format(Locale.ROOT, "%.1f / %d V", menu.getVoltage(), menu.getMaxVoltage());
-        String currLine = String.format(Locale.ROOT, "%.2f A", menu.getCurrent());
-        String powerLine = String.format(Locale.ROOT, "%.0f / %d W", menu.getPower(), menu.getNominalPower());
-        String tempLine = String.format(Locale.ROOT, "%.1f °C", menu.getTemperature());
+        String voltLine = String.format(Locale.ROOT, "%.1f/%dV", menu.getVoltage(), menu.getMaxVoltage());
+        String powerLine = String.format(Locale.ROOT, "%.0f/%dW", menu.getPower(), menu.getNominalPower());
+        String tempLine = String.format(Locale.ROOT, "%.1fA %.0fC", menu.getCurrent(), menu.getTemperature());
 
-        g.drawString(this.font, voltLine, 58, 40, theme.readoutColor, false);
-        g.drawString(this.font, currLine, 58, 50, theme.labelColor, false);
-        g.drawString(this.font, powerLine, 58, 60, theme.readoutColor, false);
-        g.drawString(this.font, tempLine, 58, 70, theme.mutedColor, false);
+        g.drawString(this.font, voltLine, 58, 39, 0x1E5288, false);
+        g.drawString(this.font, powerLine, 58, 48, 0x9C3D12, false);
+        g.drawString(this.font, tempLine, 58, 57, 0x3E3A32, false);
     }
 
     @Override
@@ -132,17 +112,17 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
 
-        if (ElnGuiWidgets.isMouseOver(mouseX, mouseY, leftPos + TANK_X, topPos + TANK_Y, BAR_W, BAR_H)) {
+        if (ElnGuiWidgets.isMouseOver(mouseX, mouseY, leftPos + TANK_X, topPos + TANK_Y, TANK_W, TANK_H)) {
             ElnGuiWidgets.renderSimpleTooltip(g, this.font, mouseX, mouseY, List.of(
                     Component.translatable("gui.eln.fuel_tank",
                             String.format(Locale.ROOT, "%.1f", menu.getTankFraction() * 100.0))
             ));
-        } else if (ElnGuiWidgets.isMouseOver(mouseX, mouseY, leftPos + VOLT_X, topPos + METER_Y, BAR_W, BAR_H)) {
+        } else if (ElnGuiWidgets.isMouseOver(mouseX, mouseY, leftPos + VOLT_CX - DIAL_R, topPos + VOLT_CY - DIAL_R, DIAL_R * 2, DIAL_R + 4)) {
             ElnGuiWidgets.renderSimpleTooltip(g, this.font, mouseX, mouseY, List.of(
                     Component.translatable("gui.eln.voltage",
                             String.format(Locale.ROOT, "%.1f", menu.getVoltage()))
             ));
-        } else if (ElnGuiWidgets.isMouseOver(mouseX, mouseY, leftPos + POWER_X, topPos + METER_Y, BAR_W, BAR_H)) {
+        } else if (ElnGuiWidgets.isMouseOver(mouseX, mouseY, leftPos + PWR_CX - DIAL_R, topPos + PWR_CY - DIAL_R, DIAL_R * 2, DIAL_R + 4)) {
             ElnGuiWidgets.renderSimpleTooltip(g, this.font, mouseX, mouseY, List.of(
                     Component.translatable("gui.eln.power",
                             String.format(Locale.ROOT, "%.0f", menu.getPower()))

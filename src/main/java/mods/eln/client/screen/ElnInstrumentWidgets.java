@@ -56,27 +56,39 @@ public final class ElnInstrumentWidgets {
             g.fill(x + 2, y + h - 2, x + w - 1, y + h - 1, 0xFF8C8276);
             g.fill(x + w - 2, y + 2, x + w - 1, y + h - 1, 0xFF8C8276);
 
-            // Recessed toggle lever slot on left (14x8)
-            int sx = x + 4;
+            // Recessed toggle lever slot on left (12x8)
+            int sx = x + 3;
             int sy = y + (h - 8) / 2;
-            g.fill(sx, sy, sx + 14, sy + 8, 0xFF3D3731);
-            g.fill(sx + 1, sy + 1, sx + 13, sy + 7, on ? 0xFF2E5936 : 0xFF4F322E);
+            g.fill(sx, sy, sx + 12, sy + 8, 0xFF3D3731);
+            g.fill(sx + 1, sy + 1, sx + 11, sy + 7, on ? 0xFF2E5936 : 0xFF4F322E);
 
             // Sliding metal knob (left=OFF, right=ON)
-            int kx = on ? sx + 7 : sx + 1;
-            g.fill(kx, sy + 1, kx + 6, sy + 7, 0xFFE6DFD2);
-            g.fill(kx, sy + 1, kx + 6, sy + 2, 0xFFFFFFFF);
-            g.fill(kx, sy + 6, kx + 6, sy + 7, 0xFF8F867A);
+            int kx = on ? sx + 6 : sx + 1;
+            g.fill(kx, sy + 1, kx + 5, sy + 7, 0xFFE6DFD2);
+            g.fill(kx, sy + 1, kx + 5, sy + 2, 0xFFFFFFFF);
+            g.fill(kx, sy + 6, kx + 5, sy + 7, 0xFF8F867A);
 
             // Indicator jewel dot
             int ledColor = on ? 0xFF4CD964 : 0xFFB84A39;
             g.fill(kx + 2, sy + 3, kx + 4, sy + 5, ledColor);
 
-            // Engraved dark label
+            // Engraved dark label with automatic fit-scaling so text never overflows button bounds
             Font font = Minecraft.getInstance().font;
-            int textX = sx + 17;
-            int textY = y + (h - 8) / 2 + 1;
-            g.drawString(font, getMessage(), textX, textY, 0x2F2924, false);
+            int textX = sx + 15;
+            int availW = Math.max(8, (x + w - 3) - textX);
+            int textW = font.width(getMessage());
+            if (textW <= availW) {
+                int textY = y + (h - 8) / 2 + 1;
+                g.drawString(font, getMessage(), textX, textY, 0x2F2924, false);
+            } else {
+                float scale = (float) availW / (float) textW;
+                float textY = y + (h - 8.0f * scale) / 2.0f + 0.5f;
+                g.pose().pushPose();
+                g.pose().translate(textX, textY, 0.0f);
+                g.pose().scale(scale, scale, 1.0f);
+                g.drawString(font, getMessage(), 0, 0, 0x2F2924, false);
+                g.pose().popPose();
+            }
         }
 
         @Override

@@ -1,11 +1,11 @@
 package mods.eln.logic;
 
-import mods.eln.client.screen.ElnGuiTheme;
-import mods.eln.client.screen.ElnGuiWidgets;
+import mods.eln.ElnMod;
+import mods.eln.client.screen.ElnInstrumentWidgets;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.Locale;
@@ -14,28 +14,32 @@ import java.util.Locale;
  * GUI screen for {@link SignalTrimmerBlockEntity} allowing {@code 0.0 .. 5.0 V} adjustment.
  */
 public class SignalTrimmerScreen extends AbstractContainerScreen<SignalTrimmerMenu> {
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(ElnMod.MOD_ID, "textures/gui/signal_trimmer.png");
     private double voltage;
 
     public SignalTrimmerScreen(SignalTrimmerMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 96;
+        this.titleLabelX = 11;
+        this.titleLabelY = 6;
         this.voltage = menu.getInitialVoltage();
     }
 
     @Override
     protected void init() {
         super.init();
-        int y1 = topPos + 36;
-        int y2 = topPos + 60;
-        addRenderableWidget(Button.builder(Component.literal("-1V"), b -> adjust(-1.0)).bounds(leftPos + 12, y1, 34, 18).build());
-        addRenderableWidget(Button.builder(Component.literal("-0.1V"), b -> adjust(-0.1)).bounds(leftPos + 50, y1, 38, 18).build());
-        addRenderableWidget(Button.builder(Component.literal("+0.1V"), b -> adjust(0.1)).bounds(leftPos + 92, y1, 38, 18).build());
-        addRenderableWidget(Button.builder(Component.literal("+1V"), b -> adjust(1.0)).bounds(leftPos + 134, y1, 30, 18).build());
+        int y1 = topPos + 47;
+        int y2 = topPos + 69;
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(leftPos + 12, y1, 34, 18, Component.literal("-1V"), () -> adjust(-1.0)));
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(leftPos + 50, y1, 38, 18, Component.literal("-0.1V"), () -> adjust(-0.1)));
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(leftPos + 92, y1, 38, 18, Component.literal("+0.1V"), () -> adjust(0.1)));
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(leftPos + 134, y1, 30, 18, Component.literal("+1V"), () -> adjust(1.0)));
 
-        addRenderableWidget(Button.builder(Component.literal("0.0 V"), b -> setExact(0.0)).bounds(leftPos + 12, y2, 46, 18).build());
-        addRenderableWidget(Button.builder(Component.literal("2.5 V"), b -> setExact(2.5)).bounds(leftPos + 65, y2, 46, 18).build());
-        addRenderableWidget(Button.builder(Component.literal("5.0 V"), b -> setExact(5.0)).bounds(leftPos + 118, y2, 46, 18).build());
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(leftPos + 12, y2, 46, 18, Component.literal("0.0 V"), () -> setExact(0.0)));
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(leftPos + 65, y2, 46, 18, Component.literal("2.5 V"), () -> setExact(2.5)));
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(leftPos + 118, y2, 46, 18, Component.literal("5.0 V"), () -> setExact(5.0)));
     }
 
     private void adjust(double delta) {
@@ -49,20 +53,18 @@ public class SignalTrimmerScreen extends AbstractContainerScreen<SignalTrimmerMe
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.INSTRUMENT_LAB;
-        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
-        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 14, topPos + 19, imageWidth - 28, 22, theme);
-        ElnGuiWidgets.drawThemedHorizontalGauge(g, leftPos + 18, topPos + 33, imageWidth - 36, 5,
-                voltage / SignalTrimmerCore.MAX_VOLTAGE, theme.accent, theme);
+        g.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        // Live semicircular 0..5V analog voltmeter dial on top-right
+        ElnInstrumentWidgets.drawAnalogDial(g, leftPos + 130, topPos + 39, 16,
+                voltage / SignalTrimmerCore.MAX_VOLTAGE, 0.90);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.INSTRUMENT_LAB;
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x2C3838, false);
         String label = String.format(Locale.ROOT, "%.2f V", voltage);
         int w = this.font.width(label);
-        g.drawString(this.font, label, (imageWidth - w) / 2, 22, theme.readoutColor, false);
+        g.drawString(this.font, label, 12 + (74 - w) / 2, 26, 0x1E5288, false);
     }
 
     @Override

@@ -39,11 +39,13 @@ public class ElectricalMachineScreen extends AbstractContainerScreen<ElectricalM
                 powered, now);
         ElnInstrumentWidgets.drawAnimatedConductor(g, leftPos + 104, topPos + 41, leftPos + 111, topPos + 41,
                 working, now);
-        ElnInstrumentWidgets.drawAnimatedConductor(g, leftPos + 148, topPos + 41, leftPos + 167, topPos + 41,
-                powered, now);
 
-        // Live animated machine mechanism inside central chamber (69..103, 26..54)
-        drawLiveMechanism(g, leftPos + 69, topPos + 26, 34, 28, progress, working, now);
+        // Live animated machine mechanism inside central chamber (69..103, 25..53)
+        drawLiveMechanism(g, leftPos + 69, topPos + 25, 34, 28, progress, working, now);
+
+        // Compact analog load dial on right side of machine faceplate
+        double powerFrac = menu.getPowerW() / 2000.0;
+        ElnInstrumentWidgets.drawAnalogDial(g, leftPos + 160, topPos + 45, 9, powerFrac, 0.85);
     }
 
     private void drawLiveMechanism(GuiGraphics g, int x, int y, int w, int h,
@@ -112,12 +114,12 @@ public class ElectricalMachineScreen extends AbstractContainerScreen<ElectricalM
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(this.font, this.title, 11, 6, 0x363A40, false);
 
-        String stats = String.format(Locale.ROOT, "%.1f V | %d W | x%.2f",
+        String stats = String.format(Locale.ROOT, "%.0fV %dW x%.1f",
                 menu.getVoltage(),
                 menu.getPowerW(),
                 Math.pow(ElectricalMachineCore.BOOSTER_SPEED_UP, menu.getBoosterCount()));
-        g.drawString(this.font, stats, 11, 63, 0x1E5288, false);
-        g.drawString(this.font, this.playerInventoryTitle, 8, 74, 0x40444A, false);
+        g.drawString(this.font, stats, 11, 60, 0x1E5288, false);
+        g.drawString(this.font, this.playerInventoryTitle, 10, 75, 0xFFF3E4CE, true);
     }
 
     @Override

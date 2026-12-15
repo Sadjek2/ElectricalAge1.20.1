@@ -1,12 +1,13 @@
 package mods.eln.mqtt;
 
-import mods.eln.client.screen.ElnGuiTheme;
-import mods.eln.client.screen.ElnGuiWidgets;
+import mods.eln.ElnMod;
+import mods.eln.client.screen.ElnInstrumentWidgets;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 import java.util.Locale;
@@ -15,14 +16,18 @@ import java.util.Locale;
  * GUI screen for {@link MqttEnergyMeterBlockEntity}.
  */
 public class MqttEnergyMeterScreen extends AbstractContainerScreen<MqttEnergyMeterMenu> {
+    private static final ResourceLocation TEXTURE =
+            new ResourceLocation(ElnMod.MOD_ID, "textures/gui/mqtt_energy_meter.png");
     private boolean closed;
     private EditBox nameInput;
-    private Button toggleButton;
+    private AbstractButton toggleButton;
 
     public MqttEnergyMeterScreen(MqttEnergyMeterMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
         this.imageHeight = 132;
+        this.titleLabelX = 11;
+        this.titleLabelY = 6;
         this.closed = menu.isInitialClosed();
     }
 
@@ -36,21 +41,22 @@ public class MqttEnergyMeterScreen extends AbstractContainerScreen<MqttEnergyMet
         this.nameInput.setResponder(v -> sendUpdate(false));
         addRenderableWidget(this.nameInput);
 
-        this.toggleButton = addRenderableWidget(
-                Button.builder(getToggleText(), b -> {
-                            closed = !closed;
-                            toggleButton.setMessage(getToggleText());
-                            sendUpdate(false);
-                        })
-                        .bounds(leftPos + 12, topPos + 44, 74, 18)
-                        .build()
-        );
+        this.toggleButton = addRenderableWidget(new ElnInstrumentWidgets.ToggleSwitchButton(
+                leftPos + 12, topPos + 43, 74, 18,
+                getToggleText(),
+                () -> closed,
+                () -> {
+                    closed = !closed;
+                    toggleButton.setMessage(getToggleText());
+                    sendUpdate(false);
+                }
+        ));
 
-        addRenderableWidget(
-                Button.builder(Component.translatable("gui.eln.mqtt.reset"), b -> sendUpdate(true))
-                        .bounds(leftPos + 90, topPos + 44, 74, 18)
-                        .build()
-        );
+        addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                leftPos + 90, topPos + 43, 74, 18,
+                Component.translatable("gui.eln.mqtt.reset"),
+                () -> sendUpdate(true)
+        ));
     }
 
     private Component getToggleText() {
@@ -78,23 +84,21 @@ public class MqttEnergyMeterScreen extends AbstractContainerScreen<MqttEnergyMet
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.SCADA_TELEMETRY;
-        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
-        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 8, topPos + 66, imageWidth - 16, 48, theme);
-        ElnGuiWidgets.drawStatusLed(g, leftPos + imageWidth - 18, topPos + 100, menu.isMqttConnected(), 0xFF4CE07A, 0xFFFF5252);
+        g.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        // Live semicircular analog wattmeter dial on bottom-right
+        ElnInstrumentWidgets.drawAnalogDial(g, leftPos + 149, topPos + 109, 16,
+                Math.abs(menu.getPowerW()) / 2000.0, 0.85);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        ElnGuiTheme theme = ElnGuiTheme.SCADA_TELEMETRY;
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
-        String line1 = String.format(Locale.ROOT, "%.1f V | %.2f A | %d W",
-                menu.getVoltageV(), menu.getCurrentA(), menu.getPowerW());
-        String line2 = String.format(Locale.ROOT, "Energy: %.1f Wh", menu.getEnergyWh());
-        String line3 = menu.isMqttConnected() ? "MQTT: Connected" : "MQTT: Offline";
-        g.drawString(this.font, line1, 12, 70, theme.readoutColor, false);
-        g.drawString(this.font, line2, 12, 84, theme.labelColor, false);
-        g.drawString(this.font, line3, 12, 98, menu.isMqttConnected() ? 0xFF5CE094 : 0xFFFF6B6B, false);
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x2E343E, false);
+        String line1 = String.format(Locale.ROOT, "%.1fV %.2fA", menu.getVoltageV(), menu.getCurrentA());
+        String line2 = String.format(Locale.ROOT, "%dW  %.1fWh", menu.getPowerW(), menu.getEnergyWh());
+        String line3 = menu.isMqttConnected() ? "MQTT: Online" : "MQTT: Offline";
+        g.drawString(this.font, line1, 12, 71, 0x1E5288, false);
+        g.drawString(this.font, line2, 12, 85, 0x9C3D12, false);
+        g.drawString(this.font, line3, 12, 102, menu.isMqttConnected() ? 0x1E6E38 : 0xA82424, false);
     }
 
     @Override
