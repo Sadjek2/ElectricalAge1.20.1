@@ -59,61 +59,71 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
-        ElnGuiWidgets.drawPlayerInventorySlots(g, leftPos, topPos);
-        ElnGuiWidgets.drawSlot(g, leftPos + 34, topPos + 36);
+        ElnGuiTheme theme = ElnGuiTheme.GENERATOR_BRASS;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawInventorySeparator(g, leftPos, topPos, imageWidth, 80, theme);
+        ElnGuiWidgets.drawThemedPlayerInventorySlots(g, leftPos, topPos, theme);
+        ElnGuiWidgets.drawAccentSlot(g, leftPos + 34, topPos + 36, theme);
+
+        // Recessed telemetry bay & running status LED
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 55, topPos + 38, 76, 40, theme);
+        ElnGuiWidgets.drawStatusLed(g, leftPos + 38, topPos + 24, menu.isRunning(), 0xFF4CE07A, 0xFF4A2622);
 
         // Tank bar (gasoline gold)
-        ElnGuiWidgets.drawVerticalBar(
+        ElnGuiWidgets.drawThemedVerticalGauge(
                 g,
                 leftPos + TANK_X,
                 topPos + TANK_Y,
                 BAR_W,
                 BAR_H,
                 menu.getTankFraction(),
-                0xFFE8C85A
+                0xFFE8C85A,
+                theme
         );
 
         // Voltage bar (cyan/blue)
         double voltFrac = menu.getVoltage() / menu.getMaxVoltage();
-        ElnGuiWidgets.drawVerticalBar(
+        ElnGuiWidgets.drawThemedVerticalGauge(
                 g,
                 leftPos + VOLT_X,
                 topPos + METER_Y,
                 BAR_W,
                 BAR_H,
                 voltFrac,
-                0xFF38B6FF
+                0xFF38B6FF,
+                theme
         );
 
         // Power/load bar (green -> amber under high load)
         double powerFrac = menu.getPower() / menu.getNominalPower();
         int powerColor = powerFrac > 0.85 ? 0xFFFF9500 : 0xFF4CD964;
-        ElnGuiWidgets.drawVerticalBar(
+        ElnGuiWidgets.drawThemedVerticalGauge(
                 g,
                 leftPos + POWER_X,
                 topPos + METER_Y,
                 BAR_W,
                 BAR_H,
                 powerFrac,
-                powerColor
+                powerColor,
+                theme
         );
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.GENERATOR_BRASS;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, theme.labelColor, false);
 
         String voltLine = String.format(Locale.ROOT, "%.1f / %d V", menu.getVoltage(), menu.getMaxVoltage());
         String currLine = String.format(Locale.ROOT, "%.2f A", menu.getCurrent());
         String powerLine = String.format(Locale.ROOT, "%.0f / %d W", menu.getPower(), menu.getNominalPower());
         String tempLine = String.format(Locale.ROOT, "%.1f °C", menu.getTemperature());
 
-        g.drawString(this.font, voltLine, 58, 40, 0x202020, false);
-        g.drawString(this.font, currLine, 58, 50, 0x202020, false);
-        g.drawString(this.font, powerLine, 58, 60, 0x202020, false);
-        g.drawString(this.font, tempLine, 58, 70, 0x404040, false);
+        g.drawString(this.font, voltLine, 58, 40, theme.readoutColor, false);
+        g.drawString(this.font, currLine, 58, 50, theme.labelColor, false);
+        g.drawString(this.font, powerLine, 58, 60, theme.readoutColor, false);
+        g.drawString(this.font, tempLine, 58, 70, theme.mutedColor, false);
     }
 
     @Override

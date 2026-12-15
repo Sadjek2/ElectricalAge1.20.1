@@ -1,5 +1,7 @@
 package mods.eln.mechanical;
 
+import mods.eln.client.screen.ElnGuiTheme;
+import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -19,41 +21,29 @@ public class RollingShaftMachineScreen extends AbstractContainerScreen<RollingSh
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xFF2B2B2B);
-        graphics.renderOutline(leftPos, topPos, imageWidth, imageHeight, 0xFF555555);
+        ElnGuiTheme theme = ElnGuiTheme.MACHINE_STEEL;
+        ElnGuiWidgets.drawThemedPanel(graphics, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawInventorySeparator(graphics, leftPos, topPos, imageWidth, 79, theme);
 
         // Input & output slots
-        graphics.fill(leftPos + 55, topPos + 34, leftPos + 73, topPos + 52, 0xFF181818);
-        graphics.fill(leftPos + 115, topPos + 34, leftPos + 133, topPos + 52, 0xFF181818);
+        ElnGuiWidgets.drawThemedSlot(graphics, leftPos + 56, topPos + 35, theme);
+        ElnGuiWidgets.drawAccentSlot(graphics, leftPos + 116, topPos + 35, theme);
 
-        // Progress bar
-        int barX = leftPos + 80;
-        int barY = topPos + 39;
-        graphics.fill(barX, barY, barX + 28, barY + 8, 0xFF181818);
-        int filled = (menu.getProgressPercent() * 28) / 100;
-        if (filled > 0) {
-            graphics.fill(barX, barY, barX + filled, barY + 8, 0xFF4CAF50);
-        }
+        // Calibrated rolling progress bar
+        ElnGuiWidgets.drawThemedHorizontalGauge(graphics, leftPos + 80, topPos + 39, 28, 9, menu.getProgressPercent() / 100.0, 0xFF4CE07A, theme);
+
+        // Recessed RPM / Power readout bar
+        ElnGuiWidgets.drawRecessedDisplay(graphics, leftPos + 6, topPos + 62, 164, 14, theme);
 
         // Player inventory slots
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) {
-                int sx = leftPos + 7 + col * 18;
-                int sy = topPos + 83 + row * 18;
-                graphics.fill(sx, sy, sx + 18, sy + 18, 0xFF1E1E1E);
-            }
-        }
-        for (int col = 0; col < 9; col++) {
-            int sx = leftPos + 7 + col * 18;
-            int sy = topPos + 141;
-            graphics.fill(sx, sy, sx + 18, sy + 18, 0xFF1E1E1E);
-        }
+        ElnGuiWidgets.drawThemedPlayerInventorySlots(graphics, leftPos, topPos, 84, 142, theme);
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 8, 6, 0xFFFFFF, false);
-        graphics.drawString(font, String.format(Locale.ROOT, "%.1f rad/s | %d W", menu.getRads(), menu.getPowerW()), 8, 66, 0xA0E0A0, false);
+        ElnGuiTheme theme = ElnGuiTheme.MACHINE_STEEL;
+        graphics.drawString(font, title, 8, 6, theme.titleColor, false);
+        graphics.drawString(font, String.format(Locale.ROOT, "%.1f rad/s | %d W", menu.getRads(), menu.getPowerW()), 10, 65, theme.readoutColor, false);
     }
 
     @Override

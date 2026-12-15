@@ -1,5 +1,6 @@
 package mods.eln.storagebattery;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -23,24 +24,19 @@ public class StorageBatteryScreen extends AbstractContainerScreen<StorageBattery
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiTheme theme = ElnGuiTheme.BATTERY_CHEMICAL;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
 
-        int barX = leftPos + 12;
-        int barY = topPos + 34;
-        int barW = imageWidth - 24;
-        int barH = 10;
-        g.fill(barX, barY, barX + barW, barY + barH, 0xFF333333);
         double charge = Math.max(0.0, Math.min(1.0, menu.getCharge()));
-        int fillW = (int) Math.round(barW * charge);
-        int fillColor = charge > 0.25 ? 0xFF2E9E44 : 0xFFC87D20;
-        if (fillW > 0) {
-            g.fill(barX + 1, barY + 1, barX + Math.max(2, fillW) - 1, barY + barH - 1, fillColor);
-        }
+        int fillColor = charge > 0.25 ? 0xFF4CE07A : 0xFFE6A100;
+        ElnGuiWidgets.drawThemedHorizontalGauge(g, leftPos + 12, topPos + 34, imageWidth - 24, 11, charge, fillColor, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 10, topPos + 49, imageWidth - 20, 62, theme);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.BATTERY_CHEMICAL;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
 
         StorageBatteryTier tier = menu.getTier();
         double chargePct = menu.getCharge() * 100.0;
@@ -60,15 +56,15 @@ public class StorageBatteryScreen extends AbstractContainerScreen<StorageBattery
         String tempLine = String.format(Locale.ROOT, "Temp:    %.1f C", tempC);
         String lifeLine = String.format(Locale.ROOT, "Life:    %.1f%%", lifePct);
 
-        int tempColor = tempC >= 70.0 ? 0x8B0000 : 0x202020;
+        int tempColor = tempC >= 70.0 ? 0xFFFF6B6B : theme.mutedColor;
 
-        g.drawString(this.font, tierLine, 12, 22, 0x1E5AA8, false);
+        g.drawString(this.font, tierLine, 12, 22, theme.readoutColor, false);
         int chargeWidth = this.font.width(chargeLine);
-        g.drawString(this.font, chargeLine, Math.max(12, this.imageWidth - 12 - chargeWidth), 22, 0x1E5AA8, false);
-        g.drawString(this.font, voltageLine, 12, 52, 0x202020, false);
-        g.drawString(this.font, currentLine, 12, 66, 0x202020, false);
-        g.drawString(this.font, tempLine, 12, 80, tempColor, false);
-        g.drawString(this.font, lifeLine, 12, 94, 0x202020, false);
+        g.drawString(this.font, chargeLine, Math.max(12, this.imageWidth - 12 - chargeWidth), 22, theme.labelColor, false);
+        g.drawString(this.font, voltageLine, 14, 53, theme.readoutColor, false);
+        g.drawString(this.font, currentLine, 14, 67, theme.labelColor, false);
+        g.drawString(this.font, tempLine, 14, 81, tempColor, false);
+        g.drawString(this.font, lifeLine, 14, 95, theme.labelColor, false);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package mods.eln.thermal;
 
+import mods.eln.client.screen.ElnGuiTheme;
+import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -109,48 +111,32 @@ public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> 
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
+        ElnGuiTheme theme = ElnGuiTheme.FURNACE_IRON;
         int x = leftPos;
         int y = topPos;
 
-        // Clean dark panel background matching other ELN screens
-        graphics.fill(x, y, x + imageWidth, y + imageHeight, 0xFFC6C6C6);
-        graphics.fill(x + 2, y + 2, x + imageWidth - 2, y + imageHeight - 2, 0xFFD8D8D8);
+        ElnGuiWidgets.drawThemedPanel(graphics, x, y, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawInventorySeparator(graphics, x, y, imageWidth, 93, theme);
 
-        // Draw 4 upgrade/fuel slot backgrounds
-        drawSlotBg(graphics, x + 25, y + 21);
-        drawSlotBg(graphics, x + 61, y + 21);
-        drawSlotBg(graphics, x + 97, y + 21);
-        drawSlotBg(graphics, x + 133, y + 21);
+        // 4 upgrade/fuel slot wells (accented fuel slot + upgrade bays)
+        ElnGuiWidgets.drawAccentSlot(graphics, x + 26, y + 22, theme);
+        ElnGuiWidgets.drawThemedSlot(graphics, x + 62, y + 22, theme);
+        ElnGuiWidgets.drawThemedSlot(graphics, x + 98, y + 22, theme);
+        ElnGuiWidgets.drawThemedSlot(graphics, x + 134, y + 22, theme);
 
-        // Draw player inventory slot backgrounds
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) {
-                drawSlotBg(graphics, x + 7 + col * 18, y + 107 + row * 18);
-            }
-        }
-        for (int col = 0; col < 9; col++) {
-            drawSlotBg(graphics, x + 7 + col * 18, y + 165);
-        }
+        // Player inventory slots
+        ElnGuiWidgets.drawThemedPlayerInventorySlots(graphics, x, y, 108, 166, theme);
 
-        // Fuel progress bar below slots
-        int barX = x + 8;
-        int barY = y + 43;
-        int barW = 110;
-        graphics.fill(barX, barY, barX + barW, barY + 4, 0xFF555555);
-        int fillW = (int) Math.round(barW * (menu.getFuelPct() / 100.0));
-        if (fillW > 0) {
-            graphics.fill(barX, barY, barX + fillW, barY + 4, 0xFFE86A17);
-        }
-    }
-
-    private void drawSlotBg(GuiGraphics graphics, int x, int y) {
-        graphics.fill(x, y, x + 18, y + 18, 0xFF373737);
-        graphics.fill(x + 1, y + 1, x + 17, y + 17, 0xFF8B8B8B);
+        // Recessed telemetry bay + calibrated ember fuel bar
+        ElnGuiWidgets.drawRecessedDisplay(graphics, x + 6, y + 48, 114, 22, theme);
+        ElnGuiWidgets.drawThemedHorizontalGauge(graphics, x + 8, y + 41, 110, 6, menu.getFuelPct() / 100.0, 0xFFE86A17, theme);
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        super.renderLabels(graphics, mouseX, mouseY);
+        ElnGuiTheme theme = ElnGuiTheme.FURNACE_IRON;
+        graphics.drawString(font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
+        graphics.drawString(font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, theme.labelColor, false);
 
         String telemetry = String.format(
                 Locale.ROOT,
@@ -159,7 +145,7 @@ public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> 
                 menu.getPowerW(),
                 menu.getNominalPowerW()
         );
-        graphics.drawString(font, telemetry, 8, 50, 0x303030, false);
+        graphics.drawString(font, telemetry, 8, 50, theme.readoutColor, false);
 
         String modeLine;
         if (menu.isControlExternal()) {
@@ -169,7 +155,7 @@ public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> 
         } else {
             modeLine = String.format(Locale.ROOT, "Manual (%d%%)", menu.getGainPct());
         }
-        graphics.drawString(font, modeLine, 8, 60, 0x404040, false);
+        graphics.drawString(font, modeLine, 8, 60, theme.labelColor, false);
     }
 
     @Override

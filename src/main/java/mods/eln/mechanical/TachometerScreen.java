@@ -1,5 +1,7 @@
 package mods.eln.mechanical;
 
+import mods.eln.client.screen.ElnGuiTheme;
+import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -65,17 +67,21 @@ public class TachometerScreen extends AbstractContainerScreen<TachometerMenu> {
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xFF2B2B2B);
-        graphics.renderOutline(leftPos, topPos, imageWidth, imageHeight, 0xFF555555);
+        ElnGuiTheme theme = ElnGuiTheme.INSTRUMENT_LAB;
+        ElnGuiWidgets.drawThemedPanel(graphics, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawRecessedDisplay(graphics, leftPos + 8, topPos + 72, imageWidth - 16, 32, theme);
+        ElnGuiWidgets.drawThemedHorizontalGauge(graphics, leftPos + 12, topPos + 97, imageWidth - 24, 5,
+                menu.getOutputVoltage() / 5.0, theme.accent, theme);
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 8, 8, 0xFFFFFF, false);
-        graphics.drawString(font, Component.translatable("gui.eln.tachometer.min"), 12, 32, 0xCCCCCC, false);
-        graphics.drawString(font, Component.translatable("gui.eln.tachometer.max"), 12, 56, 0xCCCCCC, false);
-        graphics.drawString(font, String.format(Locale.ROOT, "Speed: %.1f rad/s", menu.getRads()), 12, 76, 0xA0E0A0, false);
-        graphics.drawString(font, String.format(Locale.ROOT, "Output: %.2f V", menu.getOutputVoltage()), 12, 88, 0x80C8FF, false);
+        ElnGuiTheme theme = ElnGuiTheme.INSTRUMENT_LAB;
+        graphics.drawString(font, title, 8, 6, theme.titleColor, false);
+        graphics.drawString(font, Component.translatable("gui.eln.tachometer.min"), 12, 32, theme.labelColor, false);
+        graphics.drawString(font, Component.translatable("gui.eln.tachometer.max"), 12, 56, theme.labelColor, false);
+        graphics.drawString(font, String.format(Locale.ROOT, "Speed: %.1f rad/s", menu.getRads()), 12, 75, theme.readoutColor, false);
+        graphics.drawString(font, String.format(Locale.ROOT, "Output: %.2f V", menu.getOutputVoltage()), 12, 86, 0xFF7FC4F2, false);
     }
 
     @Override

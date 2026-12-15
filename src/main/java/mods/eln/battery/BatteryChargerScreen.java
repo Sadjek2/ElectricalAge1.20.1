@@ -1,5 +1,6 @@
 package mods.eln.battery;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import mods.eln.network.ElnNetwork;
 import net.minecraft.client.gui.GuiGraphics;
@@ -53,39 +54,44 @@ public class BatteryChargerScreen extends AbstractContainerScreen<BatteryCharger
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
-        ElnGuiWidgets.drawPlayerInventorySlots(g, leftPos, topPos);
+        ElnGuiTheme theme = ElnGuiTheme.BATTERY_CHEMICAL;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawInventorySeparator(g, leftPos, topPos, imageWidth, 80, theme);
+        ElnGuiWidgets.drawThemedPlayerInventorySlots(g, leftPos, topPos, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 6, topPos + 18, 92, 36, theme);
 
         for (int i = 0; i < BatteryChargerBlockEntity.SLOT_COUNT; i++) {
             int sx = leftPos + BatteryChargerMenu.SLOT_X[i];
             int sy = topPos + BatteryChargerMenu.SLOT_Y[i];
-            ElnGuiWidgets.drawSlot(g, sx, sy);
+            ElnGuiWidgets.drawAccentSlot(g, sx, sy, theme);
 
             double pct = menu.getSlotChargePercent(i);
             int ledColor;
             if (pct < 0.0) {
-                ledColor = 0xFF555555;
+                ledColor = 0xFF334247;
             } else if (pct >= 99.9) {
-                ledColor = 0xFF2EA043;
+                ledColor = 0xFF4CE07A;
             } else {
                 ledColor = 0xFFE6A100;
             }
-            g.fill(sx + 2, sy + 18, sx + 14, sy + 20, ledColor);
+            g.fill(sx + 1, sy + 18, sx + 15, sy + 21, 0xFF0E1315);
+            g.fill(sx + 2, sy + 19, sx + 14, sy + 20, ledColor);
         }
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
-        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.BATTERY_CHEMICAL;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
+        g.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, theme.labelColor, false);
 
         String voltLine = String.format(Locale.ROOT, "U: %.1f / %.0f V", menu.getVoltage(), menu.getNominalVoltage());
         String currLine = String.format(Locale.ROOT, "I: %.2f A", menu.getCurrent());
         String pwrLine = String.format(Locale.ROOT, "P: %.1f / %.0f W", menu.getPower(), menu.getNominalPower());
 
-        g.drawString(this.font, voltLine, 8, 20, 0x202020, false);
-        g.drawString(this.font, currLine, 8, 31, 0x202020, false);
-        g.drawString(this.font, pwrLine, 8, 42, 0x202020, false);
+        g.drawString(this.font, voltLine, 9, 21, theme.readoutColor, false);
+        g.drawString(this.font, currLine, 9, 32, theme.labelColor, false);
+        g.drawString(this.font, pwrLine, 9, 43, theme.mutedColor, false);
     }
 
     @Override

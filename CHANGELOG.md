@@ -7,6 +7,10 @@
 ## [Unreleased]
 
 ### [2026-12-16]
+#### Changed
+- **Тематическое переосмысление GUI всех 21 приборных экранов (`mods.eln.client.screen`):**
+  - Введена система индустриальных тем [ElnGuiTheme.java](src/main/java/mods/eln/client/screen/ElnGuiTheme.java) и расширен [ElnGuiWidgets.java](src/main/java/mods/eln/client/screen/ElnGuiWidgets.java) (металлические фаски, заклёпки, шапка-шильдик, тематические мотивы: тепловые жалюзи, высоковольтная разметка, сетка солнечных ячеек, рёбра АКБ, шкала осциллографа, DIN-рейка SCADA, утопленные CRT/OLED-дисплеи, калиброванные шкалы, светодиоды состояния и стилизованные слоты).
+  - На единую тематическую систему переведены все 21 экран устройств: `FURNACE_IRON` (`HeatFurnaceScreen`, `ElectricalFurnaceScreen`), `GENERATOR_BRASS` (`FuelGeneratorScreen`, `DcGeneratorScreen`), `MACHINE_STEEL` (`ElectricalMachineScreen`, `RollingShaftMachineScreen`), `HV_SWITCHGEAR` (`ElectricalBreakerScreen`, `TransformerScreen`, `PowerCapacitorScreen`, `ElectricalRelayScreen`), `BATTERY_CHEMICAL` (`StorageBatteryScreen`, `BatteryChargerScreen`), `SOLAR_PHOTOVOLTAIC` (`SolarPanelScreen`), `LIGHTING_WARM` (`LampSocketScreen`, `LampSupplyScreen`), `INSTRUMENT_LAB` (`SensorScreen`, `SignalTrimmerScreen`, `TachometerScreen`), `SCADA_TELEMETRY` (`MqttEnergyMeterScreen`, `MqttSignalControllerScreen`, `FeConverterScreen`).
 #### Added
 - **Недостающие рецепты выживания и теги добычи (`mods.eln.datagen`, задача #8):**
   - В [ElnRecipeProvider.java](src/main/java/mods/eln/datagen/ElnRecipeProvider.java) добавлены рецепты для `multimeter`, `dc_generator`, `fuel_generator_50v`, `fuel_generator_200v`, `machine_booster` и апгрейдов печи (`thermal_insulation`, `regulator_on_off_1`, `regulator_on_off_10`, `regulator_analog`).

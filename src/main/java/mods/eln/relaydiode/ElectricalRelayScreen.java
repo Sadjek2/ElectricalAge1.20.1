@@ -1,5 +1,6 @@
 package mods.eln.relaydiode;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -51,25 +52,29 @@ public class ElectricalRelayScreen extends AbstractContainerScreen<ElectricalRel
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiTheme theme = ElnGuiTheme.HV_SWITCHGEAR;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 10, topPos + 44, imageWidth - 20, 46, theme);
+        ElnGuiWidgets.drawStatusLed(g, leftPos + 156, topPos + 50, menu.isSwitchClosed(), 0xFF4CE07A, 0xFFFF5252);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.HV_SWITCHGEAR;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
 
         Component stateText = Component.translatable(menu.isSwitchClosed()
                 ? "gui.eln.relay.state_closed"
                 : "gui.eln.relay.state_open");
-        g.drawString(this.font, stateText, 14, 48, menu.isSwitchClosed() ? 0x1E7E34 : 0x8B0000, false);
+        g.drawString(this.font, stateText, 14, 48, menu.isSwitchClosed() ? 0xFF5CE094 : 0xFFFF6B6B, false);
 
         String gateLine = String.format(Locale.ROOT, "Gate: %.2f V", menu.getGateVoltage());
         String powerLine = String.format(Locale.ROOT, "Ua: %.1f V  Ub: %.1f V", menu.getAVoltage(), menu.getBVoltage());
         String currLine = String.format(Locale.ROOT, "I: %.2f A", menu.getCurrent());
 
-        g.drawString(this.font, gateLine, 14, 60, 0x202020, false);
-        g.drawString(this.font, powerLine, 14, 70, 0x202020, false);
-        g.drawString(this.font, currLine, 14, 80, 0x202020, false);
+        g.drawString(this.font, gateLine, 14, 60, theme.readoutColor, false);
+        g.drawString(this.font, powerLine, 14, 70, theme.labelColor, false);
+        g.drawString(this.font, currLine, 14, 80, theme.mutedColor, false);
     }
 
     @Override

@@ -1,5 +1,6 @@
 package mods.eln.breaker;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import mods.eln.network.ElnNetwork;
 import net.minecraft.client.gui.GuiGraphics;
@@ -143,29 +144,33 @@ public class ElectricalBreakerScreen extends AbstractContainerScreen<ElectricalB
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiTheme theme = ElnGuiTheme.HV_SWITCHGEAR;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 8, topPos + 89, imageWidth - 16, 49, theme);
+        ElnGuiWidgets.drawStatusLed(g, leftPos + 158, topPos + 94, menu.isSwitchClosed(), 0xFF4CE07A, 0xFFFF5252);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.HV_SWITCHGEAR;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
 
-        g.drawString(this.font, "U min:", 12, 50, 0x202020, false);
-        g.drawString(this.font, "U max:", 12, 72, 0x202020, false);
+        g.drawString(this.font, "U min:", 12, 50, theme.labelColor, false);
+        g.drawString(this.font, "U max:", 12, 72, theme.labelColor, false);
 
         Component stateText = Component.translatable(menu.isSwitchClosed()
                 ? "gui.eln.breaker.state_closed"
                 : "gui.eln.breaker.state_open");
-        g.drawString(this.font, stateText, 12, 92, menu.isSwitchClosed() ? 0x1E7E34 : 0x8B0000, false);
+        g.drawString(this.font, stateText, 12, 92, menu.isSwitchClosed() ? 0xFF5CE094 : 0xFFFF6B6B, false);
 
         String voltLine = String.format(Locale.ROOT, "Ua: %.1f V  Ub: %.1f V", menu.getAVoltage(), menu.getBVoltage());
         String currLine = String.format(Locale.ROOT, "I: %.2f A", menu.getCurrent());
         String thermalLine = String.format(Locale.ROOT, "Thermal: %.1f / %.1f C",
                 menu.getThermalAccumulator(), menu.getThermalTripThreshold());
 
-        g.drawString(this.font, voltLine, 12, 104, 0x202020, false);
-        g.drawString(this.font, currLine, 12, 115, 0x202020, false);
-        g.drawString(this.font, thermalLine, 12, 126, 0x202020, false);
+        g.drawString(this.font, voltLine, 12, 104, theme.readoutColor, false);
+        g.drawString(this.font, currLine, 12, 115, theme.labelColor, false);
+        g.drawString(this.font, thermalLine, 12, 126, theme.mutedColor, false);
     }
 
     @Override

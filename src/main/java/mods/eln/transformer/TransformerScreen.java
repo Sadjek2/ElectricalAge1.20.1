@@ -1,5 +1,6 @@
 package mods.eln.transformer;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -75,12 +76,17 @@ public class TransformerScreen extends AbstractContainerScreen<TransformerMenu> 
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiTheme theme = ElnGuiTheme.HV_SWITCHGEAR;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 8, topPos + 20, imageWidth - 16, 52, theme);
+        // Copper busbar divider above ratio selector
+        g.fill(leftPos + 8, topPos + 74, leftPos + imageWidth - 8, topPos + 76, 0xFFB87333);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.HV_SWITCHGEAR;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
 
         TransformerCore.RatioPreset preset = menu.getRatioPreset();
         String ratioLine = String.format(Locale.ROOT, "Ratio: %s (x%.4g)", preset.getLabel(), preset.getRatio());
@@ -90,13 +96,13 @@ public class TransformerScreen extends AbstractContainerScreen<TransformerMenu> 
                 menu.getSecondaryVoltage(), menu.getSecondaryCurrent());
         double tempC = menu.getTemperatureCelsius();
         String tempLine = String.format(Locale.ROOT, "Temp: %.1f C", tempC);
-        int tempColor = tempC >= 120.0 ? 0x8B0000 : 0x202020;
+        int tempColor = tempC >= 120.0 ? 0xFFFF6B6B : theme.mutedColor;
 
-        g.drawString(this.font, ratioLine, 12, 22, 0x1E5AA8, false);
-        g.drawString(this.font, primaryLine, 12, 36, 0x202020, false);
-        g.drawString(this.font, secondaryLine, 12, 48, 0x202020, false);
+        g.drawString(this.font, ratioLine, 12, 22, theme.readoutColor, false);
+        g.drawString(this.font, primaryLine, 12, 36, theme.labelColor, false);
+        g.drawString(this.font, secondaryLine, 12, 48, theme.labelColor, false);
         g.drawString(this.font, tempLine, 12, 60, tempColor, false);
-        g.drawString(this.font, "Select Ratio (U2 / U1):", 12, 78, 0x404040, false);
+        g.drawString(this.font, "Select Ratio (U2 / U1):", 12, 78, theme.mutedColor, false);
     }
 
     @Override

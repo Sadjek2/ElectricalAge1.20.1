@@ -1,5 +1,6 @@
 package mods.eln.mqtt;
 
+import mods.eln.client.screen.ElnGuiTheme;
 import mods.eln.client.screen.ElnGuiWidgets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -77,19 +78,23 @@ public class MqttEnergyMeterScreen extends AbstractContainerScreen<MqttEnergyMet
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiTheme theme = ElnGuiTheme.SCADA_TELEMETRY;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 8, topPos + 66, imageWidth - 16, 48, theme);
+        ElnGuiWidgets.drawStatusLed(g, leftPos + imageWidth - 18, topPos + 100, menu.isMqttConnected(), 0xFF4CE07A, 0xFFFF5252);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.SCADA_TELEMETRY;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
         String line1 = String.format(Locale.ROOT, "%.1f V | %.2f A | %d W",
                 menu.getVoltageV(), menu.getCurrentA(), menu.getPowerW());
         String line2 = String.format(Locale.ROOT, "Energy: %.1f Wh", menu.getEnergyWh());
         String line3 = menu.isMqttConnected() ? "MQTT: Connected" : "MQTT: Offline";
-        g.drawString(this.font, line1, 12, 70, 0x202020, false);
-        g.drawString(this.font, line2, 12, 84, 0x202020, false);
-        g.drawString(this.font, line3, 12, 98, menu.isMqttConnected() ? 0x106010 : 0x803030, false);
+        g.drawString(this.font, line1, 12, 70, theme.readoutColor, false);
+        g.drawString(this.font, line2, 12, 84, theme.labelColor, false);
+        g.drawString(this.font, line3, 12, 98, menu.isMqttConnected() ? 0xFF5CE094 : 0xFFFF6B6B, false);
     }
 
     @Override

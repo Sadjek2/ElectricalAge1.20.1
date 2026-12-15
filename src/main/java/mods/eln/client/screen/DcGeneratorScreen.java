@@ -117,19 +117,23 @@ public class DcGeneratorScreen extends AbstractContainerScreen<DcGeneratorMenu> 
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        ElnGuiWidgets.drawPanel(g, leftPos, topPos, imageWidth, imageHeight);
+        ElnGuiTheme theme = ElnGuiTheme.GENERATOR_BRASS;
+        ElnGuiWidgets.drawThemedPanel(g, leftPos, topPos, imageWidth, imageHeight, theme);
+        ElnGuiWidgets.drawRecessedDisplay(g, leftPos + 71, topPos + 63, 76, 26, theme);
+        ElnGuiWidgets.drawStatusLed(g, leftPos + 14, topPos + 88, menu.isPowered(), 0xFF4CE07A, 0xFF4A2622);
         double voltFrac = menu.getVoltage() / Math.max(1.0, menu.getConfiguredVoltage());
-        ElnGuiWidgets.drawVerticalBar(g, leftPos + BAR_X, topPos + BAR_Y, BAR_W, BAR_H, voltFrac, 0xFF38B6FF);
+        ElnGuiWidgets.drawThemedVerticalGauge(g, leftPos + BAR_X, topPos + BAR_Y, BAR_W, BAR_H, voltFrac, 0xFF38B6FF, theme);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
+        ElnGuiTheme theme = ElnGuiTheme.GENERATOR_BRASS;
+        g.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, theme.titleColor, false);
 
         String outLine = String.format(Locale.ROOT, "%.1f V | %.2f A", menu.getVoltage(), menu.getCurrent());
         String pwrLine = String.format(Locale.ROOT, "%.0f W | %.1f °C", menu.getPower(), menu.getTemperature());
-        g.drawString(this.font, outLine, 74, 66, 0x202020, false);
-        g.drawString(this.font, pwrLine, 74, 78, 0x404040, false);
+        g.drawString(this.font, outLine, 74, 66, theme.readoutColor, false);
+        g.drawString(this.font, pwrLine, 74, 78, theme.mutedColor, false);
     }
 
     @Override
