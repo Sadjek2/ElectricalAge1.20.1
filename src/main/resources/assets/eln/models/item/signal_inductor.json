@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/signal_inductor"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/signal_inductor"
+  }
 }

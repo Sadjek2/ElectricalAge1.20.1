@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/power_socket"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/power_socket"
+  }
 }

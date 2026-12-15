@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/hv_switch_800v"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/hv_switch_800v"
+  }
 }

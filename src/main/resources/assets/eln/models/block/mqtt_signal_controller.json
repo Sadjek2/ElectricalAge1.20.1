@@ -3,7 +3,8 @@
   "textures": {
     "base": "eln:block/base",
     "top": "eln:block/cowl",
-    "particle": "eln:block/base"
+    "particle": "eln:block/base",
+    "icon": "eln:block/mqtt_signal_controller_top"
   },
   "elements": [
     {
@@ -41,17 +42,23 @@
     {
       "from": [
         4,
-        4,
+        3,
         4
       ],
       "to": [
         12,
-        5,
+        4,
         12
       ],
       "faces": {
         "up": {
-          "texture": "#top"
+          "texture": "#icon",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "north": {
           "texture": "#top"

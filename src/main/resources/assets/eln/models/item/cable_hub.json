@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/cable_hub"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/cable_hub"
+  }
 }

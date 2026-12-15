@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/current_relay"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/current_relay"
+  }
 }

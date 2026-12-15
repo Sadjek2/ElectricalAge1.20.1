@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/mqtt_energy_meter"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/mqtt_energy_meter"
+  }
 }

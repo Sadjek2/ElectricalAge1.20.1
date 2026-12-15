@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/mqtt_signal_controller"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/mqtt_signal_controller"
+  }
 }
