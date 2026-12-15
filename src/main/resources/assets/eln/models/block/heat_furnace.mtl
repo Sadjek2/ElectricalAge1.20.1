@@ -1,0 +1,21 @@
+# Ported from stonefurnace.mtl for Forge 1.20.1
+
+newmtl Material.001
+Ns 92.156863
+Ka 1.000000 1.000000 1.000000
+Kd 0.064000 0.061305 0.060482
+Ks 0.500000 0.500000 0.500000
+Ni 1.000000
+d 1.000000
+illum 2
+map_Kd eln:block/all
+
+newmtl Material.002
+Ns 92.156863
+Ka 1.000000 1.000000 1.000000
+Kd 0.207400 0.544000 0.000000
+Ks 0.500000 0.500000 0.500000
+Ni 1.000000
+d 1.000000
+illum 2
+map_Kd eln:block/all

@@ -1,9 +1,9 @@
 {
-  "root": "C:\\Users\\heck43\\projects\\ElectricalAge1.20.1",
+  "root": "C:\\Users\\Heck43\\.gemini\\antigravity\\scratch\\project\\electrical-age-1.20.1",
   "stats": {
-    "files": 26,
-    "edges": 20,
-    "entry_points": 7
+    "files": 59,
+    "edges": 28,
+    "entry_points": 9
   },
   "entry_points": [
     ".agents/skills/codebase-graph/SKILL.md",
@@ -12,6 +12,8 @@
     ".agents/skills/git-feature-changelog/scripts/check_release_ready.py",
     ".agents/skills/project-onboarding/SKILL.md",
     "AGENTS.md",
+    "reference/eln-1.7.10/AGENTS.md",
+    "reference/eln-1.7.10/script/extract_benchmark_stats.py",
     "scripts/port_obj_model.py"
   ],
   "nodes": {
@@ -34,6 +36,8 @@
       "role": "doc",
       "symbols": [],
       "depends_on": [
+        ".agents/skills/git-feature-changelog/SKILL.md",
+        ".agents/skills/project-onboarding/SKILL.md",
         "AGENTS.md",
         "PROJECT_IDEA.md",
         "README.md",
@@ -132,7 +136,9 @@
       ],
       "external_deps": [],
       "is_entry": true,
-      "used_by": []
+      "used_by": [
+        "CHANGELOG.md"
+      ]
     },
     ".agents/skills/git-feature-changelog/scripts/check_release_ready.py": {
       "role": "entry-point",
@@ -160,7 +166,9 @@
       ],
       "external_deps": [],
       "is_entry": true,
-      "used_by": []
+      "used_by": [
+        "CHANGELOG.md"
+      ]
     },
     "docs/ARCHITECTURE.md": {
       "role": "doc",
@@ -194,14 +202,6 @@
         "CHANGELOG.md"
       ]
     },
-    "docs/PORTING_STATUS.md": {
-      "role": "doc",
-      "symbols": [],
-      "depends_on": [],
-      "external_deps": [],
-      "is_entry": false,
-      "used_by": []
-    },
     "docs/SIMULATION_API.md": {
       "role": "doc",
       "symbols": [],
@@ -211,6 +211,14 @@
       "used_by": [
         "CHANGELOG.md"
       ]
+    },
+    "reference/eln-1.7.10/AGENTS.md": {
+      "role": "rule",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": true,
+      "used_by": []
     },
     "reference/eln-1.7.10/CONTRIBUTING.md": {
       "role": "doc",
@@ -244,6 +252,14 @@
       "is_entry": false,
       "used_by": []
     },
+    "reference/eln-1.7.10/docs/biome-climate-schema.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
     "reference/eln-1.7.10/docs/changelog.md": {
       "role": "doc",
       "symbols": [],
@@ -262,7 +278,39 @@
         "reference/eln-1.7.10/README.md"
       ]
     },
+    "reference/eln-1.7.10/docs/electrical-api-v1.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
     "reference/eln-1.7.10/docs/explosions.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/id-mappings.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/mna-double-double-benchmarks.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/modrinth.md": {
       "role": "doc",
       "symbols": [],
       "depends_on": [],
@@ -286,6 +334,102 @@
       "is_entry": false,
       "used_by": []
     },
+    "reference/eln-1.7.10/docs/placement.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/power-tier-audit.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/signal-system-audit.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/sim-metrics-mqtt.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/examples/README.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [
+        "reference/eln-1.7.10/docs/examples/metric-prefixes.md",
+        "reference/eln-1.7.10/docs/examples/parallel-branch-currents/README.md",
+        "reference/eln-1.7.10/docs/examples/rc-charging/README.md",
+        "reference/eln-1.7.10/docs/examples/rlc/README.md",
+        "reference/eln-1.7.10/docs/examples/series-voltage-drops/README.md"
+      ],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln-1.7.10/docs/examples/metric-prefixes.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "reference/eln-1.7.10/docs/examples/README.md"
+      ]
+    },
+    "reference/eln-1.7.10/docs/examples/parallel-branch-currents/README.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "reference/eln-1.7.10/docs/examples/README.md"
+      ]
+    },
+    "reference/eln-1.7.10/docs/examples/rc-charging/README.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "reference/eln-1.7.10/docs/examples/README.md"
+      ]
+    },
+    "reference/eln-1.7.10/docs/examples/rlc/README.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "reference/eln-1.7.10/docs/examples/README.md"
+      ]
+    },
+    "reference/eln-1.7.10/docs/examples/series-voltage-drops/README.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "reference/eln-1.7.10/docs/examples/README.md"
+      ]
+    },
     "reference/eln-1.7.10/script/blender_export.py": {
       "role": "python-module",
       "symbols": [],
@@ -297,6 +441,22 @@
       "is_entry": false,
       "used_by": []
     },
+    "reference/eln-1.7.10/script/extract_benchmark_stats.py": {
+      "role": "entry-point",
+      "symbols": [
+        "def main",
+        "def build_summary"
+      ],
+      "depends_on": [],
+      "external_deps": [
+        "csv",
+        "os",
+        "pathlib",
+        "xml"
+      ],
+      "is_entry": true,
+      "used_by": []
+    },
     "reference/eln-1.7.10/script/desheet/sheetToSprites.py": {
       "role": "python-module",
       "symbols": [],
@@ -305,6 +465,146 @@
         "PIL",
         "numpy"
       ],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/LICENSE.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "reference/eln2/README.md"
+      ]
+    },
+    "reference/eln2/README.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [
+        "reference/eln2/LICENSE.md"
+      ],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/.github/CODE_OF_CONDUCT.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/datasets/guidelines.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/datasets/air_thermal_conductivity/src.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/datasets/lead_acid_12v/src.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/datasets/minecraft_temperature/src.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/datasets/rads/human/src.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/sounds/autoclave/src.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/sounds/blacksmithing/src.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/sounds/crusher/src.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/sounds/extruder/src.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/sounds/steam_release/src.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/textures/block/ore_overlay.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/textures/gui/container/src.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/assets/eln2/textures/item/raw_ore_overlay.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": []
+    },
+    "reference/eln2/src/main/resources/data/eln2/fluid.md": {
+      "role": "doc",
+      "symbols": [],
+      "depends_on": [],
+      "external_deps": [],
       "is_entry": false,
       "used_by": []
     },
