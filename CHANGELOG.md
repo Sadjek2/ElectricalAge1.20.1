@@ -14,6 +14,13 @@
 #### Changed
 - Актуализирована сводка портированных блоков в [PORTING_STATUS.md](docs/PORTING_STATUS.md) по фактическому состоянию реестров в `dev`.
 
+### [2026-12-16]
+#### Added
+- **Специализированные кабели, хаб, розетка, пассивные элементы, реле и творческие источники (`mods.eln.cable`, `mods.eln.passives`, задача #26):**
+  - В `mods.eln.cable` добавлены 6 специализированных кабелей ([SpecialCableTier.java](src/main/java/mods/eln/cable/SpecialCableTier.java), [SpecialCableCore.java](src/main/java/mods/eln/cable/SpecialCableCore.java), [SpecialCableBlock.java](src/main/java/mods/eln/cable/SpecialCableBlock.java), [SpecialCableBlockEntity.java](src/main/java/mods/eln/cable/SpecialCableBlockEntity.java)): `signal_cable`, `ground_cable`, `rs485_cable`, `current_cable_low` (`10 А`), `current_cable_medium` (`25 А`), `current_cable_high` (`50 А`).
+  - В `mods.eln.passives` добавлены 15 устройств ([PassiveDeviceType.java](src/main/java/mods/eln/passives/PassiveDeviceType.java), [PassiveDeviceCore.java](src/main/java/mods/eln/passives/PassiveDeviceCore.java), [PassiveDeviceBlock.java](src/main/java/mods/eln/passives/PassiveDeviceBlock.java), [PassiveDeviceBlockEntity.java](src/main/java/mods/eln/passives/PassiveDeviceBlockEntity.java), [PassivesRegistries.java](src/main/java/mods/eln/passives/PassivesRegistries.java)): `cable_hub`, `power_socket`, `power_resistor`, `rheostat`, `thermistor`, `signal_inductor` (`20 Гн`), `power_inductor` (`0.5 Гн`), `electrical_relay_mv`/`hv`/`vhv`, `current_relay`, `hv_switch_200v`/`800v`, `creative_voltage_source` и `creative_current_source`.
+  - Подключены реестры в [ElnMod.java](src/main/java/mods/eln/ElnMod.java), [ModRegistries.java](src/main/java/mods/eln/core/ModRegistries.java), рецепты/теги в `DataGenerator` (`runData`), блокстейты/модели/лут, локализация `en_us`/`ru_ru` и unit-тесты [PassivesAndCablesTest.java](src/test/java/mods/eln/passives/PassivesAndCablesTest.java).
+
 ### [2026-12-15]
 #### Added
 - **Опциональная MQTT-телеметрия и управление (`mods.eln.mqtt`, задача #15):**

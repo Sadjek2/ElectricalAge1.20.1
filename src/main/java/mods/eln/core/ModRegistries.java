@@ -225,6 +225,9 @@ public final class ModRegistries {
                         output.accept(mods.eln.cable.CableRegistries.HV_CABLE_200V_ITEM.get());
                         output.accept(mods.eln.cable.CableRegistries.HV_CABLE_800V_ITEM.get());
                         output.accept(mods.eln.cable.CableRegistries.HV_CABLE_3200V_ITEM.get());
+                        for (mods.eln.cable.SpecialCableTier tier : mods.eln.cable.SpecialCableTier.values()) {
+                            output.accept(mods.eln.cable.CableRegistries.SPECIAL_CABLE_ITEMS.get(tier).get());
+                        }
                         // Switching, protection & power semiconductors
                         output.accept(SWITCH_ITEM.get());
                         output.accept(mods.eln.breaker.BreakerRegistries.ELECTRICAL_BREAKER_ITEM.get());
@@ -317,6 +320,7 @@ public final class ModRegistries {
                         mods.eln.logic.LogicRegistries.GATE_ITEMS.values().forEach(item -> output.accept(item.get()));
                         output.accept(mods.eln.mqtt.MqttRegistries.MQTT_ENERGY_METER_ITEM.get());
                         output.accept(mods.eln.mqtt.MqttRegistries.MQTT_SIGNAL_CONTROLLER_ITEM.get());
+                        mods.eln.passives.PassivesRegistries.ITEMS_MAP.values().forEach(item -> output.accept(item.get()));
                         output.accept(TEST_TRANSFORMER_ITEM.get());
                         output.accept(TEST_CAPACITOR_ITEM.get());
                     })
