@@ -40,6 +40,7 @@ public final class ClientModEvents {
             mods.eln.sensors.SensorRegistries.registerClient();
             mods.eln.mechanical.MechanicalRegistries.registerClient();
             mods.eln.lighting.LightingRegistries.registerClient();
+            mods.eln.integration.IntegrationRegistries.registerClient();
             if (net.minecraftforge.fml.ModList.get().isLoaded("ponder")) {
                 mods.eln.client.ponder.ElnPonderPlugin.register();
             }

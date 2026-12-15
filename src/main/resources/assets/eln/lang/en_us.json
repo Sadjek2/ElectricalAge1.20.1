@@ -435,5 +435,9 @@
   "eln.ponder.grid_pole_guide.text_2": "Right-click two poles in sequence with HV Cable (with line-of-sight) to string overhead power lines.",
   "eln.ponder.mechanical_shaft_guide.header": "Shafts, Clutch & Dynamo Generator",
   "eln.ponder.mechanical_shaft_guide.text_1": "Connect Shafts, Flywheels, and Clutches in a line to transmit rotational torque up to 250 rad/s.",
-  "eln.ponder.mechanical_shaft_guide.text_2": "The Mechanical Generator converts shaft energy into 200V DC power; Clutches engage via 0–5V signal or Shift+Right-Click pin."
+  "eln.ponder.mechanical_shaft_guide.text_2": "The Mechanical Generator converts shaft energy into 200V DC power; Clutches engage via 0–5V signal or Shift+Right-Click pin.",
+  "block.eln.fe_converter": "FE <-> ELN Energy Converter",
+  "tooltip.eln.fe_converter": "Bidirectional 200V ELN <-> Forge Energy (FE) converter (Back: ELN, Other sides: FE)",
+  "gui.eln.fe_converter.mode.eln_to_fe": "Mode: ELN -> FE",
+  "gui.eln.fe_converter.mode.fe_to_eln": "Mode: FE -> ELN"
 }

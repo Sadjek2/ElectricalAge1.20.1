@@ -288,6 +288,7 @@ public final class ModRegistries {
                                 output.accept(item.get());
                             }
                         }
+                        output.accept(mods.eln.integration.IntegrationRegistries.FE_CONVERTER_ITEM.get());
                     })
                     .build()
     );

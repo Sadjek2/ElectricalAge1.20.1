@@ -435,5 +435,9 @@
   "eln.ponder.grid_pole_guide.text_2": "Нажмите ПКМ высоковольтным кабелем по двум опорам в прямой видимости, чтобы протянуть воздушную линию.",
   "eln.ponder.mechanical_shaft_guide.header": "Валы, муфта и динамо-генератор",
   "eln.ponder.mechanical_shaft_guide.text_1": "Соединяйте валы, маховики и муфты в линию для передачи вращения (до 250 рад/с).",
-  "eln.ponder.mechanical_shaft_guide.text_2": "Динамо-генератор преобразует вращение в 200 В DC; муфта управляется сигналом 0–5 В или штифтом (Shift + ПКМ)."
+  "eln.ponder.mechanical_shaft_guide.text_2": "Динамо-генератор преобразует вращение в 200 В DC; муфта управляется сигналом 0–5 В или штифтом (Shift + ПКМ).",
+  "block.eln.fe_converter": "Преобразователь энергии FE <-> ELN",
+  "tooltip.eln.fe_converter": "Двунаправленный преобразователь 200 В ELN <-> Forge Energy (Сзади: ELN, остальные стороны: FE)",
+  "gui.eln.fe_converter.mode.eln_to_fe": "Режим: ELN -> FE",
+  "gui.eln.fe_converter.mode.fe_to_eln": "Режим: FE -> ELN"
 }
