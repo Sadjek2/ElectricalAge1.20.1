@@ -1,0 +1,78 @@
+package mods.eln.fluid;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.templates.FluidTank;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * BlockEntity for {@link FluidTankBlock}, exposing a 16,000 mB Forge {@link FluidTank}.
+ */
+public class FluidTankBlockEntity extends BlockEntity {
+    public static final int CAPACITY_MB = 16_000;
+    private static final String TAG_TANK = "FluidTank";
+
+    private final FluidTank tank = new FluidTank(CAPACITY_MB) {
+        @Override
+        protected void onContentsChanged() {
+            setChanged();
+            if (level != null && !level.isClientSide()) {
+                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+            }
+        }
+    };
+
+    private LazyOptional<IFluidHandler> fluidCap = LazyOptional.of(() -> tank);
+
+    public FluidTankBlockEntity(BlockPos pos, BlockState state) {
+        super(FluidRegistries.FLUID_TANK_BLOCK_ENTITY.get(), pos, state);
+    }
+
+    public FluidTank getTank() {
+        return tank;
+    }
+
+    @Override
+    public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
+        if (cap == ForgeCapabilities.FLUID_HANDLER) {
+            return fluidCap.cast();
+        }
+        return super.getCapability(cap, side);
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        fluidCap = LazyOptional.of(() -> tank);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        fluidCap.invalidate();
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        CompoundTag tankTag = new CompoundTag();
+        tank.writeToNBT(tankTag);
+        tag.put(TAG_TANK, tankTag);
+    }
+
+    @Override
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        if (tag.contains(TAG_TANK)) {
+            tank.readFromNBT(tag.getCompound(TAG_TANK));
+        }
+    }
+}

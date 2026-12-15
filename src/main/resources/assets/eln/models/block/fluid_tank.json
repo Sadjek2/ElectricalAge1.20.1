@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "eln:block/metal",
+    "bottom": "eln:block/base",
+    "side": "eln:block/cowl"
+  }
+}
