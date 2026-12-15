@@ -316,22 +316,30 @@ public class SensorBlockEntity extends BlockEntity implements IElnElectricalNode
     public void load(CompoundTag tag) {
         super.load(tag);
         if (electricalCore != null) {
-            applyModeOrdinal(tag.getInt(TAG_MODE));
-            int dirOrd = tag.getInt(TAG_DIR);
-            ElectricalSensorCore.DirectionMode[] dirs = ElectricalSensorCore.DirectionMode.values();
-            if (dirOrd >= 0 && dirOrd < dirs.length) {
-                electricalCore.setDirectionMode(dirs[dirOrd]);
+            if (tag.contains(TAG_MODE)) {
+                applyModeOrdinal(tag.getInt(TAG_MODE));
+            }
+            if (tag.contains(TAG_DIR)) {
+                int dirOrd = tag.getInt(TAG_DIR);
+                ElectricalSensorCore.DirectionMode[] dirs = ElectricalSensorCore.DirectionMode.values();
+                if (dirOrd >= 0 && dirOrd < dirs.length) {
+                    electricalCore.setDirectionMode(dirs[dirOrd]);
+                }
             }
             if (tag.contains(TAG_LOW) && tag.contains(TAG_HIGH)) {
                 electricalCore.setRange(tag.getDouble(TAG_LOW), tag.getDouble(TAG_HIGH));
             }
         } else if (thermalCore != null) {
-            applyModeOrdinal(tag.getInt(TAG_MODE));
+            if (tag.contains(TAG_MODE)) {
+                applyModeOrdinal(tag.getInt(TAG_MODE));
+            }
             if (tag.contains(TAG_LOW) && tag.contains(TAG_HIGH)) {
                 thermalCore.setRange(tag.getDouble(TAG_LOW), tag.getDouble(TAG_HIGH));
             }
         } else if (lightCore != null) {
-            lightCore.setLightLevel(tag.getInt(TAG_LIGHT));
+            if (tag.contains(TAG_LIGHT)) {
+                lightCore.setLightLevel(tag.getInt(TAG_LIGHT));
+            }
         }
     }
 
