@@ -498,5 +498,22 @@
   "tooltip.eln.creative_voltage_source": "Творческий источник 0..3200 В (ПКМ — переключение)",
   "tooltip.eln.creative_current_source": "Творческий источник 0..25 А (ПКМ — переключение)",
   "message.eln.power_socket.charged": "[ELN] Портативная батарея заряжена (+%s Дж)",
-  "message.eln.power_socket.no_power": "[ELN] Недостаточное напряжение в розетке (< 20 В)"
+  "message.eln.power_socket.no_power": "[ELN] Недостаточное напряжение в розетке (< 20 В)",
+  "block.eln.arc_clay_block": "Блок дуговой глины",
+  "block.eln.arc_metal_block": "Блок дугового металла",
+  "item.eln.arc_clay_ingot": "Слиток дуговой глины",
+  "item.eln.arc_metal_ingot": "Слиток дугового металла",
+  "item.eln.tree_resin": "Древесная смола",
+  "block.eln.arc_furnace_800v": "Дуговая печь 800 В",
+  "block.eln.fabricator": "Фабрикатор 200 В",
+  "block.eln.auto_miner": "Автошахтёр 200 В",
+  "block.eln.egg_incubator": "Инкубатор 50 В",
+  "block.eln.tree_resin_collector": "Сборщик смолы",
+  "block.eln.defence_turret_800v": "Защитная турель 800 В",
+  "block.eln.teleporter": "Телепортер 800 В",
+  "block.eln.basic_floodlight": "Базовый прожектор 50 В",
+  "block.eln.motorized_floodlight": "Моторизованный прожектор 200 В",
+  "block.eln.christmas_tree": "Новогодняя ёлка",
+  "block.eln.holiday_candle": "Праздничная свеча",
+  "block.eln.string_lights": "Гирлянда"
 }
