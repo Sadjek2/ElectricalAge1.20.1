@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
-Generates authentic Minecraft-native pixel-art 256x256 PNG GUI textures
-for ElectricalAge 1.20.1 (zero external dependencies — pure Python zlib/struct).
+Generates 3 genuinely distinct Minecraft-native pixel-art 256x256 PNG GUI textures
+showcasing 3 architectural GUI concepts for ElectricalAge 1.20.1:
+  - heat_furnace.png:       Concept 1 (Split Instrument Panel + Wooden Workbench Inventory Drawer)
+  - electrical_machine.png: Concept 2 (Live Animated Mechanical/Electrical Schematic)
+  - lamp_socket.png:        Concept 3 (Compact DIN-Rail Module + Live Sparkline + Slide-out Side Tab)
 """
 
 from __future__ import annotations
@@ -29,7 +32,6 @@ class Canvas:
                 self.buf[i + 2] = b
                 self.buf[i + 3] = a
             elif a > 0:
-                # Alpha blend
                 inv = 255 - a
                 self.buf[i] = (r * a + self.buf[i] * inv) // 255
                 self.buf[i + 1] = (g * a + self.buf[i + 1] * inv) // 255
@@ -51,7 +53,6 @@ class Canvas:
         amplitude: int = 4,
         seed: int = 1337,
     ) -> None:
-        """Deterministic subtle Minecraft-style pixel grain."""
         br, bg, bb = base
         for y in range(max(0, y0), min(self.h, y1)):
             for x in range(max(0, x0), min(self.w, x1)):
@@ -61,6 +62,29 @@ class Canvas:
                 r = max(0, min(255, br + delta))
                 g = max(0, min(255, bg + delta))
                 b = max(0, min(255, bb + delta))
+                self.set_px(x, y, (r, g, b, 255))
+
+    def fill_wood_grain(
+        self,
+        x0: int,
+        y0: int,
+        x1: int,
+        y1: int,
+        base: tuple[int, int, int],
+        seed: int = 42,
+    ) -> None:
+        """Warm horizontal oak/walnut plank grain for workbench drawer (Concept 1)."""
+        br, bg, bb = base
+        for y in range(max(0, y0), min(self.h, y1)):
+            plank_shift = ((y // 8) * 7) % 11 - 5
+            for x in range(max(0, x0), min(self.w, x1)):
+                h = ((x * 1103515245 + y * 12345 + seed * 997) >> 16) & 7
+                delta = plank_shift + (h - 3)
+                if y % 8 == 0:
+                    delta -= 10
+                r = max(0, min(255, br + delta))
+                g = max(0, min(255, bg + delta - 1))
+                b = max(0, min(255, bb + delta - 2))
                 self.set_px(x, y, (r, g, b, 255))
 
     def draw_sprite(
@@ -81,7 +105,7 @@ class Canvas:
         raw = bytearray()
         stride = self.w * 4
         for y in range(self.h):
-            raw.append(0)  # filter type 0
+            raw.append(0)
             raw.extend(self.buf[y * stride : (y + 1) * stride])
 
         def chunk(tag: bytes, data: bytes) -> bytes:
@@ -98,8 +122,10 @@ class Canvas:
         path.write_bytes(png)
 
 
-def draw_mc_panel(
+def draw_mc_box(
     c: Canvas,
+    x0: int,
+    y0: int,
     w: int,
     h: int,
     base: tuple[int, int, int],
@@ -107,41 +133,43 @@ def draw_mc_panel(
     shadow: tuple[int, int, int],
     grain: int = 4,
     seed: int = 1,
+    wood: bool = False,
 ) -> None:
-    """Authentic Minecraft 1.20 rounded-corner beveled GUI window with pixel grain."""
+    """Rounded-corner Minecraft beveled panel at arbitrary (x0, y0, w, h)."""
     border = (20, 20, 22, 255)
     lt = (*light, 255)
     sh = (*shadow, 255)
 
-    c.fill_grain(2, 2, w - 2, h - 2, base, amplitude=grain, seed=seed)
+    if wood:
+        c.fill_wood_grain(x0 + 2, y0 + 2, x0 + w - 2, y0 + h - 2, base, seed=seed)
+    else:
+        c.fill_grain(x0 + 2, y0 + 2, x0 + w - 2, y0 + h - 2, base, amplitude=grain, seed=seed)
 
-    # Outer black border (classic MC 3px rounded corners)
-    c.fill(3, 0, w - 3, 1, border)
-    c.fill(3, h - 1, w - 3, h, border)
-    c.fill(0, 3, 1, h - 3, border)
-    c.fill(w - 1, 3, w, h - 3, border)
+    # Outer border with rounded corners
+    c.fill(x0 + 3, y0, x0 + w - 3, y0 + 1, border)
+    c.fill(x0 + 3, y0 + h - 1, x0 + w - 3, y0 + h, border)
+    c.fill(x0, y0 + 3, x0 + 1, y0 + h - 3, border)
+    c.fill(x0 + w - 1, y0 + 3, x0 + w, y0 + h - 3, border)
     for cx, cy in [
-        (1, 1), (2, 1), (1, 2),
-        (w - 2, 1), (w - 3, 1), (w - 2, 2),
-        (1, h - 2), (2, h - 2), (1, h - 3),
-        (w - 2, h - 2), (w - 3, h - 2), (w - 2, h - 3),
+        (x0 + 1, y0 + 1), (x0 + 2, y0 + 1), (x0 + 1, y0 + 2),
+        (x0 + w - 2, y0 + 1), (x0 + w - 3, y0 + 1), (x0 + w - 2, y0 + 2),
+        (x0 + 1, y0 + h - 2), (x0 + 2, y0 + h - 2), (x0 + 1, y0 + h - 3),
+        (x0 + w - 2, y0 + h - 2), (x0 + w - 3, y0 + h - 2), (x0 + w - 2, y0 + h - 3),
     ]:
         c.set_px(cx, cy, border)
 
-    # Top & left 2px highlight bevel
-    c.fill(3, 1, w - 3, 3, lt)
-    c.fill(1, 3, 3, h - 3, lt)
-    c.set_px(2, 2, lt)
+    # Highlight & shadow bevels
+    c.fill(x0 + 3, y0 + 1, x0 + w - 3, y0 + 3, lt)
+    c.fill(x0 + 1, y0 + 3, x0 + 3, y0 + h - 3, lt)
+    c.set_px(x0 + 2, y0 + 2, lt)
 
-    # Bottom & right 2px shadow bevel
-    c.fill(3, h - 3, w - 3, h - 1, sh)
-    c.fill(w - 3, 3, w - 1, h - 3, sh)
-    c.set_px(w - 3, h - 3, sh)
+    c.fill(x0 + 3, y0 + h - 3, x0 + w - 3, y0 + h - 1, sh)
+    c.fill(x0 + w - 3, y0 + 3, x0 + w - 1, y0 + h - 3, sh)
+    c.set_px(x0 + w - 3, y0 + h - 3, sh)
 
-    # Blend corner joints
     mid = ((light[0] + shadow[0]) // 2, (light[1] + shadow[1]) // 2, (light[2] + shadow[2]) // 2, 255)
-    c.fill(w - 3, 1, w - 1, 3, mid)
-    c.fill(1, h - 3, 3, h - 1, mid)
+    c.fill(x0 + w - 3, y0 + 1, x0 + w - 1, y0 + 3, mid)
+    c.fill(x0 + 1, y0 + h - 3, x0 + 3, y0 + h - 1, mid)
 
 
 def draw_mc_slot(
@@ -153,7 +181,6 @@ def draw_mc_slot(
     light: tuple[int, int, int] = (255, 255, 255),
     rim_accent: tuple[int, int, int] | None = None,
 ) -> None:
-    """Standard 18x18 recessed Minecraft slot centered on (slot_x, slot_y)."""
     x = slot_x - 1
     y = slot_y - 1
     c.fill_grain(x + 1, y + 1, x + 17, y + 17, bg, amplitude=2, seed=slot_x * 31 + slot_y)
@@ -165,10 +192,10 @@ def draw_mc_slot(
     c.set_px(x, y + 17, (*bg, 255))
     if rim_accent is not None:
         r, g, b = rim_accent
-        c.fill(x - 1, y - 1, x + 19, y, (r, g, b, 190))
-        c.fill(x - 1, y + 18, x + 19, y + 19, (r, g, b, 190))
-        c.fill(x - 1, y, x, y + 18, (r, g, b, 190))
-        c.fill(x + 18, y, x + 19, y + 18, (r, g, b, 190))
+        c.fill(x - 1, y - 1, x + 19, y, (r, g, b, 210))
+        c.fill(x - 1, y + 18, x + 19, y + 19, (r, g, b, 210))
+        c.fill(x - 1, y, x, y + 18, (r, g, b, 210))
+        c.fill(x + 18, y, x + 19, y + 18, (r, g, b, 210))
 
 
 def draw_recessed_bay(
@@ -212,7 +239,7 @@ def draw_screw(c: Canvas, x: int, y: int, dark: tuple[int, int, int], light: tup
     c.set_px(x + 1, y + 1, (*dark, 255))
 
 
-# --- Ghost slot icons (12x12 centered inside 16x16 slot at +2,+2) ---
+# --- Ghost slot icons (12x12) ---
 ICON_COAL = [
     "....####....",
     "..##.##.##..",
@@ -333,7 +360,6 @@ ICON_CABLE = [
     "............",
 ]
 
-# --- Active sprites ---
 FLAME_14 = [
     "......o.......",
     ".....ooo......",
@@ -351,78 +377,73 @@ FLAME_14 = [
     ".....oooo.....",
 ]
 
-ARROW_24x17 = [
-    "..............##........",
-    "..............###.......",
-    "..............####......",
-    "..............#####.....",
-    "###############.####....",
-    "###############..####...",
-    "###############...####..",
-    "###############....####.",
-    "###############.....####",
-    "###############....####.",
-    "###############...####..",
-    "###############..####...",
-    "###############.####....",
-    "..............#####.....",
-    "..............####......",
-    "..............###.......",
-    "..............##........",
-]
 
-
-def build_heat_furnace() -> None:
+def build_heat_furnace_concept1() -> None:
+    """
+    CONCEPT 1: Split Instrument Panel (Top: Stone/Brass Faceplate with Analog Thermometer Dial)
+             + Separate Wooden Workbench Inventory Drawer (Bottom).
+    """
     c = Canvas(256, 256)
-    # Warm Minecraft stone-masonry furnace panel (176x190)
-    draw_mc_panel(
-        c, 176, 190,
-        base=(196, 189, 180),
-        light=(244, 240, 234),
-        shadow=(94, 88, 82),
+
+    # 1) Top instrument faceplate (0, 0, 176, 94) — warm limestone & brass
+    draw_mc_box(
+        c, 0, 0, 176, 94,
+        base=(198, 190, 178),
+        light=(246, 240, 230),
+        shadow=(98, 90, 80),
         grain=4,
         seed=101,
     )
+    # Brass corner bolts on top faceplate
+    for sx, sy in [(5, 5), (168, 5), (5, 86), (168, 86)]:
+        draw_screw(c, sx, sy, (124, 96, 48), (242, 220, 168))
 
-    # Subtle carved stone-brick border course at top & sides of firebox
-    brick_line = (160, 152, 143, 180)
-    c.fill(4, 16, 172, 17, brick_line)
-    for bx in range(20, 168, 24):
-        c.fill(bx, 4, bx + 1, 16, brick_line)
+    # Recessed firebox bay for 4 top slots
+    draw_recessed_bay(c, 6, 18, 170, 44, bg=(172, 163, 152), dark=(104, 96, 86), light=(234, 228, 218), grain=4)
 
-    # Firebox recessed chamber around the 4 top slots
-    draw_recessed_bay(c, 6, 19, 170, 46, bg=(170, 162, 153), dark=(102, 95, 88), light=(232, 226, 218), grain=4)
+    ghost_pal = {"#": (104, 98, 90, 190)}
+    draw_mc_slot(c, 26, 22, bg=(136, 130, 122), rim_accent=(196, 102, 42))
+    c.draw_sprite(28, 24, ICON_COAL, ghost_pal)
 
-    # 4 slots: Fuel (26,22), Combustion Chamber (62,22), Insulation (98,22), Regulator (134,22)
-    ghost_pal = {"#": (104, 98, 92, 185)}
-    draw_mc_slot(c, 26, 22, bg=(136, 130, 124), rim_accent=(196, 102, 42))
-    c.draw_sprite(26 + 2, 22 + 2, ICON_COAL, ghost_pal)
+    draw_mc_slot(c, 62, 22, bg=(136, 130, 122))
+    c.draw_sprite(64, 24, ICON_CHAMBER, ghost_pal)
 
-    draw_mc_slot(c, 62, 22, bg=(136, 130, 124))
-    c.draw_sprite(62 + 2, 22 + 2, ICON_CHAMBER, ghost_pal)
+    draw_mc_slot(c, 98, 22, bg=(136, 130, 122))
+    c.draw_sprite(100, 24, ICON_INSULATION, ghost_pal)
 
-    draw_mc_slot(c, 98, 22, bg=(136, 130, 124))
-    c.draw_sprite(98 + 2, 22 + 2, ICON_INSULATION, ghost_pal)
+    draw_mc_slot(c, 134, 22, bg=(136, 130, 122))
+    c.draw_sprite(136, 24, ICON_REGULATOR, ghost_pal)
 
-    draw_mc_slot(c, 134, 22, bg=(136, 130, 124))
-    c.draw_sprite(134 + 2, 22 + 2, ICON_REGULATOR, ghost_pal)
-
-    # Etched unlit flame next to fuel slot at (9, 23)
-    unlit_flame = {"o": (118, 110, 103, 210), "Y": (132, 124, 117, 210), "W": (146, 139, 132, 210)}
+    # Unlit flame left of fuel slot
+    unlit_flame = {"o": (118, 110, 102, 210), "Y": (132, 124, 116, 210), "W": (146, 138, 130, 210)}
     c.draw_sprite(9, 23, FLAME_14, unlit_flame)
 
-    # Recessed parchment/slate telemetry bay (6, 48) -> (120, 70)
-    draw_recessed_bay(c, 6, 48, 120, 70, bg=(214, 206, 194), dark=(104, 96, 88), light=(248, 244, 238), grain=2)
+    # Brass engraved plaque for mode & power (6, 47) -> (88, 68)
+    draw_recessed_bay(c, 6, 47, 88, 68, bg=(218, 210, 196), dark=(114, 102, 84), light=(248, 244, 236), grain=2)
 
-    # Subtle separator line above Inventory
-    c.fill(7, 93, 169, 94, (132, 125, 117, 255))
-    c.fill(7, 94, 169, 95, (238, 233, 226, 255))
+    # 2) Visual connector brackets between top faceplate and bottom wooden drawer (y=94..96)
+    c.fill(18, 94, 26, 97, (72, 62, 48, 255))
+    c.fill(19, 94, 25, 97, (132, 108, 66, 255))
+    c.fill(150, 94, 158, 97, (72, 62, 48, 255))
+    c.fill(151, 94, 157, 97, (132, 108, 66, 255))
 
-    # Player inventory (108, 166)
-    draw_player_inventory(c, 108, 166, bg=(139, 135, 130), dark=(60, 56, 52), light=(246, 242, 236))
+    # 3) Bottom wooden workbench drawer (0, 96, 176, 94)
+    draw_mc_box(
+        c, 0, 96, 176, 94,
+        base=(158, 122, 84),
+        light=(204, 166, 122),
+        shadow=(88, 62, 38),
+        seed=505,
+        wood=True,
+    )
+    # Iron corner clasps on wooden drawer
+    for sx, sy in [(4, 100), (169, 100), (4, 183), (169, 183)]:
+        draw_screw(c, sx, sy, (62, 54, 48), (186, 176, 164))
 
-    # --- Active sprites on right side of 256x256 sheet ---
-    # Lit flame (176, 0, 14x14)
+    # Inventory slots in warm wooden drawer
+    draw_player_inventory(c, 108, 166, bg=(126, 106, 84), dark=(64, 46, 28), light=(214, 182, 142))
+
+    # Active lit flame sprite at (176, 0)
     lit_flame = {
         "o": (214, 72, 16, 255),
         "Y": (246, 168, 32, 255),
@@ -433,129 +454,145 @@ def build_heat_furnace() -> None:
     c.save_png(OUT_DIR / "heat_furnace.png")
 
 
-def build_electrical_machine() -> None:
+def build_electrical_machine_concept2() -> None:
+    """
+    CONCEPT 2: Live Interactive Mechanical/Electrical Schematic.
+    Blueprint/workshop plate with millimeter schematic grid, copper busbar channels,
+    and central live-animated machine chamber.
+    """
     c = Canvas(256, 256)
-    # Classic Minecraft brushed steel machine housing (176x166)
-    draw_mc_panel(
-        c, 176, 166,
+
+    # Brushed workshop steel housing (176x166)
+    draw_mc_box(
+        c, 0, 0, 176, 166,
         base=(194, 198, 204),
         light=(246, 248, 252),
         shadow=(88, 92, 98),
         grain=3,
         seed=202,
     )
-
-    # Corner machined screws
     for sx, sy in [(5, 5), (168, 5), (5, 158), (168, 158)]:
-        draw_screw(c, sx, sy, (118, 122, 130), (238, 242, 248))
+        draw_screw(c, sx, sy, (112, 118, 126), (240, 244, 250))
 
-    # Recessed workshop bay around machine slots (8, 19) -> (168, 59)
-    draw_recessed_bay(c, 8, 19, 168, 60, bg=(174, 179, 186), dark=(104, 109, 117), light=(234, 238, 244), grain=3)
+    # Recessed engineering blueprint/schematic bay (8, 18) -> (168, 60)
+    draw_recessed_bay(c, 8, 18, 168, 60, bg=(214, 222, 232), dark=(94, 106, 122), light=(244, 248, 254), grain=1)
+    # Subtle 8x8 drafting grid lines inside schematic bay
+    grid_col = (196, 208, 222, 255)
+    for gx in range(16, 168, 8):
+        c.fill(gx, 19, gx + 1, 59, grid_col)
+    for gy in range(26, 60, 8):
+        c.fill(9, gy, 167, gy + 1, grid_col)
 
-    ghost_pal = {"#": (102, 108, 116, 195)}
+    # Central animated mechanism housing chamber (68, 25) -> (104, 55)
+    draw_recessed_bay(c, 68, 25, 104, 55, bg=(166, 172, 180), dark=(82, 88, 96), light=(232, 236, 242), grain=2)
 
-    # Booster slot (16, 34) with copper accent rim & lightning ghost icon
-    draw_mc_slot(c, 16, 34, bg=(136, 140, 146), rim_accent=(192, 128, 56))
-    c.draw_sprite(16 + 2, 34 + 2, ICON_LIGHTNING, ghost_pal)
+    ghost_pal = {"#": (96, 104, 114, 195)}
 
-    # Input slot (44, 34) with ingot ghost icon
-    draw_mc_slot(c, 44, 34, bg=(136, 140, 146))
-    c.draw_sprite(44 + 2, 34 + 2, ICON_INGOT, ghost_pal)
+    # Booster slot (16, 34) with copper rim + lightning icon
+    draw_mc_slot(c, 16, 34, bg=(138, 142, 148), rim_accent=(196, 124, 52))
+    c.draw_sprite(18, 36, ICON_LIGHTNING, ghost_pal)
 
-    # 2x2 output tray (112, 25), (130, 25), (112, 43), (130, 43)
-    draw_mc_slot(c, 112, 25, bg=(136, 140, 146))
-    draw_mc_slot(c, 130, 25, bg=(136, 140, 146))
-    draw_mc_slot(c, 112, 43, bg=(136, 140, 146))
-    draw_mc_slot(c, 130, 43, bg=(136, 140, 146))
+    # Input slot (44, 34) with ingot icon
+    draw_mc_slot(c, 44, 34, bg=(138, 142, 148), rim_accent=(76, 114, 156))
+    c.draw_sprite(46, 36, ICON_INGOT, ghost_pal)
 
-    # Etched unlit progress arrow at (73, 34)
-    arrow_unlit = {"#": (122, 127, 135, 255), ".": None}
-    # Fill interior of arrow softly
-    for dy, row in enumerate(ARROW_24x17):
-        inside = False
-        for dx, ch in enumerate(row):
-            if ch == "#":
-                c.set_px(73 + dx, 34 + dy, (118, 123, 132, 255))
-            elif 4 <= dy <= 12 and dx < 18 and "#" in row[dx:]:
-                c.set_px(73 + dx, 34 + dy, (140, 145, 154, 255))
+    # 2x2 Output tray (112, 25) .. (130, 43)
+    draw_mc_slot(c, 112, 25, bg=(138, 142, 148))
+    draw_mc_slot(c, 130, 25, bg=(138, 142, 148))
+    draw_mc_slot(c, 112, 43, bg=(138, 142, 148))
+    draw_mc_slot(c, 130, 43, bg=(138, 142, 148))
 
-    # Unlit power bolt indicator at (152, 36)
-    c.draw_sprite(152, 36, ICON_LIGHTNING, {"#": (122, 127, 135, 200)})
-
-    # Clean recessed telemetry strip (8, 62) -> (168, 72)
-    draw_recessed_bay(c, 8, 61, 168, 72, bg=(216, 220, 226), dark=(106, 112, 120), light=(248, 250, 254), grain=1)
+    # Recessed brass/enamel telemetry tag (8, 62) -> (168, 72)
+    draw_recessed_bay(c, 8, 62, 168, 72, bg=(226, 224, 214), dark=(106, 104, 96), light=(250, 248, 242), grain=1)
 
     # Player inventory (84, 142)
     draw_player_inventory(c, 84, 142, bg=(139, 142, 147), dark=(56, 59, 64), light=(248, 250, 252))
 
-    # --- Active sprites on right side of 256x256 sheet ---
-    # Lit progress arrow (176, 0, 24x17) — crisp white/warm-amber industrial fill
-    for dy, row in enumerate(ARROW_24x17):
-        for dx, ch in enumerate(row):
-            if ch == "#":
-                c.set_px(176 + dx, 0 + dy, (218, 126, 36, 255))
-            elif 4 <= dy <= 12 and dx < 20 and "#" in row[dx:]:
-                c.set_px(176 + dx, 0 + dy, (246, 186, 68, 255))
-
-    # Lit power bolt (176, 20, 12x12)
-    c.draw_sprite(176, 20, ICON_LIGHTNING, {"#": (236, 172, 34, 255)})
-
     c.save_png(OUT_DIR / "electrical_machine.png")
 
 
-def build_lamp_socket() -> None:
+def build_lamp_socket_concept3() -> None:
+    """
+    CONCEPT 3: Compact DIN-Rail Industrial Module + Live Sparkline + Slide-out Diagnostic Side Tab.
+    """
     c = Canvas(256, 256)
-    # Warm architectural brass/limestone Minecraft panel (176x166)
-    draw_mc_panel(
-        c, 176, 166,
-        base=(204, 198, 188),
-        light=(248, 245, 238),
-        shadow=(96, 90, 82),
-        grain=3,
+
+    # Main DIN-rail module body (176x166)
+    draw_mc_box(
+        c, 0, 0, 176, 166,
+        base=(200, 204, 208),
+        light=(246, 248, 250),
+        shadow=(92, 96, 102),
+        grain=2,
         seed=303,
     )
 
-    # Brass screws in corners
-    for sx, sy in [(5, 5), (168, 5), (5, 158), (168, 158)]:
-        draw_screw(c, sx, sy, (132, 104, 58), (242, 224, 178))
+    # Top DIN-rail aluminum clip profile along top bar (y=3..14, right side)
+    c.fill(118, 5, 168, 12, (164, 170, 178, 255))
+    c.fill(118, 5, 168, 6, (232, 236, 242, 255))
+    c.fill(118, 11, 168, 12, (108, 114, 122, 255))
+    for rx in range(122, 166, 8):
+        c.fill(rx, 7, rx + 5, 10, (124, 130, 138, 255))
 
-    # Left fixture socket bay (7, 17) -> (48, 66)
-    draw_recessed_bay(c, 7, 17, 48, 66, bg=(182, 174, 162), dark=(110, 102, 92), light=(238, 233, 224), grain=3)
+    # Left terminal block bay (7, 17) -> (48, 66)
+    draw_recessed_bay(c, 7, 17, 48, 66, bg=(178, 183, 188), dark=(104, 109, 116), light=(236, 240, 244), grain=2)
 
-    ghost_pal = {"#": (106, 98, 88, 195)}
+    ghost_pal = {"#": (100, 106, 114, 195)}
+    draw_mc_slot(c, 26, 20, bg=(138, 142, 146), rim_accent=(212, 160, 48))
+    c.draw_sprite(28, 22, ICON_BULB, ghost_pal)
 
-    # Bulb slot (26, 20) with warm brass rim & bulb ghost icon
-    draw_mc_slot(c, 26, 20, bg=(140, 134, 126), rim_accent=(204, 152, 56))
-    c.draw_sprite(26 + 2, 20 + 2, ICON_BULB, ghost_pal)
+    draw_mc_slot(c, 26, 44, bg=(138, 142, 146), rim_accent=(186, 106, 56))
+    c.draw_sprite(28, 46, ICON_CABLE, ghost_pal)
 
-    # Cable slot (26, 44) with copper rim & wire ghost icon
-    draw_mc_slot(c, 26, 44, bg=(140, 134, 126), rim_accent=(178, 108, 64))
-    c.draw_sprite(26 + 2, 44 + 2, ICON_CABLE, ghost_pal)
+    # Unlit status icons left of slots
+    c.draw_sprite(10, 22, ICON_BULB, {"#": (124, 130, 138, 210)})
+    c.draw_sprite(10, 46, ICON_CABLE, {"#": (124, 130, 138, 210)})
 
-    # Unlit status icons left of slots: bulb at (10, 22), cable at (10, 46)
-    c.draw_sprite(10, 22, ICON_BULB, {"#": (132, 124, 114, 210)})
-    c.draw_sprite(10, 46, ICON_CABLE, {"#": (132, 124, 114, 210)})
-
-    # Recessed status readout plate (52, 54) -> (168, 70) — well above "Inventory" at y=73!
-    draw_recessed_bay(c, 52, 54, 168, 70, bg=(220, 214, 204), dark=(112, 104, 94), light=(250, 246, 240), grain=1)
+    # DIN-rail separator groove above inventory
+    c.fill(6, 71, 170, 72, (124, 130, 138, 255))
+    c.fill(6, 72, 170, 73, (238, 242, 246, 255))
 
     # Player inventory (84, 142)
-    draw_player_inventory(c, 84, 142, bg=(142, 137, 130), dark=(58, 54, 48), light=(248, 244, 238))
+    draw_player_inventory(c, 84, 142, bg=(139, 142, 146), dark=(56, 59, 64), light=(248, 250, 252))
 
-    # --- Active sprites on right side of 256x256 sheet ---
+    # --- Active sprites on right side of sheet (x=176..255) ---
     # Lit glowing bulb (176, 0, 12x12)
     c.draw_sprite(176, 0, ICON_BULB, {"#": (246, 194, 48, 255)})
-    # Lit connected copper cable (176, 16, 12x12)
+    # Lit connected cable (176, 16, 12x12)
     c.draw_sprite(176, 16, ICON_CABLE, {"#": (208, 112, 46, 255)})
+
+    # Collapsed slide-out side tab bookmark (176, 32, 18x26) — steel-blue industrial tab
+    draw_mc_box(
+        c, 176, 32, 18, 26,
+        base=(76, 118, 158),
+        light=(126, 168, 206),
+        shadow=(42, 68, 96),
+        grain=2,
+        seed=404,
+    )
+    # Info 'i' icon on tab
+    c.fill(184, 39, 186, 41, (245, 250, 255, 255))
+    c.fill(184, 43, 186, 51, (245, 250, 255, 255))
+
+    # Expanded slide-out diagnostic drawer (176, 64, 78x62)
+    draw_mc_box(
+        c, 176, 64, 78, 62,
+        base=(76, 118, 158),
+        light=(126, 168, 206),
+        shadow=(42, 68, 96),
+        grain=2,
+        seed=405,
+    )
+    draw_recessed_bay(c, 180, 78, 250, 121, bg=(224, 232, 240), dark=(46, 72, 100), light=(156, 190, 222), grain=1)
 
     c.save_png(OUT_DIR / "lamp_socket.png")
 
 
 def main() -> None:
-    build_heat_furnace()
-    build_electrical_machine()
-    build_lamp_socket()
-    print(f"Generated 3 pixel-art GUI textures in {OUT_DIR}")
+    build_heat_furnace_concept1()
+    build_electrical_machine_concept2()
+    build_lamp_socket_concept3()
+    print(f"Generated 3 distinct concept GUI textures in {OUT_DIR}")
 
 
 if __name__ == "__main__":
