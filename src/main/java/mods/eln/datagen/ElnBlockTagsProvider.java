@@ -1,0 +1,69 @@
+package mods.eln.datagen;
+
+import mods.eln.ElnMod;
+import mods.eln.core.ModRegistries;
+import mods.eln.fluid.FluidRegistries;
+import mods.eln.mechanical.MechanicalRegistries;
+import mods.eln.ore.OreRegistries;
+import mods.eln.railroad.RailroadRegistries;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.tags.BlockTags;
+import net.minecraftforge.common.data.BlockTagsProvider;
+import net.minecraftforge.common.data.ExistingFileHelper;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * Generates block mining tool and tier tags for ElectricalAge blocks.
+ */
+public class ElnBlockTagsProvider extends BlockTagsProvider {
+    public ElnBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
+                                @Nullable ExistingFileHelper existingFileHelper) {
+        super(output, lookupProvider, ElnMod.MOD_ID, existingFileHelper);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider provider) {
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+                ModRegistries.COPPER_CABLE_BLOCK.get(),
+                ModRegistries.DC_GENERATOR_BLOCK.get(),
+                ModRegistries.FUEL_GENERATOR_50V_BLOCK.get(),
+                ModRegistries.FUEL_GENERATOR_200V_BLOCK.get(),
+                ModRegistries.LAMP_BLOCK.get(),
+                ModRegistries.SWITCH_BLOCK.get(),
+                OreRegistries.LEAD_ORE.get(),
+                OreRegistries.DEEPSLATE_LEAD_ORE.get(),
+                OreRegistries.TUNGSTEN_ORE.get(),
+                OreRegistries.DEEPSLATE_TUNGSTEN_ORE.get(),
+                OreRegistries.TITANIUM_ORE.get(),
+                OreRegistries.CINNABAR_ORE.get(),
+                FluidRegistries.FLUID_TANK_BLOCK.get(),
+                FluidRegistries.FLUID_PIPE_BLOCK.get(),
+                MechanicalRegistries.SIMPLE_SHAFT_BLOCK.get(),
+                MechanicalRegistries.MECHANICAL_GENERATOR_BLOCK.get(),
+                MechanicalRegistries.CLUTCH_BLOCK.get(),
+                MechanicalRegistries.FLYWHEEL_BLOCK.get(),
+                MechanicalRegistries.ELECTRICAL_MOTOR_BLOCK.get(),
+                MechanicalRegistries.JOINT_HUB_BLOCK.get(),
+                MechanicalRegistries.VERTICAL_HUB_BLOCK.get(),
+                MechanicalRegistries.TACHOMETER_BLOCK.get(),
+                MechanicalRegistries.ROLLING_SHAFT_MACHINE_BLOCK.get(),
+                RailroadRegistries.UNDER_TRACK_POWER_BLOCK.get(),
+                RailroadRegistries.OVERHEAD_LINES_BLOCK.get()
+        );
+
+        tag(BlockTags.NEEDS_STONE_TOOL).add(
+                OreRegistries.LEAD_ORE.get(),
+                OreRegistries.DEEPSLATE_LEAD_ORE.get(),
+                OreRegistries.CINNABAR_ORE.get()
+        );
+
+        tag(BlockTags.NEEDS_IRON_TOOL).add(
+                OreRegistries.TUNGSTEN_ORE.get(),
+                OreRegistries.DEEPSLATE_TUNGSTEN_ORE.get(),
+                OreRegistries.TITANIUM_ORE.get()
+        );
+    }
+}

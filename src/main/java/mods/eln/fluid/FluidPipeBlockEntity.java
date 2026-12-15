@@ -1,5 +1,6 @@
 package mods.eln.fluid;
 
+import mods.eln.perf.TickPerformanceMonitor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -27,6 +28,8 @@ public class FluidPipeBlockEntity extends BlockEntity {
     private final FluidPipeCore core = new FluidPipeCore();
     private final IFluidHandler fluidHandler = new PipeFluidHandler();
     private LazyOptional<IFluidHandler> fluidCap = LazyOptional.of(() -> fluidHandler);
+    private String cachedFluidId;
+    private Fluid cachedFluid;
 
     public FluidPipeBlockEntity(BlockPos pos, BlockState state) {
         super(FluidRegistries.FLUID_PIPE_BLOCK_ENTITY.get(), pos, state);
@@ -40,6 +43,7 @@ public class FluidPipeBlockEntity extends BlockEntity {
         if (level.isClientSide()) {
             return;
         }
+        long startNs = System.nanoTime();
 
         // Pull from output-only neighbor ports (e.g. Heat Exchanger top output where fill() returns 0)
         if (pipe.core.getBuffer().getAmountMb() < FluidPipeCore.PIPE_CAPACITY_MB) {
@@ -88,10 +92,11 @@ public class FluidPipeBlockEntity extends BlockEntity {
         if (fluidId == null) {
             return;
         }
-        Fluid fluid = ForgeRegistries.FLUIDS.getValue(ResourceLocation.tryParse(fluidId));
+        Fluid fluid = pipe.resolveFluid(fluidId);
         if (fluid == null) {
             return;
         }
+        try {
 
         for (Direction dir : Direction.values()) {
             if (pipe.core.getBuffer().getAmountMb() <= 0) {
@@ -130,6 +135,20 @@ public class FluidPipeBlockEntity extends BlockEntity {
                 }
             });
         }
+        } finally {
+            TickPerformanceMonitor.recordNanos("FluidPipe", System.nanoTime() - startNs);
+        }
+    }
+
+    @Nullable
+    private Fluid resolveFluid(String fluidId) {
+        if (fluidId.equals(cachedFluidId) && cachedFluid != null) {
+            return cachedFluid;
+        }
+        Fluid resolved = ForgeRegistries.FLUIDS.getValue(ResourceLocation.tryParse(fluidId));
+        this.cachedFluidId = fluidId;
+        this.cachedFluid = resolved;
+        return resolved;
     }
 
     @Override
