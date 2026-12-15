@@ -3,6 +3,9 @@ package mods.eln.datagen;
 import mods.eln.ElnMod;
 import mods.eln.core.ModRegistries;
 import mods.eln.fluid.FluidRegistries;
+import mods.eln.integration.IntegrationRegistries;
+import mods.eln.logic.LogicGateType;
+import mods.eln.logic.LogicRegistries;
 import mods.eln.mechanical.MechanicalRegistries;
 import mods.eln.ore.OreRegistries;
 import mods.eln.railroad.RailroadRegistries;
@@ -61,7 +64,12 @@ public class ElnBlockTagsProvider extends BlockTagsProvider {
                 MechanicalRegistries.TACHOMETER_BLOCK.get(),
                 MechanicalRegistries.ROLLING_SHAFT_MACHINE_BLOCK.get(),
                 RailroadRegistries.UNDER_TRACK_POWER_BLOCK.get(),
-                RailroadRegistries.OVERHEAD_LINES_BLOCK.get()
+                RailroadRegistries.OVERHEAD_LINES_BLOCK.get(),
+                IntegrationRegistries.FE_CONVERTER_BLOCK.get(),
+                LogicRegistries.SIGNAL_TRIMMER_BLOCK.get()
         );
+        for (LogicGateType gateType : LogicGateType.values()) {
+            tag(ELN_MACHINES).add(LogicRegistries.GATE_BLOCKS.get(gateType).get());
+        }
     }
 }

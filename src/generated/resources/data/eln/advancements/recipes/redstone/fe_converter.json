@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "eln:fe_converter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_transformer": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "eln:voltage_transformer"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_transformer",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "eln:fe_converter"
+    ]
+  },
+  "sends_telemetry_event": false
+}

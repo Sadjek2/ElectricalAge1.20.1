@@ -8,6 +8,8 @@
 
 ### [2026-12-15]
 #### Added
+- **Рецепты и теги `DataGenerator` для `mods.eln.logic` и `fe_converter` (задача #8):**
+  - В [ElnRecipeProvider.java](src/main/java/mods/eln/datagen/ElnRecipeProvider.java) и [ElnBlockTagsProvider.java](src/main/java/mods/eln/datagen/ElnBlockTagsProvider.java) добавлены 10 логических элементов (`not_gate`..`oscillator`), `signal_trimmer` и `fe_converter`; сгенерировано 25 новых файлов в `src/generated/resources/` через `./gradlew runData`.
 - **Интеграция с JEI и Jade (`mods.eln.integration`, задача #15):**
   - В [build.gradle](build.gradle) подключены опциональные зависимости JEI (`15.20.0.112`, BlameJared Maven) и Jade (`nvQzSEkH:xJQHCmWJ`, Modrinth Maven) как `compileOnly` + `runtimeOnly`.
   - Реализован JEI-плагин ([ElnJeiPlugin.java](src/main/java/mods/eln/integration/ElnJeiPlugin.java), [ElnMachineRecipeCategory.java](src/main/java/mods/eln/integration/ElnMachineRecipeCategory.java)) для всех 4 категорий машин (`macerator`, `compressor`, `plate_machine`, `magnetizer`) с рецептами `MachineRecipes` и катализаторами (`50V`/`200V` + `RollingShaftMachine`).

@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-15T21:41:41.1433269	Recipes
+// 1.20.1	2026-12-15T23:58:40.8576843	Recipes
 6369b77c9c998f460dac5b0a3b10fc54a20d4472 data/eln/advancements/recipes/decorations/carbon_lamp_50v.json
 8fe0661d2a6a808f15a8fd6c2f711cdc108449fe data/eln/advancements/recipes/decorations/classic_lamp_socket.json
 e0dbfe361222c1020553acdd5b2df0b61ef0719e data/eln/advancements/recipes/decorations/farming_lamp_50v.json
@@ -32,12 +32,15 @@ d9e39d2e0978828c4d5d415b458342db6f78c2da data/eln/advancements/recipes/misc/simp
 b7c2f27ffae8e364676076099163e043595168d3 data/eln/advancements/recipes/misc/thermal_dissipator_passive.json
 bca329d42b999928cfb87f864a614168c943bc97 data/eln/advancements/recipes/misc/thermal_heat_exchanger.json
 e2da2e9831d376bded871de4cf84284c39cdb636 data/eln/advancements/recipes/misc/vertical_hub.json
+e22ac6735e421fd0a470d8f54b12b56f1763a72d data/eln/advancements/recipes/redstone/and_gate.json
 e6930d21e6d83145b7a8d403340b662ca10c86a2 data/eln/advancements/recipes/redstone/copper_cable.json
 ad16507af5365611eb848f0db7a7030683f77dc4 data/eln/advancements/recipes/redstone/daylight_sensor.json
 9dc599f899fd19b14a7b16a9cc1c1b89e3587df2 data/eln/advancements/recipes/redstone/direct_utility_pole.json
+cd734e0acc00cfe3905b60936268745c510cea1d data/eln/advancements/recipes/redstone/d_flip_flop.json
 1870b019c1209b2a3bb259fdfccda3a9db02c74a data/eln/advancements/recipes/redstone/electrical_fuse_holder.json
 084a3d9cab6276feba01cee2c7bcd2b30c07917d data/eln/advancements/recipes/redstone/electrical_motor.json
 27c9cbf0dcecfcd37fe47c7d3b9f9678a1be029d data/eln/advancements/recipes/redstone/electrical_sensor.json
+ad48302e1b7bf2bc5a74740ca831222f284bcbf3 data/eln/advancements/recipes/redstone/fe_converter.json
 5cb034527be3d9be617376e1b3489a546e075ed7 data/eln/advancements/recipes/redstone/heat_turbine_200v.json
 9f8f6eae356f5d8cf21cea12c90e16021a8cced9 data/eln/advancements/recipes/redstone/heat_turbine_50v.json
 18727a6268706979349e6edcd9d3ce4ae0a9d370 data/eln/advancements/recipes/redstone/hv_cable_200v.json
@@ -46,6 +49,13 @@ ad16507af5365611eb848f0db7a7030683f77dc4 data/eln/advancements/recipes/redstone/
 f690cfe1824d6c6ebfdc5224a9b716be02b6fafe data/eln/advancements/recipes/redstone/lamp_supply.json
 9fc780ae4ae51d0ffa6b7a260bee7dbe07e2866a data/eln/advancements/recipes/redstone/light_sensor.json
 5b14b81a5824f38369d5fd09cf46690ca78de87f data/eln/advancements/recipes/redstone/mechanical_generator.json
+2f13e8f717b31df917fd0f39377fadbd5b127f9a data/eln/advancements/recipes/redstone/nand_gate.json
+1a2551c024dcdf2b9275b492c97fb5d1379f8361 data/eln/advancements/recipes/redstone/nor_gate.json
+617ac9305ede377b8834e6c9b8eddfd1c3c30ed6 data/eln/advancements/recipes/redstone/not_gate.json
+8b04268216e47076ab4353e40aeebebe516f9269 data/eln/advancements/recipes/redstone/or_gate.json
+05bb3dfdd2cf9e6fda3512805b08e31c654f0103 data/eln/advancements/recipes/redstone/oscillator.json
+54cc12e2dccdc5aa98474a25c3f577baac808b66 data/eln/advancements/recipes/redstone/schmitt_trigger.json
+66ecc6fd142547dd8a244b3c048e9246bebc4ada data/eln/advancements/recipes/redstone/signal_trimmer.json
 3b1f0bc9ac19942983c91011a49721f6b5d00885 data/eln/advancements/recipes/redstone/storage_battery_lv.json
 67f6d4b0e69210cc958ddfed3244cb5e640fcfa6 data/eln/advancements/recipes/redstone/storage_battery_mv.json
 0d8b967fbdcc9785a1613aaa166c9b89a5a7dac3 data/eln/advancements/recipes/redstone/switch_block.json
@@ -59,9 +69,12 @@ a866b9fc38734a6c2e7f2c4a7d4c955c42a2abdc data/eln/advancements/recipes/redstone/
 725b63801868f032c76bed493493bfe473d287b4 data/eln/advancements/recipes/redstone/voltage_transformer.json
 470932c671dcb61868976675560541035f4f3ba9 data/eln/advancements/recipes/redstone/water_turbine.json
 6f79b0174036b354d750313e550f47ef6233b208 data/eln/advancements/recipes/redstone/wind_turbine.json
+73b4f47eed645d49624aaa299ada89785ce7766c data/eln/advancements/recipes/redstone/xnor_gate.json
+5f3ee35f2301f8cc5408381d19ba197207b3cfd1 data/eln/advancements/recipes/redstone/xor_gate.json
 fd8c81f912e0b7bb9d40b204186be077b570199e data/eln/advancements/recipes/transportation/electric_minecart.json
 9e0d189dfa4439484309551a56167aa35ff8ad42 data/eln/advancements/recipes/transportation/overhead_lines.json
 34d26acca346df4f4a0a5ac54a0f55eb87570353 data/eln/advancements/recipes/transportation/under_track_power.json
+73fb17fb2aab875429c3a91b14077c191130de2b data/eln/recipes/and_gate.json
 29a1ed4165f1bb4b287321ce282aba737f84848f data/eln/recipes/carbon_lamp_50v.json
 62be0d144bee980398c58fa628e2d49c42f8d123 data/eln/recipes/classic_lamp_socket.json
 40125c366f2a083cd9420c90a6fdce3ae0568385 data/eln/recipes/clutch.json
@@ -70,6 +83,7 @@ f5551fc72baf2e6432ef79398321dd3509bd9c93 data/eln/recipes/combustion_chamber.jso
 c7bf6f3cdb8bc0860fb954ffdee8ab19094d4a53 data/eln/recipes/crankable_shaft.json
 6e28d915e5013c6f16dd8696c444b184bec8e17f data/eln/recipes/daylight_sensor.json
 5f981911a338680e8880cb6fea86e853f7a72d27 data/eln/recipes/direct_utility_pole.json
+9d6ed8a444db40337150401722c69ad643a8f4dd data/eln/recipes/d_flip_flop.json
 e19be9e3b5ea69b4bf05c7b642678f9ba8156853 data/eln/recipes/electrical_fuse_10a_50v.json
 567b4cc43714e301cc5cee3078090d836dc42923 data/eln/recipes/electrical_fuse_20a_50v.json
 14498d4cd982cf7c9e2d39bafb131a85519d8566 data/eln/recipes/electrical_fuse_25a_200v.json
@@ -79,6 +93,7 @@ e8abc782e3a9beb84eff400a777659df4ee29826 data/eln/recipes/electrical_fuse_holder
 4f32912bd7eabeeb2a6df90702e772acdece9d2d data/eln/recipes/electrical_sensor.json
 c567c1ff71dc7c951c7e0086cef575bee73ed5a7 data/eln/recipes/electric_minecart.json
 6cb3d2f1b22c6bed76b921e7c2cdcb3559daee95 data/eln/recipes/farming_lamp_50v.json
+5aff42fed5bef5daa36ca7eebd34aa64526f1f25 data/eln/recipes/fe_converter.json
 dafa43f3b2454821776a6ab0c69616c65fa2c230 data/eln/recipes/flat_lamp_socket.json
 e2daea1d95536af57cfb3c79ace53965ed637b6a data/eln/recipes/fluid_pipe.json
 5e0ea5d5103de258c91e7b75ece3a6dfc2785331 data/eln/recipes/fluid_tank.json
@@ -99,10 +114,17 @@ dc2eefb3f1caca16e792432f141ad32240b32a33 data/eln/recipes/lamp_supply.json
 4a00eba0e086a02c474e2d4217e6289575ac7446 data/eln/recipes/led_lamp_50v.json
 9dc677f871dedac8eb4adcf8265e4cb99a0428f5 data/eln/recipes/light_sensor.json
 917395a19c5ffd152d0f26fb53b96b02f8795f89 data/eln/recipes/mechanical_generator.json
+63556247966108c84a154ef68e5dfe715ceb665e data/eln/recipes/nand_gate.json
+59724624660223887d143d3f07192079a67b94a0 data/eln/recipes/nor_gate.json
+22cf79bc4ec749ded2884a8005af2212024a48ed data/eln/recipes/not_gate.json
+2364cb71f39c2ecc356ee6f79410fe65677e67e0 data/eln/recipes/or_gate.json
+799af9d31dd4d18a59a25902d05613467c0ed11b data/eln/recipes/oscillator.json
 69d95c5a1d9102f32562e32bd297c5cabecca374 data/eln/recipes/overhead_lines.json
 bbd5fb4f7c54e9f858e3f51cc0113c1ed2b1458d data/eln/recipes/robust_lamp_socket.json
 4891f1a9c181c55f97dc28363887e1931897b5a0 data/eln/recipes/rolling_shaft_machine.json
+15cc62f4fa9a8d373fee873172acacfd7c396e71 data/eln/recipes/schmitt_trigger.json
 087324a161136e4e02b9abf527995cb8d3e90746 data/eln/recipes/sconce_lamp_socket.json
+b4f4fea90ba2ef9365983c5b44f73900d948a9d8 data/eln/recipes/signal_trimmer.json
 da085e9796d175f7b73f8b2321c844b9597240e9 data/eln/recipes/simple_lamp_socket.json
 1a3106375b861988ed757481232f62af8df5ed0e data/eln/recipes/simple_shaft.json
 5b261b27e2a7216b9698d6b3cbaf52d36256e041 data/eln/recipes/storage_battery_lv.json
@@ -125,3 +147,5 @@ a49ae42707047d06cf0a179017fd364a96956a1d data/eln/recipes/utility_pole_transform
 9c7915e2417f5effd64fa54f9036eac12acc038c data/eln/recipes/voltage_transformer.json
 ece65824cb7ccc27c5725541fcab7953c701fd2f data/eln/recipes/water_turbine.json
 f7ec638a725fee13b5275f18f8eecd7c9ba2155b data/eln/recipes/wind_turbine.json
+200b71fe1cc1aaacfdbeffef1497827c8a559842 data/eln/recipes/xnor_gate.json
+5ed4aeb3b6cfe44855b40d5b7c60241e46f6618b data/eln/recipes/xor_gate.json
