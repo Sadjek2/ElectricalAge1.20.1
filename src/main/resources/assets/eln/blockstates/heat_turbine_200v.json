@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "eln:block/heat_turbine_200v", "y": 180 },
+    "facing=east":  { "model": "eln:block/heat_turbine_200v", "y": 270 },
+    "facing=south": { "model": "eln:block/heat_turbine_200v" },
+    "facing=west":  { "model": "eln:block/heat_turbine_200v", "y": 90 }
+  }
+}

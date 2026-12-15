@@ -83,6 +83,75 @@ public final class ThermalRegistries {
             () -> new CombustionChamberItem(new Item.Properties())
     );
 
+    public static final RegistryObject<Block> HEAT_TURBINE_50V_BLOCK = BLOCKS.register(
+            HeatTurbineTier.LV_50V.registryName(),
+            () -> new HeatTurbineBlock(HeatTurbineTier.LV_50V, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> HEAT_TURBINE_50V_ITEM = ITEMS.register(
+            HeatTurbineTier.LV_50V.registryName(),
+            () -> new BlockItem(HEAT_TURBINE_50V_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<HeatTurbineBlockEntity>> HEAT_TURBINE_50V_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register(
+                    HeatTurbineTier.LV_50V.registryName(),
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new HeatTurbineBlockEntity(HeatTurbineTier.LV_50V, pos, state),
+                            HEAT_TURBINE_50V_BLOCK.get()
+                    ).build(null)
+            );
+
+    public static final RegistryObject<Block> HEAT_TURBINE_200V_BLOCK = BLOCKS.register(
+            HeatTurbineTier.MV_200V.registryName(),
+            () -> new HeatTurbineBlock(HeatTurbineTier.MV_200V, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> HEAT_TURBINE_200V_ITEM = ITEMS.register(
+            HeatTurbineTier.MV_200V.registryName(),
+            () -> new BlockItem(HEAT_TURBINE_200V_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<HeatTurbineBlockEntity>> HEAT_TURBINE_200V_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register(
+                    HeatTurbineTier.MV_200V.registryName(),
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new HeatTurbineBlockEntity(HeatTurbineTier.MV_200V, pos, state),
+                            HEAT_TURBINE_200V_BLOCK.get()
+                    ).build(null)
+            );
+
+    public static final RegistryObject<Block> THERMAL_HEAT_EXCHANGER_BLOCK = BLOCKS.register(
+            "thermal_heat_exchanger",
+            () -> new ThermalHeatExchangerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
+    );
+
+    public static final RegistryObject<Item> THERMAL_HEAT_EXCHANGER_ITEM = ITEMS.register(
+            "thermal_heat_exchanger",
+            () -> new BlockItem(THERMAL_HEAT_EXCHANGER_BLOCK.get(), new Item.Properties())
+    );
+
+    public static final RegistryObject<BlockEntityType<ThermalHeatExchangerBlockEntity>> THERMAL_HEAT_EXCHANGER_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register(
+                    "thermal_heat_exchanger",
+                    () -> BlockEntityType.Builder.of(
+                            ThermalHeatExchangerBlockEntity::new,
+                            THERMAL_HEAT_EXCHANGER_BLOCK.get()
+                    ).build(null)
+            );
+
     private ThermalRegistries() {
     }
 

@@ -287,5 +287,8 @@
   "gui.eln.heat_furnace.fuel_on": "Топливо: ВКЛ",
   "gui.eln.heat_furnace.fuel_off": "Топливо: ВЫКЛ",
   "gui.eln.heat_furnace.ctrl_local": "Упр.: Локал.",
-  "gui.eln.heat_furnace.ctrl_ext": "Упр.: Внеш. 0-5В"
+  "gui.eln.heat_furnace.ctrl_ext": "Упр.: Внеш. 0-5В",
+  "block.eln.heat_turbine_50v": "Тепловая турбина (50В)",
+  "block.eln.heat_turbine_200v": "Тепловая турбина (200В)",
+  "block.eln.thermal_heat_exchanger": "Теплообменник"
 }
