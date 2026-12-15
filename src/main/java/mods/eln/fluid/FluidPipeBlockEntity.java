@@ -101,6 +101,9 @@ public class FluidPipeBlockEntity extends BlockEntity {
             if (neighborBe == null) {
                 continue;
             }
+            if (neighborBe instanceof FluidTankBlockEntity tankBe && tankBe.isAutoOutput()) {
+                continue;
+            }
             boolean isPipe = neighborBe instanceof FluidPipeBlockEntity;
             neighborBe.getCapability(ForgeCapabilities.FLUID_HANDLER, dir.getOpposite()).ifPresent(target -> {
                 if (target.getTanks() <= 0) {
