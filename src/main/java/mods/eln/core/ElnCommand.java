@@ -46,6 +46,19 @@ public final class ElnCommand {
                                             false
                                     );
                                     return 1;
-                                }))));
+                                })))
+                .then(Commands.literal("showcase")
+                        .requires(src -> src.hasPermission(2))
+                        .executes(ctx -> {
+                            var level = ctx.getSource().getLevel();
+                            var origin = net.minecraft.core.BlockPos.containing(ctx.getSource().getPosition()).offset(2, 0, -14);
+                            var caller = ctx.getSource().getPlayer();
+                            ElnShowcaseBuilder.buildShowcase(level, origin, caller);
+                            ctx.getSource().sendSuccess(
+                                    () -> Component.literal("Выставочный стенд ElectricalAge построен (7 зон) рядом с вами!"),
+                                    true
+                            );
+                            return 1;
+                        })));
     }
 }
