@@ -40,6 +40,7 @@ public class ThermalHeatExchangerBlockEntity extends BlockEntity implements IEln
     private final ThermalHeatExchangerCore core;
     private double lastSavedTempRel = 0.0;
     private int lastSavedInputMb = 0;
+    private int lastSavedOutputMb = 0;
 
     private final IFluidHandler inputFluidHandler = new SidedFluidHandler(true);
     private final IFluidHandler outputFluidHandler = new SidedFluidHandler(false);
@@ -139,9 +140,11 @@ public class ThermalHeatExchangerBlockEntity extends BlockEntity implements IEln
     public void postSimulatorStep(double dtSeconds) {
         double tempRel = core.getTemperatureRelC();
         int inMb = core.getInputMb();
-        if (Math.abs(tempRel - lastSavedTempRel) >= 0.25 || inMb != lastSavedInputMb) {
+        int outMb = core.getOutputMb();
+        if (Math.abs(tempRel - lastSavedTempRel) >= 0.25 || inMb != lastSavedInputMb || outMb != lastSavedOutputMb) {
             lastSavedTempRel = tempRel;
             lastSavedInputMb = inMb;
+            lastSavedOutputMb = outMb;
             setChanged();
         }
     }
@@ -203,7 +206,10 @@ public class ThermalHeatExchangerBlockEntity extends BlockEntity implements IEln
             if (side == Direction.UP) {
                 return outputFluidCap.cast();
             }
-            return inputFluidCap.cast();
+            if (side == Direction.DOWN || side == null) {
+                return inputFluidCap.cast();
+            }
+            return LazyOptional.empty();
         }
         return super.getCapability(cap, side);
     }

@@ -97,8 +97,8 @@ public class ThermalHeatExchangerBlock extends BaseEntityBlock implements IElnCo
                 String fluidId = held.is(Items.WATER_BUCKET)
                         ? ThermalHeatExchangerCore.FLUID_WATER
                         : ThermalHeatExchangerCore.FLUID_LAVA;
-                int accepted = core.fillInput(fluidId, 1000, false);
-                if (accepted >= 1000) {
+                if (core.fillInput(fluidId, 1000, true) >= 1000) {
+                    core.fillInput(fluidId, 1000, false);
                     if (!player.getAbilities().instabuild) {
                         player.setItemInHand(hand, new ItemStack(Items.BUCKET));
                     }

@@ -89,8 +89,10 @@ public class HeatTurbineBlock extends BaseEntityBlock implements IElnConnectable
             InteractionHand hand,
             BlockHitResult hit
     ) {
-        if (!level.isClientSide() && hand == InteractionHand.MAIN_HAND
-                && level.getBlockEntity(pos) instanceof HeatTurbineBlockEntity be) {
+        if (hand != InteractionHand.MAIN_HAND) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof HeatTurbineBlockEntity be) {
             HeatTurbineCore core = be.getCore();
             player.displayClientMessage(Component.literal(String.format(
                     Locale.ROOT,

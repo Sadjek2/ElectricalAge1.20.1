@@ -149,7 +149,7 @@ public class HeatTurbineCore {
         double targetU = tier.lookupTargetVoltage(deltaT);
 
         SubSystem subSystem = positiveLoad.getSubSystem();
-        if (subSystem == null || targetU <= 0.0) {
+        if (subSystem == null) {
             voltageSource.setVoltage(0.0);
             return;
         }
@@ -158,6 +158,8 @@ public class HeatTurbineCore {
         double ut;
         if (targetU < th.voltage) {
             ut = th.voltage;
+        } else if (targetU <= 0.0) {
+            ut = 0.0;
         } else if (th.isHighImpedance() || th.resistance <= 1e-12) {
             ut = targetU;
         } else {

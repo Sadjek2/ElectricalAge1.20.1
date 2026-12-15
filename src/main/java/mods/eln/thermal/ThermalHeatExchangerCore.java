@@ -235,7 +235,7 @@ public class ThermalHeatExchangerCore {
             double availableThermalEnergyJ = Math.max(0.0, (tempRel - floorTemp) * thermalLoad.heatCapacity);
             double absEnergyPerMb = Math.abs(pair.joulesPerMb());
             if (absEnergyPerMb > 1e-9) {
-                int maxSafeMb = (int) Math.ceil(availableThermalEnergyJ / absEnergyPerMb);
+                int maxSafeMb = (int) Math.floor(availableThermalEnergyJ / absEnergyPerMb);
                 movableInput = Math.min(movableInput, Math.max(0, maxSafeMb));
                 if (movableInput <= 0) {
                     return;
