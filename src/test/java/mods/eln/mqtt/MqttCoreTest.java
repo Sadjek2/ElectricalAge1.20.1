@@ -100,7 +100,9 @@ class MqttCoreTest {
 
         ctrl.handlePortCommand(0, "3.75");
         assertEquals(3.75, ctrl.getOutputTarget(0), EPS);
-        sim.step();
+        for (int i = 0; i < 3; i++) {
+            sim.step();
+        }
         ctrl.step();
         assertEquals(3.75, ctrl.getMeasuredVoltage(1), 0.1);
         assertTrue(ctrl.buildTelemetryJson().contains("\"controller\":\"ctrl_1\""));

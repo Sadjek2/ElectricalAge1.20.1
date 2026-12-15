@@ -42,9 +42,12 @@ public class MqttSignalControllerCore {
             loads[i].setSerialResistance(SERIES_RESISTANCE);
             pulldowns[i] = new Resistor(loads[i], null);
             pulldowns[i].setResistance(INPUT_PULLDOWN_OHM);
-            sources[i] = new VoltageSource("mqtt_sig_" + i, loads[i], null);
+            sources[i] = new VoltageSource("mqtt_sig_" + i);
             sources[i].setVoltage(0.0);
             modes[i] = (i == 0) ? PortMode.OUTPUT : PortMode.INPUT;
+            if (modes[i] == PortMode.OUTPUT) {
+                sources[i].connectTo(loads[i], null);
+            }
         }
     }
 
@@ -57,10 +60,9 @@ public class MqttSignalControllerCore {
         }
         for (int i = 0; i < PORT_COUNT; i++) {
             simulator.addElectricalLoad(loads[i]);
+            simulator.addElectricalComponent(pulldowns[i]);
             if (modes[i] == PortMode.OUTPUT) {
                 simulator.addElectricalComponent(sources[i]);
-            } else {
-                simulator.addElectricalComponent(pulldowns[i]);
             }
         }
         this.attachedSimulator = simulator;
@@ -95,12 +97,14 @@ public class MqttSignalControllerCore {
         }
         if (attachedSimulator != null) {
             attachedSimulator.removeElectricalComponent(sources[index]);
-            attachedSimulator.removeElectricalComponent(pulldowns[index]);
-            if (mode == PortMode.OUTPUT) {
+        }
+        if (mode == PortMode.OUTPUT) {
+            sources[index].connectTo(loads[index], null);
+            if (attachedSimulator != null) {
                 attachedSimulator.addElectricalComponent(sources[index]);
-            } else {
-                attachedSimulator.addElectricalComponent(pulldowns[index]);
             }
+        } else {
+            sources[index].breakConnection();
         }
         modes[index] = mode;
     }
