@@ -68,7 +68,15 @@ public class FluidTankBlockEntity extends BlockEntity {
                 continue;
             }
             neighborBe.getCapability(ForgeCapabilities.FLUID_HANDLER, dir.getOpposite()).ifPresent(target -> {
-                FluidStack toPush = tankBe.tank.drain(FluidPipeCore.MAX_TRANSFER_MB_PER_TICK, IFluidHandler.FluidAction.SIMULATE);
+                int maxPush = FluidPipeCore.MAX_TRANSFER_MB_PER_TICK;
+                if (neighborBe instanceof FluidPipeBlockEntity pipeBe) {
+                    int pipeCapMargin = FluidPipeCore.AUTO_OUTPUT_PIPE_CAP_MB - pipeBe.getCore().getBuffer().getAmountMb();
+                    if (pipeCapMargin <= 0) {
+                        return;
+                    }
+                    maxPush = Math.min(maxPush, pipeCapMargin);
+                }
+                FluidStack toPush = tankBe.tank.drain(maxPush, IFluidHandler.FluidAction.SIMULATE);
                 if (toPush.isEmpty()) {
                     return;
                 }

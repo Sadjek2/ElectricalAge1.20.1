@@ -7,6 +7,9 @@ package mods.eln.fluid;
 public class FluidPipeCore {
     public static final int PIPE_CAPACITY_MB = 1000;
     public static final int MAX_TRANSFER_MB_PER_TICK = 100;
+    public static final int AUTO_OUTPUT_PIPE_CAP_MB = 400;
+    public static final int PIPE_PUSH_TO_AUTO_TANK_MIN_MB = 600;
+    public static final int PIPE_PUSH_TO_AUTO_TANK_FLOOR_MB = 500;
 
     private final PreciseFluidTank buffer = new PreciseFluidTank(PIPE_CAPACITY_MB);
 
