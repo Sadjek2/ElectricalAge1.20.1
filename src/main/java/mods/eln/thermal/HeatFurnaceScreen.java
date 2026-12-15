@@ -1,8 +1,9 @@
 package mods.eln.thermal;
 
 import mods.eln.ElnMod;
+import mods.eln.client.screen.ElnInstrumentWidgets;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -19,52 +20,54 @@ public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> 
     private static final int GUI_WIDTH = 176;
     private static final int GUI_HEIGHT = 190;
 
-    private Button takeFuelButton;
-    private Button externalCtrlButton;
-    private Button minusButton;
-    private Button plusButton;
+    private AbstractButton takeFuelButton;
+    private AbstractButton externalCtrlButton;
+    private AbstractButton minusButton;
+    private AbstractButton plusButton;
 
     public HeatFurnaceScreen(HeatFurnaceMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = GUI_WIDTH;
         this.imageHeight = GUI_HEIGHT;
-        this.titleLabelX = 8;
+        this.titleLabelX = 11;
         this.titleLabelY = 6;
-        this.inventoryLabelX = 8;
-        this.inventoryLabelY = 96;
+        this.inventoryLabelX = 10;
+        this.inventoryLabelY = 99;
     }
 
     @Override
     protected void init() {
         super.init();
 
-        takeFuelButton = addRenderableWidget(Button.builder(
-                        Component.empty(),
-                        btn -> HeatFurnaceNetwork.getChannel().sendToServer(
-                                new UpdateHeatFurnacePacket(menu.getBlockPos(), UpdateHeatFurnacePacket.Action.TOGGLE_TAKE_FUEL, 0.0)
-                        ))
-                .bounds(leftPos + 8, topPos + 72, 76, 18)
-                .build());
+        takeFuelButton = addRenderableWidget(new ElnInstrumentWidgets.ToggleSwitchButton(
+                leftPos + 6, topPos + 71, 80, 17,
+                Component.empty(),
+                menu::isTakeFuel,
+                () -> HeatFurnaceNetwork.getChannel().sendToServer(
+                        new UpdateHeatFurnacePacket(menu.getBlockPos(), UpdateHeatFurnacePacket.Action.TOGGLE_TAKE_FUEL, 0.0)
+                )
+        ));
 
-        externalCtrlButton = addRenderableWidget(Button.builder(
-                        Component.empty(),
-                        btn -> HeatFurnaceNetwork.getChannel().sendToServer(
-                                new UpdateHeatFurnacePacket(menu.getBlockPos(), UpdateHeatFurnacePacket.Action.TOGGLE_CONTROL_EXTERNAL, 0.0)
-                        ))
-                .bounds(leftPos + 92, topPos + 72, 76, 18)
-                .build());
+        externalCtrlButton = addRenderableWidget(new ElnInstrumentWidgets.ToggleSwitchButton(
+                leftPos + 90, topPos + 71, 80, 17,
+                Component.empty(),
+                menu::isControlExternal,
+                () -> HeatFurnaceNetwork.getChannel().sendToServer(
+                        new UpdateHeatFurnacePacket(menu.getBlockPos(), UpdateHeatFurnacePacket.Action.TOGGLE_CONTROL_EXTERNAL, 0.0)
+                )
+        ));
 
-        minusButton = addRenderableWidget(Button.builder(
-                        Component.literal("-"),
-                        btn -> adjustControl(-1))
-                .bounds(leftPos + 124, topPos + 48, 20, 18)
-                .build());
+        minusButton = addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                leftPos + 91, topPos + 49, 16, 17,
+                Component.literal("-"),
+                () -> adjustControl(-1)
+        ));
 
-        plusButton = addRenderableWidget(Button.builder(
-                        Component.literal("+"),
-                        btn -> adjustControl(+1))
-                .bounds(leftPos + 148, topPos + 48, 20, 18)
-                .build());
+        plusButton = addRenderableWidget(new ElnInstrumentWidgets.BrassStepButton(
+                leftPos + 109, topPos + 49, 16, 17,
+                Component.literal("+"),
+                () -> adjustControl(+1)
+        ));
 
         refreshButtonStates();
     }
@@ -122,31 +125,29 @@ public class HeatFurnaceScreen extends AbstractContainerScreen<HeatFurnaceMenu> 
             int offset = 14 - flameH;
             graphics.blit(TEXTURE, leftPos + 9, topPos + 23 + offset, 176, offset, 14, flameH);
         }
+
+        // Concept 1: Live semicircular analog thermometer dial (20..800 °C)
+        double tempFrac = (menu.getTemperatureAbsC() - 20.0) / 780.0;
+        ElnInstrumentWidgets.drawAnalogDial(graphics, leftPos + 148, topPos + 65, 16, tempFrac, 0.72);
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, this.title, this.titleLabelX, this.titleLabelY, 0x3B342E, false);
-        graphics.drawString(font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x403A34, false);
+        graphics.drawString(font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFFF3E4CE, true);
 
-        String telemetry = String.format(
-                Locale.ROOT,
-                "T:%.0fC %d/%dW",
-                menu.getTemperatureAbsC(),
-                menu.getPowerW(),
-                menu.getNominalPowerW()
-        );
-        graphics.drawString(font, telemetry, 10, 51, 0x9C3D12, false);
+        String powerLine = String.format(Locale.ROOT, "%d/%d W", menu.getPowerW(), menu.getNominalPowerW());
+        graphics.drawString(font, powerLine, 10, 50, 0x9C3D12, false);
 
         String modeLine;
         if (menu.isControlExternal()) {
-            modeLine = String.format(Locale.ROOT, "Ext 0-5V (%d%%)", menu.getGainPct());
+            modeLine = String.format(Locale.ROOT, "Ext (%d%%)", menu.getGainPct());
         } else if (menu.hasRegulator()) {
-            modeLine = String.format(Locale.ROOT, "Set:%dC (%d%%)", menu.getTargetTempAbsC(), menu.getGainPct());
+            modeLine = String.format(Locale.ROOT, "Set:%dC", menu.getTargetTempAbsC());
         } else {
-            modeLine = String.format(Locale.ROOT, "Manual (%d%%)", menu.getGainPct());
+            modeLine = String.format(Locale.ROOT, "Man:%d%%", menu.getGainPct());
         }
-        graphics.drawString(font, modeLine, 10, 60, 0x3E3731, false);
+        graphics.drawString(font, modeLine, 10, 59, 0x3E3731, false);
     }
 
     @Override
