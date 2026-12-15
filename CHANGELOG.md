@@ -8,6 +8,8 @@
 
 ### [2026-12-15]
 #### Added
+- **Рецепты и теги `DataGenerator` для `mods.eln.logic` и `fe_converter` (задача #8):**
+  - В [ElnRecipeProvider.java](src/main/java/mods/eln/datagen/ElnRecipeProvider.java) и [ElnBlockTagsProvider.java](src/main/java/mods/eln/datagen/ElnBlockTagsProvider.java) добавлены 10 логических элементов (`not_gate`..`oscillator`), `signal_trimmer` и `fe_converter`; сгенерировано 25 новых файлов в `src/generated/resources/` через `./gradlew runData`.
 - **Forge GameTests для `WorldCircuitManager` (`mods.eln.gametest`, задача #19):**
   - Добавлен класс [WorldCircuitGameTests.java](src/main/java/mods/eln/gametest/WorldCircuitGameTests.java) (`@GameTestHolder`, `RegisterGameTestsEvent`), шаблон структуры `data/eln/structures/empty_5x5.nbt` и конфигурация запуска `gameTestServer` в [build.gradle](build.gradle) (`./gradlew runGameTestServer`).
   - Покрыты 4 интеграционных сценария в реальном `ServerLevel`: установка и удаление узлов (`placeAndRemoveNodesInServerLevel`), поворот `FACING` с пересборкой связей (`rotateFacingRebuildsConnections`), выгрузка/повторная загрузка чанка (`chunkUnloadAndReloadPreservesCircuit`) и срабатывание `DestructionQueue` при перенапряжении (`overvoltageTriggersDestructionQueue`).
