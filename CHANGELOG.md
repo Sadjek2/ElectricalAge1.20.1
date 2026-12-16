@@ -7,6 +7,10 @@
 ## [Unreleased]
 
 ### [2026-12-16]
+#### Fixed
+- **3D OBJ-модели `passives`/`mqtt` и верхние иконки логических блоков (`assets/eln/models/block`, `textures/block`):**
+  - Заменены кубические заглушки на портированные из `reference/eln-1.7.10` 3D OBJ-модели для 17 устройств: `hv_switch_200v` (`MediumVoltageSwitch`), `hv_switch_800v` (`HighVoltageSwitch`), `rheostat` (`LargeRheostat`), `power_resistor`, `power_inductor`, `signal_inductor`, `thermistor` (`PowerElectricPrimitives`), `electrical_relay_mv`/`current_relay` (`RelaySmall`), `electrical_relay_hv` (`RelayBig`), `electrical_relay_vhv` (`relay800`), `cable_hub` (`hub`), `power_socket` (`PowerSocket`), `creative_voltage_source`, `creative_current_source`, `mqtt_energy_meter` и `mqtt_signal_controller`.
+  - Удалены 17 неиспользуемых `*_top.png` заглушек, а на 11 оставшихся текстур логических чипов (`*_top.png`) добавлена непрозрачная светло-серая подложка, устраняющая «чёрные квадраты» и Z-fighting.
 #### Added
 - **Технические руководства и шпаргалки к защите проекта ([PRESENTATION_FMMAWR.md](docs/PRESENTATION_FMMAWR.md), [PRESENTATION_HECK43.md](docs/PRESENTATION_HECK43.md)):**
   - Задокументированы выбор чистой Java 17 (отказ от Kotlin/J2K), генерация рецептов/тегов/лута через Forge `DataGenerator` и `MachineRecipes` + JEI, полная карта миграции API/рендера с 1.7.10 на 1.20.1, архитектура всех 43 пакетов, формулы физики и сценарий демонстрации.
