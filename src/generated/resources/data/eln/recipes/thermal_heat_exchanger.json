@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "eln:fluid_pipe"
+    },
+    "T": {
+      "item": "eln:thermal_cable"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "PTP",
+    "IPI"
+  ],
+  "result": {
+    "item": "eln:thermal_heat_exchanger"
+  },
+  "show_notification": true
+}

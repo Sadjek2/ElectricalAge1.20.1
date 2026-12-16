@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "minecraft:copper_block"
+    },
+    "H": {
+      "item": "eln:hv_cable_200v"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "T": {
+      "item": "eln:voltage_transformer"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "RTR",
+    "IHI"
+  ],
+  "result": {
+    "item": "eln:fe_converter"
+  },
+  "show_notification": true
+}

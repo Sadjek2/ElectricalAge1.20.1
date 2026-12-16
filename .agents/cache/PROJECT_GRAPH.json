@@ -1,9 +1,9 @@
 {
-  "root": "C:\\Users\\Heck43\\.gemini\\antigravity\\scratch\\project\\electrical-age-1.20.1",
+  "root": "C:\\Users\\heck43\\projects\\ElectricalAge1.20.1-wt8",
   "stats": {
-    "files": 21,
-    "edges": 16,
-    "entry_points": 6
+    "files": 15,
+    "edges": 19,
+    "entry_points": 7
   },
   "entry_points": [
     ".agents/skills/codebase-graph/SKILL.md",
@@ -11,7 +11,8 @@
     ".agents/skills/git-feature-changelog/SKILL.md",
     ".agents/skills/git-feature-changelog/scripts/check_release_ready.py",
     ".agents/skills/project-onboarding/SKILL.md",
-    "AGENTS.md"
+    "AGENTS.md",
+    "scripts/port_obj_model.py"
   ],
   "nodes": {
     "AGENTS.md": {
@@ -33,10 +34,16 @@
       "role": "doc",
       "symbols": [],
       "depends_on": [
+        ".agents/skills/git-feature-changelog/SKILL.md",
+        ".agents/skills/project-onboarding/SKILL.md",
         "AGENTS.md",
         "PROJECT_IDEA.md",
         "README.md",
-        "docs/ARCHITECTURE.md"
+        "docs/ARCHITECTURE.md",
+        "docs/CODE_ANALYSIS.md",
+        "docs/PHYSICS_RULES.md",
+        "docs/SIMULATION_API.md",
+        "scripts/port_obj_model.py"
       ],
       "external_deps": [],
       "is_entry": false,
@@ -127,7 +134,9 @@
       ],
       "external_deps": [],
       "is_entry": true,
-      "used_by": []
+      "used_by": [
+        "CHANGELOG.md"
+      ]
     },
     ".agents/skills/git-feature-changelog/scripts/check_release_ready.py": {
       "role": "entry-point",
@@ -155,7 +164,9 @@
       ],
       "external_deps": [],
       "is_entry": true,
-      "used_by": []
+      "used_by": [
+        "CHANGELOG.md"
+      ]
     },
     "docs/ARCHITECTURE.md": {
       "role": "doc",
@@ -169,101 +180,67 @@
         "README.md"
       ]
     },
-    "reference/eln-1.7.10/CONTRIBUTING.md": {
+    "docs/CODE_ANALYSIS.md": {
       "role": "doc",
       "symbols": [],
       "depends_on": [],
       "external_deps": [],
       "is_entry": false,
       "used_by": [
-        "reference/eln-1.7.10/README.md"
+        "CHANGELOG.md"
       ]
     },
-    "reference/eln-1.7.10/LICENSE.md": {
+    "docs/PHYSICS_RULES.md": {
       "role": "doc",
       "symbols": [],
       "depends_on": [],
       "external_deps": [],
       "is_entry": false,
       "used_by": [
-        "reference/eln-1.7.10/README.md"
+        "CHANGELOG.md"
       ]
     },
-    "reference/eln-1.7.10/README.md": {
+    "docs/SIMULATION_API.md": {
       "role": "doc",
       "symbols": [],
-      "depends_on": [
-        "reference/eln-1.7.10/CONTRIBUTING.md",
-        "reference/eln-1.7.10/LICENSE.md",
-        "reference/eln-1.7.10/docs/credits.md"
+      "depends_on": [],
+      "external_deps": [],
+      "is_entry": false,
+      "used_by": [
+        "CHANGELOG.md"
+      ]
+    },
+    "scripts/port_obj_model.py": {
+      "role": "entry-point",
+      "symbols": [
+        "def to_snake_case",
+        "class ObjFace",
+        "class ObjData",
+        "def parse_obj",
+        "def rotate_y_around",
+        "def rotate_y_normal",
+        "def transform_point",
+        "def transform_normal",
+        "def convert_obj",
+        "def convert_mtl",
+        "def write_wrapper_json",
+        "def main"
       ],
-      "external_deps": [],
-      "is_entry": false,
-      "used_by": []
-    },
-    "reference/eln-1.7.10/docs/changelog.md": {
-      "role": "doc",
-      "symbols": [],
-      "depends_on": [],
-      "external_deps": [],
-      "is_entry": false,
-      "used_by": []
-    },
-    "reference/eln-1.7.10/docs/credits.md": {
-      "role": "doc",
-      "symbols": [],
-      "depends_on": [],
-      "external_deps": [],
-      "is_entry": false,
-      "used_by": [
-        "reference/eln-1.7.10/README.md"
-      ]
-    },
-    "reference/eln-1.7.10/docs/explosions.md": {
-      "role": "doc",
-      "symbols": [],
-      "depends_on": [],
-      "external_deps": [],
-      "is_entry": false,
-      "used_by": []
-    },
-    "reference/eln-1.7.10/docs/mqtt-signal-controller.md": {
-      "role": "doc",
-      "symbols": [],
-      "depends_on": [],
-      "external_deps": [],
-      "is_entry": false,
-      "used_by": []
-    },
-    "reference/eln-1.7.10/docs/mqttmeter.md": {
-      "role": "doc",
-      "symbols": [],
-      "depends_on": [],
-      "external_deps": [],
-      "is_entry": false,
-      "used_by": []
-    },
-    "reference/eln-1.7.10/script/blender_export.py": {
-      "role": "python-module",
-      "symbols": [],
       "depends_on": [],
       "external_deps": [
-        "bpy",
-        "os"
+        "__future__",
+        "argparse",
+        "dataclasses",
+        "json",
+        "math",
+        "pathlib",
+        "re",
+        "shutil"
       ],
-      "is_entry": false,
-      "used_by": []
-    },
-    "reference/eln-1.7.10/script/desheet/sheetToSprites.py": {
-      "role": "python-module",
-      "symbols": [],
-      "depends_on": [],
-      "external_deps": [
-        "PIL",
-        "numpy"
-      ],
-      "is_entry": false,
-      "used_by": []
+      "is_entry": true,
+      "used_by": [
+        "CHANGELOG.md"
+      ]
     }
   }
 }

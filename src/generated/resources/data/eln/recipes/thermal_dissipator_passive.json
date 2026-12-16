@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_bars"
+    },
+    "T": {
+      "item": "eln:thermal_cable"
+    }
+  },
+  "pattern": [
+    "III",
+    "CTC"
+  ],
+  "result": {
+    "item": "eln:thermal_dissipator_passive"
+  },
+  "show_notification": true
+}

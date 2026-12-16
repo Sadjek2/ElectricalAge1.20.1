@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/rs485_cable"
+    },
+    "facing=south": {
+      "model": "eln:block/rs485_cable"
+    },
+    "facing=east": {
+      "model": "eln:block/rs485_cable"
+    },
+    "facing=west": {
+      "model": "eln:block/rs485_cable"
+    },
+    "facing=up": {
+      "model": "eln:block/rs485_cable"
+    },
+    "facing=down": {
+      "model": "eln:block/rs485_cable"
+    }
+  }
+}

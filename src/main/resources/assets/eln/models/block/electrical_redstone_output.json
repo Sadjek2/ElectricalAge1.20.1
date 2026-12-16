@@ -1,0 +1,9 @@
+{
+  "loader": "forge:obj",
+  "model": "eln:models/block/electrical_redstone_output.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "eln:block/eletored"
+  }
+}

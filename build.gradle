@@ -23,6 +23,8 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
 
             mods {
                 "${mod_id}" {
@@ -40,6 +42,10 @@ minecraft {
             args '--nogui'
         }
 
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
         data {
             workingDirectory project.file('run-data')
             args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
@@ -47,14 +53,54 @@ minecraft {
     }
 }
 
+jarJar.enable()
+
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
     mavenCentral()
+    maven {
+        name = 'Create Maven'
+        url = 'https://maven.createmod.net'
+    }
+    maven {
+        name = 'BlameJared Maven'
+        url = 'https://maven.blamejared.com/'
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        forRepositories(fg.repository)
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation(fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"))
+    runtimeOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}"))
+
+    jarJar(group: 'net.createmod.ponder', name: "Ponder-Forge-${minecraft_version}", version: "[${ponder_version},2.0)") {
+        jarJar.pin(it, ponder_version)
+        transitive = false
+    }
+    jarJar(group: 'dev.engine-room.flywheel', name: "flywheel-forge-${minecraft_version}", version: "[${flywheel_version},2.0)") {
+        jarJar.pin(it, flywheel_version)
+        transitive = false
+    }
+
+    compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:15.20.0.112"))
+    compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:15.20.0.112"))
+    runtimeOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge:15.20.0.112"))
+
+    compileOnly(fg.deobf("maven.modrinth:nvQzSEkH:xJQHCmWJ"))
+    runtimeOnly(fg.deobf("maven.modrinth:nvQzSEkH:xJQHCmWJ"))
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

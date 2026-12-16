@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/tree_resin_collector"
+    },
+    "facing=east": {
+      "model": "eln:block/tree_resin_collector",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eln:block/tree_resin_collector",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eln:block/tree_resin_collector",
+      "y": 270
+    }
+  }
+}

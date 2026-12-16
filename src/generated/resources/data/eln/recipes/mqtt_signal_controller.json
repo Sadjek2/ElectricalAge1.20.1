@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "CRC",
+    "RQR",
+    "CRC"
+  ],
+  "result": {
+    "item": "eln:mqtt_signal_controller"
+  },
+  "show_notification": true
+}

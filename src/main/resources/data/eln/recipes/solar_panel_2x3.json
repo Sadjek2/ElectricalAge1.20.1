@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PPP",
+    "B B"
+  ],
+  "key": {
+    "P": { "item": "eln:solar_panel_small" },
+    "B": { "item": "minecraft:iron_block" }
+  },
+  "result": {
+    "item": "eln:solar_panel_2x3",
+    "count": 1
+  }
+}

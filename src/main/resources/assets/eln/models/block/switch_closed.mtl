@@ -1,0 +1,19 @@
+# Ported from LowVoltageSwitch.mtl for Forge 1.20.1
+
+newmtl None
+Ns 0
+Ka 1.000000 1.000000 1.000000
+Kd 0.8 0.8 0.8
+Ks 0.8 0.8 0.8
+d 1
+illum 2
+map_Kd eln:block/low_voltage_switch_switch
+
+newmtl None_untitled
+Ns 0
+Ka 1.000000 1.000000 1.000000
+Kd 0.8 0.8 0.8
+Ks 0.8 0.8 0.8
+d 1
+illum 2
+map_Kd eln:block/low_voltage_switch_case

@@ -1,0 +1,88 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "base_side": "minecraft:block/deepslate",
+    "base_top": "minecraft:block/deepslate_top",
+    "overlay": "eln:block/cinnabar_ore_overlay",
+    "particle": "minecraft:block/deepslate"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#base_top",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#base_top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#base_side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#base_side",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#base_side",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#base_side",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#overlay",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#overlay",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#overlay",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#overlay",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#overlay",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#overlay",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

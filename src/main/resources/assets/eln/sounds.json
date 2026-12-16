@@ -1,0 +1,347 @@
+{
+  "fuel_generator": {
+    "subtitle": "subtitle.eln.fuel_generator",
+    "sounds": [
+      {
+        "name": "eln:fuel_generator",
+        "stream": false
+      }
+    ]
+  },
+  "alarma": {
+    "sounds": [
+      {
+        "name": "eln:alarma",
+        "stream": false
+      }
+    ]
+  },
+  "arc": {
+    "sounds": [
+      {
+        "name": "eln:arc",
+        "stream": false
+      }
+    ]
+  },
+  "arc_furnace": {
+    "sounds": [
+      {
+        "name": "eln:arc_furnace",
+        "stream": false
+      }
+    ]
+  },
+  "arc_old": {
+    "sounds": [
+      {
+        "name": "eln:arc_old",
+        "stream": false
+      }
+    ]
+  },
+  "arcfurnace_end": {
+    "sounds": [
+      {
+        "name": "eln:arcfurnace_end",
+        "stream": false
+      }
+    ]
+  },
+  "arcfurnace_loop": {
+    "sounds": [
+      {
+        "name": "eln:arcfurnace_loop",
+        "stream": false
+      }
+    ]
+  },
+  "arcfurnace_start": {
+    "sounds": [
+      {
+        "name": "eln:arcfurnace_start",
+        "stream": false
+      }
+    ]
+  },
+  "autominer": {
+    "sounds": [
+      {
+        "name": "eln:autominer",
+        "stream": false
+      }
+    ]
+  },
+  "beep_accept": {
+    "sounds": [
+      {
+        "name": "eln:beep_accept",
+        "stream": false
+      }
+    ]
+  },
+  "beep_accept_2": {
+    "sounds": [
+      {
+        "name": "eln:beep_accept_2",
+        "stream": false
+      }
+    ]
+  },
+  "beep_error": {
+    "sounds": [
+      {
+        "name": "eln:beep_error",
+        "stream": false
+      }
+    ]
+  },
+  "click": {
+    "sounds": [
+      {
+        "name": "eln:click",
+        "stream": false
+      }
+    ]
+  },
+  "clutch": {
+    "sounds": [
+      {
+        "name": "eln:clutch",
+        "stream": false
+      }
+    ]
+  },
+  "compressor_end": {
+    "sounds": [
+      {
+        "name": "eln:compressor_end",
+        "stream": false
+      }
+    ]
+  },
+  "compressor_run": {
+    "sounds": [
+      {
+        "name": "eln:compressor_run",
+        "stream": false
+      }
+    ]
+  },
+  "fire_alarm": {
+    "sounds": [
+      {
+        "name": "eln:fire_alarm",
+        "stream": false
+      }
+    ]
+  },
+  "fuelheatfurnace": {
+    "sounds": [
+      {
+        "name": "eln:fuelheatfurnace",
+        "stream": false
+      }
+    ]
+  },
+  "gas_turbine": {
+    "sounds": [
+      {
+        "name": "eln:gas_turbine",
+        "stream": false
+      }
+    ]
+  },
+  "generator": {
+    "sounds": [
+      {
+        "name": "eln:generator",
+        "stream": false
+      }
+    ]
+  },
+  "heat_turbine_200v": {
+    "sounds": [
+      {
+        "name": "eln:heat_turbine_200v",
+        "stream": false
+      }
+    ]
+  },
+  "heat_turbine_50v": {
+    "sounds": [
+      {
+        "name": "eln:heat_turbine_50v",
+        "stream": false
+      }
+    ]
+  },
+  "laser_gun": {
+    "sounds": [
+      {
+        "name": "eln:laser_gun",
+        "stream": false
+      }
+    ]
+  },
+  "macerator": {
+    "sounds": [
+      {
+        "name": "eln:macerator",
+        "stream": false
+      }
+    ]
+  },
+  "motor": {
+    "sounds": [
+      {
+        "name": "eln:motor",
+        "stream": false
+      }
+    ]
+  },
+  "neon_lamp": {
+    "sounds": [
+      {
+        "name": "eln:neon_lamp",
+        "stream": false
+      }
+    ]
+  },
+  "neon_lfnoise": {
+    "sounds": [
+      {
+        "name": "eln:neon_lfnoise",
+        "stream": false
+      }
+    ]
+  },
+  "plate_machine": {
+    "sounds": [
+      {
+        "name": "eln:plate_machine",
+        "stream": false
+      }
+    ]
+  },
+  "radial_engine": {
+    "sounds": [
+      {
+        "name": "eln:radial_engine",
+        "stream": false
+      }
+    ]
+  },
+  "shaft_motor": {
+    "sounds": [
+      {
+        "name": "eln:shaft_motor",
+        "stream": false
+      }
+    ]
+  },
+  "smallalarm_critical": {
+    "sounds": [
+      {
+        "name": "eln:smallalarm_critical",
+        "stream": false
+      }
+    ]
+  },
+  "steam_turbine": {
+    "sounds": [
+      {
+        "name": "eln:steam_turbine",
+        "stream": false
+      }
+    ]
+  },
+  "timer": {
+    "sounds": [
+      {
+        "name": "eln:timer",
+        "stream": false
+      }
+    ]
+  },
+  "transformer": {
+    "sounds": [
+      {
+        "name": "eln:transformer",
+        "stream": false
+      }
+    ]
+  },
+  "transporter": {
+    "sounds": [
+      {
+        "name": "eln:transporter",
+        "stream": false
+      }
+    ]
+  },
+  "turret_activated": {
+    "sounds": [
+      {
+        "name": "eln:turret_activated",
+        "stream": false
+      }
+    ]
+  },
+  "turret_deactivated": {
+    "sounds": [
+      {
+        "name": "eln:turret_deactivated",
+        "stream": false
+      }
+    ]
+  },
+  "turret_fire": {
+    "sounds": [
+      {
+        "name": "eln:turret_fire",
+        "stream": false
+      }
+    ]
+  },
+  "turret_kill": {
+    "sounds": [
+      {
+        "name": "eln:turret_kill",
+        "stream": false
+      }
+    ]
+  },
+  "water_turbine": {
+    "sounds": [
+      {
+        "name": "eln:water_turbine",
+        "stream": false
+      }
+    ]
+  },
+  "wind_turbine": {
+    "sounds": [
+      {
+        "name": "eln:wind_turbine",
+        "stream": false
+      }
+    ]
+  },
+  "windturbine_big_ff": {
+    "sounds": [
+      {
+        "name": "eln:windturbine_big_ff",
+        "stream": false
+      }
+    ]
+  },
+  "windturbine_big_sf": {
+    "sounds": [
+      {
+        "name": "eln:windturbine_big_sf",
+        "stream": false
+      }
+    ]
+  }
+}

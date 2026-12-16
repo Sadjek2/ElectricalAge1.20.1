@@ -1,0 +1,6 @@
+{
+  "loader": "eln:copper_cable",
+  "textures": {
+    "particle": "eln:block/copper_cable"
+  }
+}

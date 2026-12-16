@@ -22,7 +22,7 @@
    - Вместо статической регистрации и `CraftingRecipes.kt` — `DeferredRegister` + **Forge Data Generation** (`DataGenerator`) для JSON-рецептов, таблиц лута, моделей, блокстейтов и тегов.
    - Вместо `S3FPacketCustomPayload` + `DataInputStream` — типизированные пакеты через `SimpleChannel`.
    - Вместо `IInventory` + `GuiHandler` — `IItemHandler` (Forge Capabilities), `AbstractContainerMenu` (`MenuType`) и `AbstractContainerScreen`.
-   - Вместо прямого `GL11` и самописного `Obj3D` — `BlockEntityRenderer` с `PoseStack` и стандартные JSON/OBJ-модели Forge.
+   - Вместо прямого `GL11` и самописного `Obj3D` — `BlockEntityRenderer` с `PoseStack` и стандартные JSON/OBJ-модели Forge (`"loader": "forge:obj"`, автоматический перенос из 1.7.10 через `scripts/port_obj_model.py`).
 
 ---
 
@@ -32,7 +32,7 @@
 |---|---|---|
 | `sim/` (`mna/`, `process/`, `Simulator`, `ElectricalLoad`, `ThermalLoad`) | Решатель цепей MNA, тепловая физика, процессы | `sim/` — чистое Java 17 ядро (без Minecraft API), покрытое JUnit 5 |
 | `solver/` (`Equation` и др.) | Парсер и вычислитель математических выражений | `solver/` — чистый Java 17 модуль без Minecraft API |
-| `node/` (`NodeBase`, `SixNode`, `TransparentNode`, `SimpleNode`, `GridNode`) | Базовая абстракция узлов в мире (6-сторонние настенные, прозрачные, блочные, ЛЭП) | `node/` + `blocks/` + `blockentities/` — интеграция с `Level`, `BlockEntity`, `VoxelShape`, `BlockState` |
+| `node/` (`NodeBase`, `SixNode`, `TransparentNode`, `SimpleNode`, `GridNode`) | Базовая абстракция узлов в мире (6-сторонние настенные, прозрачные, блочные, ЛЭП) | `node/` + `blocks/` — постоянный `Simulator` (`RootSystem`) на каждый `ServerLevel` в `WorldCircuitManager` через контракт `IElnElectricalNode` (развязка от `ElnNodeBlockEntity`/`ElnNodeKind`), визуальные стыки через `IElnConnectable` |
 | `sixnode/` (241 файл), `transparentnode/` (124 файла), `simplenode/` (16 файлов) | Конкретные устройства, кабели, реле, генераторы, лампы, машины | Модульные пакеты устройств (`blocks/`, `blockentities/`) с поэтапным вертикальным переносом |
 | `mechanical/` (`Clutch`, `ShaftNetwork`) | Механическая передача и крутящий момент | `mechanical/` — расчёт сети валов + `BlockEntity` |
 | `item/` | Инструменты (мультиметр, гаечный ключ, осциллограф), компоненты, электроинструмент | `items/` — `Item`, Forge Energy / внутренняя энергия в `ItemStack` |
@@ -65,6 +65,9 @@ src/
     └── solver/                  # Unit-тесты решателя уравнений
 ```
 
+### Фактически реализованные модульные пакеты (изолированные `*Registries`, подключаются одной строкой в `ElnMod.java`)
+`battery/`, `breaker/`, `cable/`, `capacitor/`, `cooling/`, `furnace/`, `fuse/`, `gridnode/` (высоковольтные опоры ЛЭП и воздушные линии), `machines/`, `mechanical/` (сеть валов, ручной вал, динамо, муфта сцепления, ветрогенератор 200В, водяная турбина 50В), `ore/`, `redstoneio/`, `relaydiode/`, `sensors/` (электрические, тепловые и световые датчики 0–5В), `solar/`, `sound/` (43 звука, затухание, зацикленные звуки), `storagebattery/`, `thermal/` (каменный теплогенератор, медный тепловой кабель, тепловые турбины 50В/200В, теплообменник), `transformer/` (силовой трансформатор с GUI), `wiki/`; общий конфиг симуляции — `core/ElnConfig` (`config/eln-common.toml`, секция `simulation`).
+
 ---
 
 ## 5. Дорожная карта портирования (Roadmap)
@@ -73,4 +76,5 @@ src/
 3. **Базовая инфраструктура мира:** узловая модель `node/`, базовые кабели (проводник + рендер), `BlockEntity`, мультиметр для измерения напряжения/тока/температуры.
 4. **Источники и хранение энергии:** генераторы (угольный/тепловой), аккумуляторы, трансформаторы, реле и защита от перегрузок.
 5. **Потребители, автоматика и UI:** освещение, машины, логические элементы, экраны настройки (`MenuType` + `Screen`) и сетевая синхронизация.
+   *Статус на 2026-12-14: этапы 1–3 выполнены; этап 4 частично (зарядник, автомат, конденсатор, трансформатор, базовая сеть валов); этап 5 частично (печь, реле/диоды, редстоун-I/O, солнечные панели, звуки); остаются `fluid/`, турбины/муфты, `gridnode/`, машины, датчики/логика, `railroad/`. Актуальный список — GitHub Issues.*
 6. **Оптимизация и полировка:** профилирование TPS, `datagen` (рецепты/модели/лут), локализация (`ru_ru`, `en_us`), подготовка релиза.

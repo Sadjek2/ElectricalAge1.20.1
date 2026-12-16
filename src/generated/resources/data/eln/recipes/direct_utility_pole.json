@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "H": {
+      "item": "eln:hv_cable_800v"
+    },
+    "P": {
+      "item": "eln:utility_pole"
+    }
+  },
+  "pattern": [
+    " P ",
+    " H "
+  ],
+  "result": {
+    "item": "eln:direct_utility_pole"
+  },
+  "show_notification": true
+}

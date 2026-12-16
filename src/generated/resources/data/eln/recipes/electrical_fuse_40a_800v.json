@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "eln:hv_cable_800v"
+    },
+    "T": {
+      "item": "eln:tungsten_ingot"
+    }
+  },
+  "pattern": [
+    "TCT"
+  ],
+  "result": {
+    "count": 2,
+    "item": "eln:electrical_fuse_40a_800v"
+  },
+  "show_notification": true
+}

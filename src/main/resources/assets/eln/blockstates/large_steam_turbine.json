@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/large_steam_turbine"
+    },
+    "facing=east": {
+      "model": "eln:block/large_steam_turbine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eln:block/large_steam_turbine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eln:block/large_steam_turbine",
+      "y": 270
+    }
+  }
+}

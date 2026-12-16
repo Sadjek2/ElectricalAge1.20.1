@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " R ",
+    "CSC",
+    " R "
+  ],
+  "key": {
+    "R": { "item": "minecraft:redstone" },
+    "C": { "item": "eln:copper_cable" },
+    "S": { "item": "minecraft:lever" }
+  },
+  "result": {
+    "item": "eln:electrical_relay_signal",
+    "count": 1
+  }
+}

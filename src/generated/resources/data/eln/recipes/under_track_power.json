@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:rail"
+    }
+  },
+  "pattern": [
+    " C ",
+    "IRI"
+  ],
+  "result": {
+    "count": 2,
+    "item": "eln:under_track_power"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " R ",
+    "CQC",
+    " R "
+  ],
+  "key": {
+    "C": { "item": "eln:copper_cable" },
+    "R": { "item": "minecraft:redstone" },
+    "Q": { "item": "minecraft:quartz" }
+  },
+  "result": {
+    "item": "eln:diode_signal",
+    "count": 1
+  }
+}

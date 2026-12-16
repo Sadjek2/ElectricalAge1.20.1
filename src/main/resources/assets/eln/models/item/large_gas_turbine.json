@@ -1,0 +1,70 @@
+{
+  "parent": "eln:block/large_gas_turbine",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0.63,
+        0
+      ],
+      "scale": [
+        0.6238,
+        0.6238,
+        0.6238
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.2495,
+        0.2495,
+        0.2495
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.4991,
+        0.4991,
+        0.4991
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.3743,
+        0.3743,
+        0.3743
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.3993,
+        0.3993,
+        0.3993
+      ]
+    }
+  }
+}

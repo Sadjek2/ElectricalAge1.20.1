@@ -1,0 +1,28 @@
+# Ported from SconceLamp.mtl for Forge 1.20.1
+
+newmtl None
+Ns 0
+Ka 1.000000 1.000000 1.000000
+Kd 0.8 0.8 0.8
+Ks 0.8 0.8 0.8
+d 1
+illum 2
+map_Kd eln:block/sconce_lamp_on
+
+newmtl None_SconceLampOn.png
+Ns 0
+Ka 1.000000 1.000000 1.000000
+Kd 0.8 0.8 0.8
+Ks 0.8 0.8 0.8
+d 1
+illum 2
+map_Kd eln:block/sconce_lamp_on
+
+newmtl None_incandescentlampcarbon.png
+Ns 0
+Ka 1.000000 1.000000 1.000000
+Kd 0.8 0.8 0.8
+Ks 0.8 0.8 0.8
+d 1
+illum 2
+map_Kd eln:block/sconce_lamp_on

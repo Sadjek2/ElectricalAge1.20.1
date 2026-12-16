@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=north": { "model": "eln:block/copper_cable" },
+    "facing=south": { "model": "eln:block/copper_cable" },
+    "facing=east":  { "model": "eln:block/copper_cable" },
+    "facing=west":  { "model": "eln:block/copper_cable" },
+    "facing=up":    { "model": "eln:block/copper_cable" },
+    "facing=down":  { "model": "eln:block/copper_cable" }
+  }
+}

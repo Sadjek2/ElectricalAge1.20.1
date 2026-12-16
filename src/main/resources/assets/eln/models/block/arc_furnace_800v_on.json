@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "eln:models/block/arc_furnace_800v.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "eln:block/arc_furnace_800v_arcfurnace"
+  }
+}

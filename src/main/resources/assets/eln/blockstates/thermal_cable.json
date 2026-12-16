@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/thermal_cable"
+    },
+    "facing=south": {
+      "model": "eln:block/thermal_cable"
+    },
+    "facing=east": {
+      "model": "eln:block/thermal_cable"
+    },
+    "facing=west": {
+      "model": "eln:block/thermal_cable"
+    },
+    "facing=up": {
+      "model": "eln:block/thermal_cable"
+    },
+    "facing=down": {
+      "model": "eln:block/thermal_cable"
+    }
+  }
+}

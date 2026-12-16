@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "H": {
+      "item": "eln:hv_cable_800v"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "IHI",
+    " L ",
+    " L "
+  ],
+  "result": {
+    "count": 2,
+    "item": "eln:utility_pole"
+  },
+  "show_notification": true
+}

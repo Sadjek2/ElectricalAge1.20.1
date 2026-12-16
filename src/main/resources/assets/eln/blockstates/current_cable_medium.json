@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/current_cable_medium"
+    },
+    "facing=south": {
+      "model": "eln:block/current_cable_medium"
+    },
+    "facing=east": {
+      "model": "eln:block/current_cable_medium"
+    },
+    "facing=west": {
+      "model": "eln:block/current_cable_medium"
+    },
+    "facing=up": {
+      "model": "eln:block/current_cable_medium"
+    },
+    "facing=down": {
+      "model": "eln:block/current_cable_medium"
+    }
+  }
+}

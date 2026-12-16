@@ -1,0 +1,9 @@
+{
+  "loader": "forge:obj",
+  "model": "eln:models/block/solar_panel_small.obj",
+  "flip_v": true,
+  "textures": {
+    "particle": "eln:block/solar_panel_small_smallsolarpannel"
+  },
+  "emissive_ambient": false
+}

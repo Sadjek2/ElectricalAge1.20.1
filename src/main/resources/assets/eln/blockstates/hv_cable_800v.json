@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/hv_cable_800v"
+    },
+    "facing=south": {
+      "model": "eln:block/hv_cable_800v"
+    },
+    "facing=east": {
+      "model": "eln:block/hv_cable_800v"
+    },
+    "facing=west": {
+      "model": "eln:block/hv_cable_800v"
+    },
+    "facing=up": {
+      "model": "eln:block/hv_cable_800v"
+    },
+    "facing=down": {
+      "model": "eln:block/hv_cable_800v"
+    }
+  }
+}

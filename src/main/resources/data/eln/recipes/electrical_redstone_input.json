@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "TCS"
+  ],
+  "key": {
+    "T": { "item": "minecraft:redstone_torch" },
+    "C": { "item": "minecraft:redstone" },
+    "S": { "item": "eln:copper_cable" }
+  },
+  "result": {
+    "item": "eln:electrical_redstone_input",
+    "count": 1
+  }
+}

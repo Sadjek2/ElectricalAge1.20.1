@@ -1,0 +1,6 @@
+﻿{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/electrical_furnace_regulator_on_off_1"
+  }
+}

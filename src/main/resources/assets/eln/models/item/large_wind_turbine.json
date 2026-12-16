@@ -1,0 +1,70 @@
+{
+  "parent": "eln:block/large_wind_turbine",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2.92,
+        0
+      ],
+      "scale": [
+        0.1389,
+        0.1389,
+        0.1389
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.0556,
+        0.0556,
+        0.0556
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.1111,
+        0.1111,
+        0.1111
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.0833,
+        0.0833,
+        0.0833
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.0889,
+        0.0889,
+        0.0889
+      ]
+    }
+  }
+}

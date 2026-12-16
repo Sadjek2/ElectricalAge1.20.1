@@ -1,0 +1,168 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "face": "floor",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay"
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "x": 180,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "eln:block/electrical_relay",
+        "x": 180,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "north": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_stub"
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "south": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_stub",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "east": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_stub",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "west": "true"
+      },
+      "apply": {
+        "model": "eln:block/copper_cable_stub",
+        "y": 270
+      }
+    }
+  ]
+}

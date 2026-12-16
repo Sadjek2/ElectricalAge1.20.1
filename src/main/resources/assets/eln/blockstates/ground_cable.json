@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/ground_cable"
+    },
+    "facing=south": {
+      "model": "eln:block/ground_cable"
+    },
+    "facing=east": {
+      "model": "eln:block/ground_cable"
+    },
+    "facing=west": {
+      "model": "eln:block/ground_cable"
+    },
+    "facing=up": {
+      "model": "eln:block/ground_cable"
+    },
+    "facing=down": {
+      "model": "eln:block/ground_cable"
+    }
+  }
+}

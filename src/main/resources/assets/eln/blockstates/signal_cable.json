@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/signal_cable"
+    },
+    "facing=south": {
+      "model": "eln:block/signal_cable"
+    },
+    "facing=east": {
+      "model": "eln:block/signal_cable"
+    },
+    "facing=west": {
+      "model": "eln:block/signal_cable"
+    },
+    "facing=up": {
+      "model": "eln:block/signal_cable"
+    },
+    "facing=down": {
+      "model": "eln:block/signal_cable"
+    }
+  }
+}

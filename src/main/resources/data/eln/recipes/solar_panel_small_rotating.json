@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ISI",
+    "IRI"
+  ],
+  "key": {
+    "S": { "item": "eln:solar_panel_small" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "result": {
+    "item": "eln:solar_panel_small_rotating",
+    "count": 1
+  }
+}

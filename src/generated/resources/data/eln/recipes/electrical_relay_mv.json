@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": {
+      "item": "eln:copper_cable"
+    },
+    "K": {
+      "item": "eln:hv_cable_200v"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    " K ",
+    "CRC"
+  ],
+  "result": {
+    "item": "eln:electrical_relay_mv"
+  },
+  "show_notification": true
+}

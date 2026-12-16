@@ -1,0 +1,8 @@
+{
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "eln:block/thermal_dissipator_passive" } },
+    { "when": { "facing": "east" },  "apply": { "model": "eln:block/thermal_dissipator_passive", "y": 90 } },
+    { "when": { "facing": "south" }, "apply": { "model": "eln:block/thermal_dissipator_passive", "y": 180 } },
+    { "when": { "facing": "west" },  "apply": { "model": "eln:block/thermal_dissipator_passive", "y": 270 } }
+  ]
+}
