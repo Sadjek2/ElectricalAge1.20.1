@@ -1,78 +1,10 @@
 {
   "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "eln:models/block/mqtt_energy_meter.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
   "textures": {
-    "base": "eln:block/base",
-    "top": "eln:block/cowl_red",
-    "particle": "eln:block/base",
-    "icon": "eln:block/mqtt_energy_meter_top"
-  },
-  "elements": [
-    {
-      "from": [
-        2,
-        0,
-        2
-      ],
-      "to": [
-        14,
-        4,
-        14
-      ],
-      "faces": {
-        "down": {
-          "texture": "#base"
-        },
-        "up": {
-          "texture": "#base"
-        },
-        "north": {
-          "texture": "#base"
-        },
-        "south": {
-          "texture": "#base"
-        },
-        "west": {
-          "texture": "#base"
-        },
-        "east": {
-          "texture": "#base"
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        3,
-        4
-      ],
-      "to": [
-        12,
-        4,
-        12
-      ],
-      "faces": {
-        "up": {
-          "texture": "#icon",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "north": {
-          "texture": "#top"
-        },
-        "south": {
-          "texture": "#top"
-        },
-        "west": {
-          "texture": "#top"
-        },
-        "east": {
-          "texture": "#top"
-        }
-      }
-    }
-  ]
+    "particle": "eln:block/mqtt_energy_meter__mqtt_energy_meter"
+  }
 }
