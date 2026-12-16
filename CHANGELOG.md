@@ -8,6 +8,8 @@
 
 ### [2026-12-16]
 #### Added
+- **Технические руководства и шпаргалки к защите проекта ([PRESENTATION_FMMAWR.md](docs/PRESENTATION_FMMAWR.md), [PRESENTATION_HECK43.md](docs/PRESENTATION_HECK43.md)):**
+  - Задокументированы выбор чистой Java 17 (отказ от Kotlin/J2K), генерация рецептов/тегов/лута через Forge `DataGenerator` и `MachineRecipes` + JEI, полная карта миграции API/рендера с 1.7.10 на 1.20.1, архитектура всех 43 пакетов, формулы физики и сценарий демонстрации.
 - **Команда презентационного стенда `/eln showcase` ([ElnShowcaseBuilder.java](src/main/java/mods/eln/core/ElnShowcaseBuilder.java), [ElnCommand.java](src/main/java/mods/eln/core/ElnCommand.java)):**
   - Добавлена серверная команда `/eln showcase` (уровень прав `2`), мгновенно строящая выставочную площадку `44×28` с 7 тематическими стендами (базовая цепь, тепло и жидкости, солнце и АКБ, механика и станки, ЛЭП и 200–800В, логика `0–5 В` и датчики, свет/ЖД/FE/MQTT), русскоязычными табличками и набором инструментов докладчика.
 #### Changed
