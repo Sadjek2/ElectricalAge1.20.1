@@ -60,6 +60,7 @@ public final class ElnMod {
         mods.eln.integration.IntegrationRegistries.register(modEventBus);
         mods.eln.advanced.AdvancedRegistries.register(modEventBus);
         mods.eln.largemachines.LargeMachinesRegistries.register(modEventBus);
+        mods.eln.items.ItemsRegistries.register(modEventBus);
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(WorldCircuitManager.class);
