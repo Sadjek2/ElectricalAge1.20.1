@@ -40,7 +40,8 @@ public final class AnalogRegistries {
                     () -> new AnalogDeviceBlock(type, BlockBehaviour.Properties.of()
                             .mapColor(MapColor.METAL)
                             .strength(1.5f, 2.5f)
-                            .sound(SoundType.METAL)));
+                            .sound(SoundType.METAL)
+                            .noOcclusion()));
             BLOCKS_MAP.put(type, block);
 
             ITEMS_MAP.put(type, ITEMS.register(type.getId(),

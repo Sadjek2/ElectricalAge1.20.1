@@ -64,30 +64,6 @@ public final class ClientModEvents {
                 mods.eln.solar.SolarRegistries.SOLAR_PANEL_BLOCK_ENTITY.get(),
                 mods.eln.solar.SolarPanelBlockEntityRenderer::new
         );
-        event.registerBlockEntityRenderer(
-                mods.eln.mechanical.MechanicalRegistries.SIMPLE_SHAFT_BLOCK_ENTITY.get(),
-                mods.eln.client.renderer.ShaftBlockEntityRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                mods.eln.mechanical.MechanicalRegistries.CRANKABLE_SHAFT_BLOCK_ENTITY.get(),
-                mods.eln.client.renderer.ShaftBlockEntityRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                mods.eln.mechanical.MechanicalRegistries.FLYWHEEL_BLOCK_ENTITY.get(),
-                mods.eln.client.renderer.ShaftBlockEntityRenderer::new
-        );
-        event.registerBlockEntityRenderer(
-                mods.eln.mechanical.MechanicalRegistries.WIND_TURBINE_BLOCK_ENTITY.get(),
-                mods.eln.client.renderer.WindTurbineBlockEntityRenderer.Small::new
-        );
-        event.registerBlockEntityRenderer(
-                mods.eln.largemachines.LargeMachinesRegistries.LARGE_WIND_TURBINE_BLOCK_ENTITY.get(),
-                mods.eln.client.renderer.WindTurbineBlockEntityRenderer.Large::new
-        );
-        event.registerBlockEntityRenderer(
-                mods.eln.mechanical.MechanicalRegistries.WATER_TURBINE_BLOCK_ENTITY.get(),
-                mods.eln.client.renderer.WaterTurbineBlockEntityRenderer::new
-        );
         mods.eln.gridnode.GridRegistries.registerRenderers(event);
         event.registerEntityRenderer(
                 mods.eln.railroad.RailroadRegistries.ELECTRIC_MINECART_ENTITY.get(),

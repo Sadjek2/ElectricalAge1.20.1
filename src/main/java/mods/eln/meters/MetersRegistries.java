@@ -41,6 +41,7 @@ public final class MetersRegistries {
                             .mapColor(MapColor.METAL)
                             .strength(2.0f, 3.0f)
                             .sound(SoundType.METAL)
+                            .noOcclusion()
                             .lightLevel(s -> s.getValue(MeterDeviceBlock.ACTIVE) ? 6 : 0)));
             BLOCKS_MAP.put(type, block);
 

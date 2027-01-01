@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/op_amp"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/op_amp"
+  }
 }

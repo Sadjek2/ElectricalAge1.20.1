@@ -40,7 +40,8 @@ public final class WirelessRegistries {
                     () -> new WirelessDeviceBlock(type, BlockBehaviour.Properties.of()
                             .mapColor(MapColor.METAL)
                             .strength(2.0f, 3.0f)
-                            .sound(SoundType.METAL)));
+                            .sound(SoundType.METAL)
+                            .noOcclusion()));
             BLOCKS_MAP.put(type, block);
 
             ITEMS_MAP.put(type, ITEMS.register(type.getId(),
