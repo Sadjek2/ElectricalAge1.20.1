@@ -412,6 +412,12 @@ public final class ModRegistries {
                         // Tools & handbook
                         output.accept(mods.eln.wiki.WikiRegistries.ELN_WIKI_BOOK.get());
                         output.accept(MULTIMETER.get());
+                        output.accept(mods.eln.items.ItemsRegistries.WIRE_CUTTERS.get());
+                        output.accept(mods.eln.items.ItemsRegistries.SETTINGS_COPIER.get());
+                        output.accept(mods.eln.items.ItemsRegistries.ORE_SCANNER.get());
+                        output.accept(mods.eln.items.ItemsRegistries.ELECTRIC_DRILL.get());
+                        output.accept(mods.eln.items.ItemsRegistries.ELECTRIC_WRENCH.get());
+                        output.accept(mods.eln.items.ItemsRegistries.ELECTRIC_CHAINSAW.get());
                         output.accept(mods.eln.solar.SolarRegistries.SOLAR_TRACKER_ITEM.get());
                         output.accept(mods.eln.entity.EntityRegistries.REPLICATOR_SPAWN_EGG.get());
 
