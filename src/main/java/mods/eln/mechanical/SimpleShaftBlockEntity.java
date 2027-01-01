@@ -3,10 +3,15 @@ package mods.eln.mechanical;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -20,6 +25,7 @@ public class SimpleShaftBlockEntity extends BlockEntity implements ShaftElement 
 
     protected ShaftNetwork shaft = new ShaftNetwork();
     private double pendingLoadedRads = 0.0;
+    private double lastSyncedRads = 0.0;
     private boolean destructing = false;
     private boolean exploded = false;
 
@@ -180,6 +186,28 @@ public class SimpleShaftBlockEntity extends BlockEntity implements ShaftElement 
             return;
         }
         be.shaft.tick(level.getGameTime(), be);
+        double rads = be.shaft.getRads();
+        if (Math.abs(rads - be.lastSyncedRads) >= 0.05 || (rads == 0.0 && be.lastSyncedRads != 0.0)) {
+            be.lastSyncedRads = rads;
+            level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    public double getRenderRads() {
+        return shaft != null ? shaft.getRads() : pendingLoadedRads;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = super.getUpdateTag();
+        tag.putDouble(TAG_SHAFT_RADS, getRenderRads());
+        return tag;
+    }
+
+    @Nullable
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override

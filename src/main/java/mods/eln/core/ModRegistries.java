@@ -347,10 +347,6 @@ public final class ModRegistries {
                         // MQTT telemetry
                         output.accept(mods.eln.mqtt.MqttRegistries.MQTT_ENERGY_METER_ITEM.get());
                         output.accept(mods.eln.mqtt.MqttRegistries.MQTT_SIGNAL_CONTROLLER_ITEM.get());
-
-                        // Legacy debug blocks
-                        output.accept(TEST_TRANSFORMER_ITEM.get());
-                        output.accept(TEST_CAPACITOR_ITEM.get());
                     })
                     .build()
     );
