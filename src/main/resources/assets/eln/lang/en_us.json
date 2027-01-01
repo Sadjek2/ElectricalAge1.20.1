@@ -740,5 +740,15 @@
   "message.eln.copier.mismatch": "Incompatible block (stored: %s)",
   "message.eln.copier.pasted": "Pasted settings to %s",
   "message.eln.ore_scanner.none": "No ores found within %s blocks.",
-  "message.eln.ore_scanner.found": "Found %s ore(s) (nearest: %s m): %s"
+  "message.eln.ore_scanner.found": "Found %s ore(s) (nearest: %s m): %s",
+  "block.eln.energy_meter": "Energy Meter",
+  "block.eln.digital_display": "Digital Display (Nixie)",
+  "block.eln.data_logger": "Data Logger",
+  "block.eln.alarm": "Voltage Alarm",
+  "message.eln.meter.reset": "Energy meter counter reset.",
+  "message.eln.meter.energy_reading": "Meter: %s V | %s A | %s W | Total: %s Wh",
+  "message.eln.meter.display_reading": "Display: %s (%s)",
+  "message.eln.meter.logger_cleared": "Data logger buffer cleared.",
+  "message.eln.meter.logger_stats": "Logger (%s samples): min=%s V, avg=%s V, max=%s V",
+  "message.eln.meter.alarm_status": "Alarm: %s V / threshold %s V [%s]"
 }

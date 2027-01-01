@@ -740,5 +740,15 @@
   "message.eln.copier.mismatch": "Несовместимый блок (сохранено: %s)",
   "message.eln.copier.pasted": "Настройки применены к %s",
   "message.eln.ore_scanner.none": "В радиусе %s блоков руды не найдены.",
-  "message.eln.ore_scanner.found": "Найдено руд: %s (ближайшая: %s м): %s"
+  "message.eln.ore_scanner.found": "Найдено руд: %s (ближайшая: %s м): %s",
+  "block.eln.energy_meter": "Счётчик энергии",
+  "block.eln.digital_display": "Цифровой дисплей (Nixie)",
+  "block.eln.data_logger": "Регистратор данных",
+  "block.eln.alarm": "Сигнализатор напряжения",
+  "message.eln.meter.reset": "Счётчик энергии сброшен.",
+  "message.eln.meter.energy_reading": "Счётчик: %s В | %s А | %s Вт | Всего: %s Вт·ч",
+  "message.eln.meter.display_reading": "Дисплей: %s (%s)",
+  "message.eln.meter.logger_cleared": "Буфер регистратора очищен.",
+  "message.eln.meter.logger_stats": "Логгер (%s зап.): мин=%s В, сред=%s В, макс=%s В",
+  "message.eln.meter.alarm_status": "Сирена: %s В / порог %s В [%s]"
 }

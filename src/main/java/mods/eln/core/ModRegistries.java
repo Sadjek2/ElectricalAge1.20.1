@@ -347,6 +347,9 @@ public final class ModRegistries {
                         // MQTT telemetry
                         output.accept(mods.eln.mqtt.MqttRegistries.MQTT_ENERGY_METER_ITEM.get());
                         output.accept(mods.eln.mqtt.MqttRegistries.MQTT_SIGNAL_CONTROLLER_ITEM.get());
+
+                        // Meters & indication (#29a)
+                        mods.eln.meters.MetersRegistries.ITEMS_MAP.values().forEach(i -> output.accept(i.get()));
                     })
                     .build()
     );
