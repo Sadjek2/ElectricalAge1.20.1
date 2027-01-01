@@ -6,6 +6,22 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2027-01-01
+#### Added
+- **3D-анимации в мире (`BlockEntityRenderer`, `mods.eln.client.renderer`):**
+  - Добавлен вспомогательный рендерер [ElnRenderPrimitives.java](src/main/java/mods/eln/client/renderer/ElnRenderPrimitives.java) для процедурных 3D-деталей и светящихся LED-индикаторов.
+  - Добавлен [ShaftBlockEntityRenderer.java](src/main/java/mods/eln/client/renderer/ShaftBlockEntityRenderer.java) для вращения валов (`simple_shaft`, `crankable_shaft`), муфты (`clutch`) и спиц маховика (`flywheel`) с синхронизацией угловой скорости с сервера (`SimpleShaftBlockEntity#getUpdateTag`/`getUpdatePacket`).
+  - Добавлены [WindTurbineBlockEntityRenderer.java](src/main/java/mods/eln/client/renderer/WindTurbineBlockEntityRenderer.java) (3-лопастной ротор `wind_turbine` и `large_wind_turbine`) и [WaterTurbineBlockEntityRenderer.java](src/main/java/mods/eln/client/renderer/WaterTurbineBlockEntityRenderer.java) (8-лопастное водяное колесо `water_turbine`) с клиентской синхронизацией оборотов/мощности.
+  - В [SwitchBlockEntityRenderer.java](src/main/java/mods/eln/client/renderer/SwitchBlockEntityRenderer.java) добавлены светящиеся LED-индикаторы состояния на выключателях (`switch_block`) и генераторах (`dc_generator`).
+- **CI/CD и расширенные Forge GameTests:**
+  - Добавлены GitHub Actions workflows: [ci.yml](.github/workflows/ci.yml) (`./gradlew test build` на `main`/`dev` и PR, загрузка артефактов) и [release.yml](.github/workflows/release.yml) (публикация релизов в GitHub Releases, Modrinth и CurseForge по тегу `v*`).
+  - Добавлен [ProductionChainGameTests.java](src/main/java/mods/eln/gametest/ProductionChainGameTests.java) с проверками полных цепочек (`dc_generator -> switch -> cable -> lamp`, `dc_generator -> electrical_breaker -> cable -> lamp`, зарядка `storage_battery_lv`) и стресс-тестом TPS через `TickPerformanceMonitor` и `/eln perf`.
+  - Добавлена инструкция по упаковке и публикации релиза [RELEASING.md](docs/RELEASING.md).
+#### Changed
+- **Подготовка к релизу v1.0.0:**
+  - Отладочные блоки (`test_transformer`, `test_capacitor`) скрыты из творческой вкладки `SIGNAL_TAB` в [ModRegistries.java](src/main/java/mods/eln/core/ModRegistries.java) (регистрация сохранена для совместимости со старыми мирами).
+  - Версия мода в [gradle.properties](gradle.properties) обновлена до `1.0.0`.
+
 ### [2026-12-16]
 #### Fixed
 - **3D OBJ-модели `passives`/`mqtt` и верхние иконки логических блоков (`assets/eln/models/block`, `textures/block`):**
