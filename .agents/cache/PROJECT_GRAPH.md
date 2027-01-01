@@ -1,7 +1,7 @@
 # Project Dependency Graph
 
 - **Files indexed:** 66
-- **Internal dependency edges:** 35
+- **Internal dependency edges:** 36
 - **Entry points / Rules / Skills:** 10
 
 ## Entry Points & Key Roots
@@ -78,6 +78,7 @@ flowchart LR
     N7 --> N1
     N9 --> N1
     N9 --> N2
+    N10 --> N15
     N23 --> N21
     N23 --> N22
     N23 --> N26
@@ -129,6 +130,7 @@ flowchart LR
 - **Used by:** `CHANGELOG.md`
 
 ### `docs/ARCHITECTURE.md` (doc)
+- **Depends on:** `docs/PORTING_STATUS.md`
 - **Used by:** `AGENTS.md`, `CHANGELOG.md`, `README.md`
 
 ### `docs/CODE_ANALYSIS.md` (doc)
@@ -144,7 +146,7 @@ flowchart LR
 - **Used by:** `CHANGELOG.md`
 
 ### `docs/PORTING_STATUS.md` (doc)
-- **Used by:** `CHANGELOG.md`
+- **Used by:** `CHANGELOG.md`, `docs/ARCHITECTURE.md`
 
 ### `docs/PRESENTATION_FMMAWR.md` (doc)
 - **Used by:** `CHANGELOG.md`

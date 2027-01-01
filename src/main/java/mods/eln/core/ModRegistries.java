@@ -351,6 +351,9 @@ public final class ModRegistries {
 
                         // Meters & indication (#29a)
                         mods.eln.meters.MetersRegistries.ITEMS_MAP.values().forEach(i -> output.accept(i.get()));
+
+                        // Wireless communication (#29c)
+                        mods.eln.wireless.WirelessRegistries.ITEMS_MAP.values().forEach(i -> output.accept(i.get()));
                     })
                     .build()
     );

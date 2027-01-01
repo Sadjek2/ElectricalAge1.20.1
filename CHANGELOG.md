@@ -21,6 +21,14 @@
   - Добавлены 23 рецепта крафта для всех блоков и материалов `advanced/` (`arc_clay_ingot/block`, `arc_metal_ingot/block`, `arc_furnace_800v`, `fabricator`, `auto_miner`, `egg_incubator`, `tree_resin_collector`, `defence_turret_800v`, `teleporter`, прожекторы и праздничное освещение) и `largemachines/` (`grid_switch`, `grid_transformer`, `large_wind_turbine`, `large_shaft_motor`, `large_steam_turbine`, `large_gas_turbine`, `radial_motor`); обновлены сгенерированные рецепты и тег `eln:machines` (`runData`).
 - **Покрытие `mods.eln.largemachines` в Wiki и Create Ponder ([WikiRegistry.java](src/main/java/mods/eln/wiki/WikiRegistry.java), [ElnPonderPlugin.java](src/main/java/mods/eln/client/ponder/ElnPonderPlugin.java), [ElnPonderScenes.java](src/main/java/mods/eln/client/ponder/ElnPonderScenes.java)):**
   - Добавлены 2 статьи справочника (`large_grid_switchgear` и `large_turbines_and_motors`) с локализацией `en_us`/`ru_ru` и 16-я 3D-сцена Ponder (`large_machines_guide`), охватывающая все 7 устройств `largemachines/`.
+- **Инструменты игрока (`mods.eln.items`, задача #30):**
+  - Добавлены [ItemsRegistries.java](src/main/java/mods/eln/items/ItemsRegistries.java), кусачки (`wire_cutters`), копировщик настроек (`settings_copier`), сканер руд (`ore_scanner`) и перезаряжаемые электроинструменты (`electric_drill`, `electric_wrench`, `electric_chainsaw`) с NBT-зарядом (`ElectricToolEnergy`) и тестом [ElectricToolEnergyTest.java](src/test/java/mods/eln/items/ElectricToolEnergyTest.java).
+- **Измерительные приборы и индикация (`mods.eln.meters`, задача #29a):**
+  - Добавлены счётчик энергии (`energy_meter`), цифровой Nixie-дисплей (`digital_display`), регистратор данных (`data_logger`) и сирена (`alarm`) с тестом [MeterDeviceCoreTest.java](src/test/java/mods/eln/meters/MeterDeviceCoreTest.java).
+- **Аналоговая математика и сигнальные кнопки (`mods.eln.analog`, задача #29b):**
+  - Добавлены операционный усилитель (`op_amp`), ПИД-регулятор (`pid_controller`), сумматор (`summing_amp`), ФНЧ (`lowpass_filter`), таймер (`signal_timer`), импульсная и фиксируемая кнопки (`signal_button`, `signal_toggle`) с тестом [AnalogDeviceCoreTest.java](src/test/java/mods/eln/analog/AnalogDeviceCoreTest.java).
+- **Беспроводная радиосвязь (`mods.eln.wireless`, задача #29c):**
+  - Добавлены передатчик (`wireless_tx`), приёмник (`wireless_rx`), ретранслятор (`wireless_repeater`), антенна (`wireless_antenna`) и реестр каналов [WirelessNetwork.java](src/main/java/mods/eln/wireless/WirelessNetwork.java) с тестом [WirelessNetworkTest.java](src/test/java/mods/eln/wireless/WirelessNetworkTest.java).
 #### Changed
 - **Подготовка к релизу v1.0.0:**
   - Отладочные блоки (`test_transformer`, `test_capacitor`) скрыты из творческой вкладки `SIGNAL_TAB` в [ModRegistries.java](src/main/java/mods/eln/core/ModRegistries.java) (регистрация сохранена для совместимости со старыми мирами).

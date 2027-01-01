@@ -758,5 +758,10 @@
   "block.eln.signal_timer": "Таймер сигнала",
   "block.eln.signal_button": "Сигнальная кнопка (импульс)",
   "block.eln.signal_toggle": "Сигнальная кнопка (фиксация)",
-  "message.eln.analog.status": "%s: выход = %s В"
+  "message.eln.analog.status": "%s: выход = %s В",
+  "block.eln.wireless_tx": "Беспроводной передатчик сигнала",
+  "block.eln.wireless_rx": "Беспроводной приёмник сигнала",
+  "block.eln.wireless_repeater": "Беспроводной ретранслятор",
+  "block.eln.wireless_antenna": "Антенна радиосвязи",
+  "message.eln.wireless.status": "%s [Канал %s | %s м]: %s В"
 }

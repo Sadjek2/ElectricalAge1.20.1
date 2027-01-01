@@ -758,5 +758,10 @@
   "block.eln.signal_timer": "Signal Timer",
   "block.eln.signal_button": "Signal Push Button",
   "block.eln.signal_toggle": "Signal Toggle Button",
-  "message.eln.analog.status": "%s: output = %s V"
+  "message.eln.analog.status": "%s: output = %s V",
+  "block.eln.wireless_tx": "Wireless Signal Transmitter",
+  "block.eln.wireless_rx": "Wireless Signal Receiver",
+  "block.eln.wireless_repeater": "Wireless Signal Repeater",
+  "block.eln.wireless_antenna": "Wireless Antenna",
+  "message.eln.wireless.status": "%s [Ch %s | %s m]: %s V"
 }

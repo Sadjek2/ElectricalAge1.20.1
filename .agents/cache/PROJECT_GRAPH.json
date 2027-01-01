@@ -2,7 +2,7 @@
   "root": "C:\\Users\\heck43\\projects\\ElectricalAge1.20.1",
   "stats": {
     "files": 66,
-    "edges": 35,
+    "edges": 36,
     "entry_points": 10
   },
   "entry_points": [
@@ -181,7 +181,9 @@
     "docs/ARCHITECTURE.md": {
       "role": "doc",
       "symbols": [],
-      "depends_on": [],
+      "depends_on": [
+        "docs/PORTING_STATUS.md"
+      ],
       "external_deps": [],
       "is_entry": false,
       "used_by": [
@@ -237,7 +239,8 @@
       "external_deps": [],
       "is_entry": false,
       "used_by": [
-        "CHANGELOG.md"
+        "CHANGELOG.md",
+        "docs/ARCHITECTURE.md"
       ]
     },
     "docs/PRESENTATION_FMMAWR.md": {
