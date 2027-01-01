@@ -750,5 +750,13 @@
   "message.eln.meter.display_reading": "Display: %s (%s)",
   "message.eln.meter.logger_cleared": "Data logger buffer cleared.",
   "message.eln.meter.logger_stats": "Logger (%s samples): min=%s V, avg=%s V, max=%s V",
-  "message.eln.meter.alarm_status": "Alarm: %s V / threshold %s V [%s]"
+  "message.eln.meter.alarm_status": "Alarm: %s V / threshold %s V [%s]",
+  "block.eln.op_amp": "Operational Amplifier (OpAmp)",
+  "block.eln.pid_controller": "PID Controller",
+  "block.eln.summing_amp": "Summing Amplifier",
+  "block.eln.lowpass_filter": "Low-Pass Filter",
+  "block.eln.signal_timer": "Signal Timer",
+  "block.eln.signal_button": "Signal Push Button",
+  "block.eln.signal_toggle": "Signal Toggle Button",
+  "message.eln.analog.status": "%s: output = %s V"
 }

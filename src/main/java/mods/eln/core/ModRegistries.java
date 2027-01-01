@@ -321,6 +321,7 @@ public final class ModRegistries {
                         // Signal sources, gates & redstone IO
                         output.accept(mods.eln.logic.LogicRegistries.SIGNAL_TRIMMER_ITEM.get());
                         mods.eln.logic.LogicRegistries.GATE_ITEMS.values().forEach(item -> output.accept(item.get()));
+                        mods.eln.analog.AnalogRegistries.ITEMS_MAP.values().forEach(item -> output.accept(item.get()));
                         output.accept(mods.eln.redstoneio.RedstoneIoRegistries.ELECTRICAL_REDSTONE_INPUT_ITEM.get());
                         output.accept(mods.eln.redstoneio.RedstoneIoRegistries.ELECTRICAL_REDSTONE_OUTPUT_ITEM.get());
                         output.accept(mods.eln.relaydiode.RelayDiodeRegistries.DIODE_SIGNAL_ITEM.get());

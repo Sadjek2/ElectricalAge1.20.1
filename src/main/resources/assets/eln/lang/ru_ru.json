@@ -750,5 +750,13 @@
   "message.eln.meter.display_reading": "Дисплей: %s (%s)",
   "message.eln.meter.logger_cleared": "Буфер регистратора очищен.",
   "message.eln.meter.logger_stats": "Логгер (%s зап.): мин=%s В, сред=%s В, макс=%s В",
-  "message.eln.meter.alarm_status": "Сирена: %s В / порог %s В [%s]"
+  "message.eln.meter.alarm_status": "Сирена: %s В / порог %s В [%s]",
+  "block.eln.op_amp": "Операционный усилитель (OpAmp)",
+  "block.eln.pid_controller": "ПИД-регулятор",
+  "block.eln.summing_amp": "Сумматор сигналов",
+  "block.eln.lowpass_filter": "Фильтр нижних частот",
+  "block.eln.signal_timer": "Таймер сигнала",
+  "block.eln.signal_button": "Сигнальная кнопка (импульс)",
+  "block.eln.signal_toggle": "Сигнальная кнопка (фиксация)",
+  "message.eln.analog.status": "%s: выход = %s В"
 }
