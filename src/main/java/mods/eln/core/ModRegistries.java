@@ -348,6 +348,9 @@ public final class ModRegistries {
                         output.accept(mods.eln.mqtt.MqttRegistries.MQTT_ENERGY_METER_ITEM.get());
                         output.accept(mods.eln.mqtt.MqttRegistries.MQTT_SIGNAL_CONTROLLER_ITEM.get());
 
+                        // Wireless communication (#29c)
+                        mods.eln.wireless.WirelessRegistries.ITEMS_MAP.values().forEach(i -> output.accept(i.get()));
+
                         // Legacy debug blocks
                         output.accept(TEST_TRANSFORMER_ITEM.get());
                         output.accept(TEST_CAPACITOR_ITEM.get());

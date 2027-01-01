@@ -722,5 +722,10 @@
   "wiki.eln.page.egg_incubator_and_resin.specs": "• Egg Incubator: 50V, maintains warm incubation temperature for hatching eggs.\n• Tree Resin Collector: passive block harvesting tree_resin from live tree trunks.\n• Floodlights: basic_floodlight (50V) and motorized_floodlight (200V long-range beam).\n• Festive Lighting: christmas_tree, holiday_candle, string_lights.",
   "wiki.eln.page.egg_incubator_and_resin.ports": "Incubator and floodlights wire to 50V/200V lines; Resin Collector attaches directly to a tree trunk without power.",
   "wiki.eln.page.egg_incubator_and_resin.guide": "1. Attach Tree Resin Collectors onto tree trunks for steady insulation crafting.\n2. Power the Egg Incubator with 50V and load eggs.\n3. Illuminate yards and quarries using Floodlights.",
-  "wiki.eln.page.egg_incubator_and_resin.warning": "The 200V Motorized Floodlight draws substantial current — size your feeder cables accordingly."
+  "wiki.eln.page.egg_incubator_and_resin.warning": "The 200V Motorized Floodlight draws substantial current — size your feeder cables accordingly.",
+  "block.eln.wireless_tx": "Wireless Signal Transmitter",
+  "block.eln.wireless_rx": "Wireless Signal Receiver",
+  "block.eln.wireless_repeater": "Wireless Signal Repeater",
+  "block.eln.wireless_antenna": "Wireless Antenna",
+  "message.eln.wireless.status": "%s [Ch %s | %s m]: %s V"
 }
