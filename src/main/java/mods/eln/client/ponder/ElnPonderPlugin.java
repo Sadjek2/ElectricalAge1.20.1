@@ -15,6 +15,7 @@ import mods.eln.fuse.FuseRegistries;
 import mods.eln.gridnode.GridPoleVariant;
 import mods.eln.gridnode.GridRegistries;
 import mods.eln.integration.IntegrationRegistries;
+import mods.eln.largemachines.LargeMachinesRegistries;
 import mods.eln.lighting.LightingRegistries;
 import mods.eln.logic.LogicRegistries;
 import mods.eln.machines.MachineRegistries;
@@ -187,5 +188,14 @@ public final class ElnPonderPlugin implements PonderPlugin {
         AdvancedRegistries.LIGHT_ITEMS.values().forEach(r -> bioLightIds.add(r.getId()));
         helper.forComponents(bioLightIds)
                 .addStoryBoard(new ResourceLocation(ElnMod.MOD_ID, "bio_and_floodlight_guide"), ElnPonderScenes::bioAndFloodlightGuide);
+
+        List<ResourceLocation> largeMachineIds = new ArrayList<>();
+        largeMachineIds.add(LargeMachinesRegistries.GRID_SWITCH_ITEM.getId());
+        largeMachineIds.add(LargeMachinesRegistries.GRID_TRANSFORMER_ITEM.getId());
+        largeMachineIds.add(LargeMachinesRegistries.LARGE_WIND_TURBINE_ITEM.getId());
+        largeMachineIds.add(LargeMachinesRegistries.LARGE_SHAFT_MOTOR_ITEM.getId());
+        LargeMachinesRegistries.TURBINE_ITEMS.values().forEach(r -> largeMachineIds.add(r.getId()));
+        helper.forComponents(largeMachineIds)
+                .addStoryBoard(new ResourceLocation(ElnMod.MOD_ID, "large_machines_guide"), ElnPonderScenes::largeMachinesGuide);
     }
 }

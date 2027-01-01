@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "F": {
+      "item": "eln:fluid_tank"
+    },
+    "G": {
+      "item": "eln:fuel_generator_200v"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "eln:arc_metal_ingot"
+    },
+    "S": {
+      "item": "eln:simple_shaft"
+    }
+  },
+  "pattern": [
+    "MFM",
+    "SGS",
+    "IBI"
+  ],
+  "result": {
+    "item": "eln:large_gas_turbine"
+  },
+  "show_notification": true
+}
