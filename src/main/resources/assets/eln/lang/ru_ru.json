@@ -722,5 +722,13 @@
   "wiki.eln.page.egg_incubator_and_resin.specs": "• Инкубатор (egg_incubator): 50 В, поддерживает стабильный тепловой режим для выведения яиц.\n• Сборщик смолы (tree_resin_collector): пассивный, добывает древесную смолу (tree_resin) с живых стволов деревьев.\n• Прожекторы: basic_floodlight (50 В) и motorized_floodlight (200 В, дальний направленный луч).\n• Праздничный декор: ёлка, свеча и гирлянды (christmas_tree, holiday_candle, string_lights).",
   "wiki.eln.page.egg_incubator_and_resin.ports": "Инкубатор и прожекторы подключаются к сетям 50 В / 200 В; сборщик смолы крепится вплотную к стволу дерева без питания.",
   "wiki.eln.page.egg_incubator_and_resin.guide": "1. Закрепите несколько сборщиков смолы на деревьях для постоянного запаса изоляционного сырья.\n2. Подключите инкубатор к сети 50 В и загрузите яйца.\n3. Осветите карьер или периметр базы мощными прожекторами.",
-  "wiki.eln.page.egg_incubator_and_resin.warning": "Моторизованный прожектор 200 В потребляет заметный ток — учитывайте нагрузку при расчёте сечения кабеля."
+  "wiki.eln.page.egg_incubator_and_resin.warning": "Моторизованный прожектор 200 В потребляет заметный ток — учитывайте нагрузку при расчёте сечения кабеля.",
+  "block.eln.op_amp": "Операционный усилитель (OpAmp)",
+  "block.eln.pid_controller": "ПИД-регулятор",
+  "block.eln.summing_amp": "Сумматор сигналов",
+  "block.eln.lowpass_filter": "Фильтр нижних частот",
+  "block.eln.signal_timer": "Таймер сигнала",
+  "block.eln.signal_button": "Сигнальная кнопка (импульс)",
+  "block.eln.signal_toggle": "Сигнальная кнопка (фиксация)",
+  "message.eln.analog.status": "%s: выход = %s В"
 }
