@@ -722,5 +722,15 @@
   "wiki.eln.page.egg_incubator_and_resin.specs": "• Egg Incubator: 50V, maintains warm incubation temperature for hatching eggs.\n• Tree Resin Collector: passive block harvesting tree_resin from live tree trunks.\n• Floodlights: basic_floodlight (50V) and motorized_floodlight (200V long-range beam).\n• Festive Lighting: christmas_tree, holiday_candle, string_lights.",
   "wiki.eln.page.egg_incubator_and_resin.ports": "Incubator and floodlights wire to 50V/200V lines; Resin Collector attaches directly to a tree trunk without power.",
   "wiki.eln.page.egg_incubator_and_resin.guide": "1. Attach Tree Resin Collectors onto tree trunks for steady insulation crafting.\n2. Power the Egg Incubator with 50V and load eggs.\n3. Illuminate yards and quarries using Floodlights.",
-  "wiki.eln.page.egg_incubator_and_resin.warning": "The 200V Motorized Floodlight draws substantial current — size your feeder cables accordingly."
+  "wiki.eln.page.egg_incubator_and_resin.warning": "The 200V Motorized Floodlight draws substantial current — size your feeder cables accordingly.",
+  "block.eln.energy_meter": "Energy Meter",
+  "block.eln.digital_display": "Digital Display (Nixie)",
+  "block.eln.data_logger": "Data Logger",
+  "block.eln.alarm": "Voltage Alarm",
+  "message.eln.meter.reset": "Energy meter counter reset.",
+  "message.eln.meter.energy_reading": "Meter: %s V | %s A | %s W | Total: %s Wh",
+  "message.eln.meter.display_reading": "Display: %s (%s)",
+  "message.eln.meter.logger_cleared": "Data logger buffer cleared.",
+  "message.eln.meter.logger_stats": "Logger (%s samples): min=%s V, avg=%s V, max=%s V",
+  "message.eln.meter.alarm_status": "Alarm: %s V / threshold %s V [%s]"
 }

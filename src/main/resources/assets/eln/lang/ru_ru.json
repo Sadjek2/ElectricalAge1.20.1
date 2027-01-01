@@ -722,5 +722,15 @@
   "wiki.eln.page.egg_incubator_and_resin.specs": "• Инкубатор (egg_incubator): 50 В, поддерживает стабильный тепловой режим для выведения яиц.\n• Сборщик смолы (tree_resin_collector): пассивный, добывает древесную смолу (tree_resin) с живых стволов деревьев.\n• Прожекторы: basic_floodlight (50 В) и motorized_floodlight (200 В, дальний направленный луч).\n• Праздничный декор: ёлка, свеча и гирлянды (christmas_tree, holiday_candle, string_lights).",
   "wiki.eln.page.egg_incubator_and_resin.ports": "Инкубатор и прожекторы подключаются к сетям 50 В / 200 В; сборщик смолы крепится вплотную к стволу дерева без питания.",
   "wiki.eln.page.egg_incubator_and_resin.guide": "1. Закрепите несколько сборщиков смолы на деревьях для постоянного запаса изоляционного сырья.\n2. Подключите инкубатор к сети 50 В и загрузите яйца.\n3. Осветите карьер или периметр базы мощными прожекторами.",
-  "wiki.eln.page.egg_incubator_and_resin.warning": "Моторизованный прожектор 200 В потребляет заметный ток — учитывайте нагрузку при расчёте сечения кабеля."
+  "wiki.eln.page.egg_incubator_and_resin.warning": "Моторизованный прожектор 200 В потребляет заметный ток — учитывайте нагрузку при расчёте сечения кабеля.",
+  "block.eln.energy_meter": "Счётчик энергии",
+  "block.eln.digital_display": "Цифровой дисплей (Nixie)",
+  "block.eln.data_logger": "Регистратор данных",
+  "block.eln.alarm": "Сигнализатор напряжения",
+  "message.eln.meter.reset": "Счётчик энергии сброшен.",
+  "message.eln.meter.energy_reading": "Счётчик: %s В | %s А | %s Вт | Всего: %s Вт·ч",
+  "message.eln.meter.display_reading": "Дисплей: %s (%s)",
+  "message.eln.meter.logger_cleared": "Буфер регистратора очищен.",
+  "message.eln.meter.logger_stats": "Логгер (%s зап.): мин=%s В, сред=%s В, макс=%s В",
+  "message.eln.meter.alarm_status": "Сирена: %s В / порог %s В [%s]"
 }
