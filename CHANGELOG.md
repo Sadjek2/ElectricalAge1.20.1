@@ -6,6 +6,13 @@
 
 ## [Unreleased]
 
+#### Fixed
+- **Визуальные модели, текстуры и рендереры (задача #31):**
+  - Исправлена битая ссылка материала `usemtl (null)` в 3D OBJ-моделях `large_steam_turbine`, `large_gas_turbine` и `radial_motor` (устранён фиолетово-чёрный куб отсутствующей модели).
+  - Отключены конфликтующие процедурные `BlockEntityRenderer` для валов, маховика, ветрогенераторов и водяной турбины в [ClientModEvents.java](src/main/java/mods/eln/client/ClientModEvents.java), накладывавшиеся поверх готовых 3D OBJ-моделей.
+  - Портированы 9 оригинальных 3D OBJ-моделей из `reference/eln-1.7.10` для `meters/` (`energy_meter`, `digital_display`, `data_logger`, `alarm`), `wireless/` (`wireless_tx`, `wireless_rx`, `wireless_repeater`, `wireless_antenna` — устранён чёрный куб `iron_bars`) и `signal_timer`, добавлен `.noOcclusion()` в `AnalogRegistries`, `MetersRegistries`, `WirelessRegistries`.
+  - Портированы оригинальные 2D-иконки и низкопрофильные чип-модели с непрозрачной подложкой для 6 аналоговых устройств (`op_amp`, `pid_controller`, `summing_amp`, `lowpass_filter`, `signal_button`, `signal_toggle`) и 6 оригинальных текстур инструментов (`wire_cutters`, `settings_copier`, `ore_scanner`, `electric_drill`, `electric_wrench`, `electric_chainsaw`).
+
 ## [1.0.0] - 2027-01-01
 #### Added
 - **3D-анимации в мире (`BlockEntityRenderer`, `mods.eln.client.renderer`):**

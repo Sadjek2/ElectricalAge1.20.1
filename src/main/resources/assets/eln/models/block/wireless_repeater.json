@@ -1,7 +1,10 @@
 {
-  "parent": "minecraft:block/cube_top",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "eln:models/block/wireless_repeater.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
   "textures": {
-    "top": "minecraft:block/gold_block",
-    "side": "minecraft:block/iron_block"
+    "particle": "eln:block/wireless_repeater__tex"
   }
 }

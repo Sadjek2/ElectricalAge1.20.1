@@ -1,7 +1,10 @@
 {
-  "parent": "minecraft:block/cube_top",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "eln:models/block/energy_meter.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
   "textures": {
-    "top": "minecraft:block/copper_block",
-    "side": "minecraft:block/iron_block"
+    "particle": "eln:block/energy_meter__energy_meter"
   }
 }

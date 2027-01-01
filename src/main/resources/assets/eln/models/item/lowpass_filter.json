@@ -1,3 +1,6 @@
 {
-  "parent": "eln:block/lowpass_filter"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eln:item/lowpass_filter"
+  }
 }
