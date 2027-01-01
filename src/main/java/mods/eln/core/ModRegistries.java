@@ -321,6 +321,7 @@ public final class ModRegistries {
                         // Signal sources, gates & redstone IO
                         output.accept(mods.eln.logic.LogicRegistries.SIGNAL_TRIMMER_ITEM.get());
                         mods.eln.logic.LogicRegistries.GATE_ITEMS.values().forEach(item -> output.accept(item.get()));
+                        mods.eln.analog.AnalogRegistries.ITEMS_MAP.values().forEach(item -> output.accept(item.get()));
                         output.accept(mods.eln.redstoneio.RedstoneIoRegistries.ELECTRICAL_REDSTONE_INPUT_ITEM.get());
                         output.accept(mods.eln.redstoneio.RedstoneIoRegistries.ELECTRICAL_REDSTONE_OUTPUT_ITEM.get());
                         output.accept(mods.eln.relaydiode.RelayDiodeRegistries.DIODE_SIGNAL_ITEM.get());
@@ -348,9 +349,11 @@ public final class ModRegistries {
                         output.accept(mods.eln.mqtt.MqttRegistries.MQTT_ENERGY_METER_ITEM.get());
                         output.accept(mods.eln.mqtt.MqttRegistries.MQTT_SIGNAL_CONTROLLER_ITEM.get());
 
-                        // Legacy debug blocks
-                        output.accept(TEST_TRANSFORMER_ITEM.get());
-                        output.accept(TEST_CAPACITOR_ITEM.get());
+                        // Meters & indication (#29a)
+                        mods.eln.meters.MetersRegistries.ITEMS_MAP.values().forEach(i -> output.accept(i.get()));
+
+                        // Wireless communication (#29c)
+                        mods.eln.wireless.WirelessRegistries.ITEMS_MAP.values().forEach(i -> output.accept(i.get()));
                     })
                     .build()
     );
@@ -416,6 +419,12 @@ public final class ModRegistries {
                         // Tools & handbook
                         output.accept(mods.eln.wiki.WikiRegistries.ELN_WIKI_BOOK.get());
                         output.accept(MULTIMETER.get());
+                        output.accept(mods.eln.items.ItemsRegistries.WIRE_CUTTERS.get());
+                        output.accept(mods.eln.items.ItemsRegistries.SETTINGS_COPIER.get());
+                        output.accept(mods.eln.items.ItemsRegistries.ORE_SCANNER.get());
+                        output.accept(mods.eln.items.ItemsRegistries.ELECTRIC_DRILL.get());
+                        output.accept(mods.eln.items.ItemsRegistries.ELECTRIC_WRENCH.get());
+                        output.accept(mods.eln.items.ItemsRegistries.ELECTRIC_CHAINSAW.get());
                         output.accept(mods.eln.solar.SolarRegistries.SOLAR_TRACKER_ITEM.get());
                         output.accept(mods.eln.entity.EntityRegistries.REPLICATOR_SPAWN_EGG.get());
 

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eln:block/signal_toggle",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "eln:block/signal_toggle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eln:block/signal_toggle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eln:block/signal_toggle",
+      "y": 270
+    }
+  }
+}

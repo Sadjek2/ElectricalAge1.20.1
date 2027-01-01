@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "eln:arc_clay_block"
+    },
+    "B": {
+      "item": "minecraft:blast_furnace"
+    },
+    "C": {
+      "item": "eln:arc_metal_ingot"
+    },
+    "H": {
+      "item": "eln:hv_cable_800v"
+    },
+    "M": {
+      "item": "eln:tungsten_ingot"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "MBM",
+    "CHC"
+  ],
+  "result": {
+    "item": "eln:arc_furnace_800v"
+  },
+  "show_notification": true
+}

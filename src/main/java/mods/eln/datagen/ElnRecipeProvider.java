@@ -1,5 +1,7 @@
 package mods.eln.datagen;
 
+import mods.eln.advanced.AdvancedRegistries;
+import mods.eln.advanced.FloodlightCore;
 import mods.eln.cable.CableRegistries;
 import mods.eln.cable.SpecialCableTier;
 import mods.eln.cooling.CoolingRegistries;
@@ -10,6 +12,8 @@ import mods.eln.fuse.FuseRegistries;
 import mods.eln.gridnode.GridPoleVariant;
 import mods.eln.gridnode.GridRegistries;
 import mods.eln.integration.IntegrationRegistries;
+import mods.eln.largemachines.LargeMachinesRegistries;
+import mods.eln.largemachines.LargeTurbineCore;
 import mods.eln.lighting.LampBulbSpec;
 import mods.eln.lighting.LampSocketVariant;
 import mods.eln.lighting.LightingRegistries;
@@ -729,6 +733,264 @@ public class ElnRecipeProvider extends RecipeProvider implements IConditionBuild
                     .unlockedBy("has_cable", has(cable))
                     .save(writer);
         }
+
+        // --- Advanced Machines, Special Blocks & Festive Lighting (#27) ---
+        ItemLike arcClayIngot = AdvancedRegistries.ARC_CLAY_INGOT.get();
+        ItemLike arcMetalIngot = AdvancedRegistries.ARC_METAL_INGOT.get();
+        ItemLike arcClayBlock = AdvancedRegistries.ARC_CLAY_BLOCK_ITEM.get();
+        ItemLike arcMetalBlock = AdvancedRegistries.ARC_METAL_BLOCK_ITEM.get();
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, arcClayIngot, 4)
+                .pattern("CS")
+                .pattern("KL")
+                .define('C', Items.CLAY_BALL)
+                .define('S', Items.SAND)
+                .define('K', Items.COAL)
+                .define('L', Items.BRICK)
+                .unlockedBy("has_clay", has(Items.CLAY_BALL))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, arcClayBlock)
+                .pattern("AA")
+                .pattern("AA")
+                .define('A', arcClayIngot)
+                .unlockedBy("has_arc_clay", has(arcClayIngot))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, arcMetalIngot, 2)
+                .pattern("IT")
+                .pattern("TI")
+                .define('I', Items.IRON_INGOT)
+                .define('T', OreRegistries.TUNGSTEN_INGOT.get())
+                .unlockedBy("has_tungsten", has(OreRegistries.TUNGSTEN_INGOT.get()))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, arcMetalBlock)
+                .pattern("MM")
+                .pattern("MM")
+                .define('M', arcMetalIngot)
+                .unlockedBy("has_arc_metal", has(arcMetalIngot))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AdvancedRegistries.ARC_FURNACE_ITEM.get())
+                .pattern("ACA")
+                .pattern("MBM")
+                .pattern("CHC")
+                .define('A', arcClayBlock)
+                .define('C', arcMetalIngot)
+                .define('M', OreRegistries.TUNGSTEN_INGOT.get())
+                .define('B', Items.BLAST_FURNACE)
+                .define('H', hv800)
+                .unlockedBy("has_arc_clay_block", has(arcClayBlock))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AdvancedRegistries.FABRICATOR_ITEM.get())
+                .pattern("IRI")
+                .pattern("LCL")
+                .pattern("IHI")
+                .define('I', Items.IRON_INGOT)
+                .define('R', Items.REDSTONE_BLOCK)
+                .define('L', OreRegistries.LEAD_PLATE.get())
+                .define('C', Items.CRAFTING_TABLE)
+                .define('H', hv200)
+                .unlockedBy("has_hv200", has(hv200))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AdvancedRegistries.AUTO_MINER_ITEM.get())
+                .pattern("IHI")
+                .pattern("SDS")
+                .pattern("IRI")
+                .define('I', Items.IRON_BLOCK)
+                .define('H', hv200)
+                .define('S', shaft)
+                .define('D', Items.DIAMOND_PICKAXE)
+                .define('R', Items.REDSTONE)
+                .unlockedBy("has_hv200", has(hv200))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AdvancedRegistries.EGG_INCUBATOR_ITEM.get())
+                .pattern("GGG")
+                .pattern("IHI")
+                .pattern("ICI")
+                .define('G', Items.GLASS)
+                .define('I', Items.IRON_INGOT)
+                .define('H', Items.HAY_BLOCK)
+                .define('C', cable)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AdvancedRegistries.TREE_RESIN_COLLECTOR_ITEM.get())
+                .pattern("IPI")
+                .pattern(" B ")
+                .pattern(" I ")
+                .define('I', Items.IRON_INGOT)
+                .define('P', ItemTags.PLANKS)
+                .define('B', Items.BUCKET)
+                .unlockedBy("has_iron", has(Items.IRON_INGOT))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AdvancedRegistries.TURRET_ITEM.get())
+                .pattern("MDM")
+                .pattern("OHO")
+                .pattern("IBI")
+                .define('M', arcMetalIngot)
+                .define('D', Items.DISPENSER)
+                .define('O', Items.OBSERVER)
+                .define('H', hv800)
+                .define('I', Items.IRON_INGOT)
+                .define('B', Items.IRON_BLOCK)
+                .unlockedBy("has_hv800", has(hv800))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, AdvancedRegistries.TELEPORTER_ITEM.get())
+                .pattern("OEO")
+                .pattern("MHM")
+                .pattern("ODO")
+                .define('O', Items.OBSIDIAN)
+                .define('E', Items.ENDER_PEARL)
+                .define('M', arcMetalBlock)
+                .define('H', hv800)
+                .define('D', Items.DIAMOND)
+                .unlockedBy("has_arc_metal_block", has(arcMetalBlock))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, AdvancedRegistries.LIGHT_ITEMS.get(FloodlightCore.LightSpec.BASIC_FLOODLIGHT).get())
+                .pattern("GGG")
+                .pattern("ILI")
+                .pattern("ICI")
+                .define('G', Items.GLASS)
+                .define('I', Items.IRON_INGOT)
+                .define('L', Items.GLOWSTONE)
+                .define('C', cable)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, AdvancedRegistries.LIGHT_ITEMS.get(FloodlightCore.LightSpec.MOTORIZED_FLOODLIGHT).get())
+                .pattern(" R ")
+                .pattern("IFI")
+                .pattern(" H ")
+                .define('R', Items.REDSTONE)
+                .define('I', Items.IRON_INGOT)
+                .define('F', AdvancedRegistries.LIGHT_ITEMS.get(FloodlightCore.LightSpec.BASIC_FLOODLIGHT).get())
+                .define('H', hv200)
+                .unlockedBy("has_hv200", has(hv200))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, AdvancedRegistries.LIGHT_ITEMS.get(FloodlightCore.LightSpec.CHRISTMAS_TREE).get())
+                .pattern(" G ")
+                .pattern("DSD")
+                .pattern(" C ")
+                .define('G', Items.GOLD_NUGGET)
+                .define('D', Items.GLOWSTONE_DUST)
+                .define('S', Items.SPRUCE_SAPLING)
+                .define('C', cable)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, AdvancedRegistries.LIGHT_ITEMS.get(FloodlightCore.LightSpec.HOLIDAY_CANDLE).get())
+                .pattern(" N ")
+                .pattern(" G ")
+                .pattern(" C ")
+                .define('N', Items.CANDLE)
+                .define('G', Items.GOLD_INGOT)
+                .define('C', cable)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, AdvancedRegistries.LIGHT_ITEMS.get(FloodlightCore.LightSpec.STRING_LIGHTS).get(), 4)
+                .pattern("SSS")
+                .pattern("DCD")
+                .define('S', Items.STRING)
+                .define('D', Items.GLOWSTONE_DUST)
+                .define('C', cable)
+                .unlockedBy("has_cable", has(cable))
+                .save(writer);
+
+        // --- Large Machines & Grid Switchgear (#28) ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, LargeMachinesRegistries.GRID_SWITCH_ITEM.get())
+                .pattern("ILI")
+                .pattern("HRH")
+                .pattern("ICI")
+                .define('I', Items.IRON_BLOCK)
+                .define('L', Items.LEVER)
+                .define('H', hv3200)
+                .define('R', Items.REDSTONE)
+                .define('C', Items.COPPER_BLOCK)
+                .unlockedBy("has_hv3200", has(hv3200))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, LargeMachinesRegistries.GRID_TRANSFORMER_ITEM.get())
+                .pattern("CHC")
+                .pattern("ITI")
+                .pattern("CHC")
+                .define('C', Items.COPPER_BLOCK)
+                .define('H', hv3200)
+                .define('I', Items.IRON_BLOCK)
+                .define('T', TransformerRegistries.VOLTAGE_TRANSFORMER_ITEM.get())
+                .unlockedBy("has_hv3200", has(hv3200))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, LargeMachinesRegistries.LARGE_WIND_TURBINE_ITEM.get())
+                .pattern("IWI")
+                .pattern("SHS")
+                .pattern("IBI")
+                .define('I', Items.IRON_INGOT)
+                .define('W', MechanicalRegistries.WIND_TURBINE_ITEM.get())
+                .define('S', shaft)
+                .define('H', hv200)
+                .define('B', Items.IRON_BLOCK)
+                .unlockedBy("has_hv200", has(hv200))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, LargeMachinesRegistries.LARGE_SHAFT_MOTOR_ITEM.get())
+                .pattern("MHM")
+                .pattern("SES")
+                .pattern("MBM")
+                .define('M', arcMetalIngot)
+                .define('H', hv800)
+                .define('S', shaft)
+                .define('E', MechanicalRegistries.ELECTRICAL_MOTOR_ITEM.get())
+                .define('B', Items.IRON_BLOCK)
+                .unlockedBy("has_hv800", has(hv800))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, LargeMachinesRegistries.TURBINE_ITEMS.get(LargeTurbineCore.Kind.LARGE_STEAM_TURBINE).get())
+                .pattern("CTC")
+                .pattern("SFS")
+                .pattern("IBI")
+                .define('C', Items.COPPER_BLOCK)
+                .define('T', ThermalRegistries.HEAT_TURBINE_200V_ITEM.get())
+                .define('S', shaft)
+                .define('F', FluidRegistries.FLUID_TANK_ITEM.get())
+                .define('I', Items.IRON_INGOT)
+                .define('B', Items.IRON_BLOCK)
+                .unlockedBy("has_fluid_tank", has(FluidRegistries.FLUID_TANK_ITEM.get()))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, LargeMachinesRegistries.TURBINE_ITEMS.get(LargeTurbineCore.Kind.LARGE_GAS_TURBINE).get())
+                .pattern("MFM")
+                .pattern("SGS")
+                .pattern("IBI")
+                .define('M', arcMetalIngot)
+                .define('F', FluidRegistries.FLUID_TANK_ITEM.get())
+                .define('S', shaft)
+                .define('G', ModRegistries.FUEL_GENERATOR_200V_ITEM.get())
+                .define('I', Items.IRON_INGOT)
+                .define('B', Items.IRON_BLOCK)
+                .unlockedBy("has_arc_metal", has(arcMetalIngot))
+                .save(writer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, LargeMachinesRegistries.TURBINE_ITEMS.get(LargeTurbineCore.Kind.RADIAL_MOTOR).get())
+                .pattern("IPI")
+                .pattern("SFS")
+                .pattern("ICI")
+                .define('I', Items.IRON_INGOT)
+                .define('P', Items.PISTON)
+                .define('S', shaft)
+                .define('F', FluidRegistries.FLUID_PIPE_ITEM.get())
+                .define('C', Items.COPPER_INGOT)
+                .unlockedBy("has_shaft", has(shaft))
+                .save(writer);
     }
 }
 

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "H": {
+      "item": "eln:hv_cable_800v"
+    },
+    "M": {
+      "item": "eln:arc_metal_block"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "pattern": [
+    "OEO",
+    "MHM",
+    "ODO"
+  ],
+  "result": {
+    "item": "eln:teleporter"
+  },
+  "show_notification": true
+}

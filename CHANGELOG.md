@@ -6,7 +6,42 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2027-01-01
+#### Added
+- **3D-анимации в мире (`BlockEntityRenderer`, `mods.eln.client.renderer`):**
+  - Добавлен вспомогательный рендерер [ElnRenderPrimitives.java](src/main/java/mods/eln/client/renderer/ElnRenderPrimitives.java) для процедурных 3D-деталей и светящихся LED-индикаторов.
+  - Добавлен [ShaftBlockEntityRenderer.java](src/main/java/mods/eln/client/renderer/ShaftBlockEntityRenderer.java) для вращения валов (`simple_shaft`, `crankable_shaft`), муфты (`clutch`) и спиц маховика (`flywheel`) с синхронизацией угловой скорости с сервера (`SimpleShaftBlockEntity#getUpdateTag`/`getUpdatePacket`).
+  - Добавлены [WindTurbineBlockEntityRenderer.java](src/main/java/mods/eln/client/renderer/WindTurbineBlockEntityRenderer.java) (3-лопастной ротор `wind_turbine` и `large_wind_turbine`) и [WaterTurbineBlockEntityRenderer.java](src/main/java/mods/eln/client/renderer/WaterTurbineBlockEntityRenderer.java) (8-лопастное водяное колесо `water_turbine`) с клиентской синхронизацией оборотов/мощности.
+  - В [SwitchBlockEntityRenderer.java](src/main/java/mods/eln/client/renderer/SwitchBlockEntityRenderer.java) добавлены светящиеся LED-индикаторы состояния на выключателях (`switch_block`) и генераторах (`dc_generator`).
+- **CI/CD и расширенные Forge GameTests:**
+  - Добавлены GitHub Actions workflows: [ci.yml](.github/workflows/ci.yml) (`./gradlew test build` на `main`/`dev` и PR, загрузка артефактов) и [release.yml](.github/workflows/release.yml) (публикация релизов в GitHub Releases, Modrinth и CurseForge по тегу `v*`).
+  - Добавлен [ProductionChainGameTests.java](src/main/java/mods/eln/gametest/ProductionChainGameTests.java) с проверками полных цепочек (`dc_generator -> switch -> cable -> lamp`, `dc_generator -> electrical_breaker -> cable -> lamp`, зарядка `storage_battery_lv`) и стресс-тестом TPS через `TickPerformanceMonitor` и `/eln perf`.
+  - Добавлена инструкция по упаковке и публикации релиза [RELEASING.md](docs/RELEASING.md).
+- **Рецепты выживания `DataGenerator` для `mods.eln.advanced` и `mods.eln.largemachines` ([ElnRecipeProvider.java](src/main/java/mods/eln/datagen/ElnRecipeProvider.java)):**
+  - Добавлены 23 рецепта крафта для всех блоков и материалов `advanced/` (`arc_clay_ingot/block`, `arc_metal_ingot/block`, `arc_furnace_800v`, `fabricator`, `auto_miner`, `egg_incubator`, `tree_resin_collector`, `defence_turret_800v`, `teleporter`, прожекторы и праздничное освещение) и `largemachines/` (`grid_switch`, `grid_transformer`, `large_wind_turbine`, `large_shaft_motor`, `large_steam_turbine`, `large_gas_turbine`, `radial_motor`); обновлены сгенерированные рецепты и тег `eln:machines` (`runData`).
+- **Покрытие `mods.eln.largemachines` в Wiki и Create Ponder ([WikiRegistry.java](src/main/java/mods/eln/wiki/WikiRegistry.java), [ElnPonderPlugin.java](src/main/java/mods/eln/client/ponder/ElnPonderPlugin.java), [ElnPonderScenes.java](src/main/java/mods/eln/client/ponder/ElnPonderScenes.java)):**
+  - Добавлены 2 статьи справочника (`large_grid_switchgear` и `large_turbines_and_motors`) с локализацией `en_us`/`ru_ru` и 16-я 3D-сцена Ponder (`large_machines_guide`), охватывающая все 7 устройств `largemachines/`.
+- **Инструменты игрока (`mods.eln.items`, задача #30):**
+  - Добавлены [ItemsRegistries.java](src/main/java/mods/eln/items/ItemsRegistries.java), кусачки (`wire_cutters`), копировщик настроек (`settings_copier`), сканер руд (`ore_scanner`) и перезаряжаемые электроинструменты (`electric_drill`, `electric_wrench`, `electric_chainsaw`) с NBT-зарядом (`ElectricToolEnergy`) и тестом [ElectricToolEnergyTest.java](src/test/java/mods/eln/items/ElectricToolEnergyTest.java).
+- **Измерительные приборы и индикация (`mods.eln.meters`, задача #29a):**
+  - Добавлены счётчик энергии (`energy_meter`), цифровой Nixie-дисплей (`digital_display`), регистратор данных (`data_logger`) и сирена (`alarm`) с тестом [MeterDeviceCoreTest.java](src/test/java/mods/eln/meters/MeterDeviceCoreTest.java).
+- **Аналоговая математика и сигнальные кнопки (`mods.eln.analog`, задача #29b):**
+  - Добавлены операционный усилитель (`op_amp`), ПИД-регулятор (`pid_controller`), сумматор (`summing_amp`), ФНЧ (`lowpass_filter`), таймер (`signal_timer`), импульсная и фиксируемая кнопки (`signal_button`, `signal_toggle`) с тестом [AnalogDeviceCoreTest.java](src/test/java/mods/eln/analog/AnalogDeviceCoreTest.java).
+- **Беспроводная радиосвязь (`mods.eln.wireless`, задача #29c):**
+  - Добавлены передатчик (`wireless_tx`), приёмник (`wireless_rx`), ретранслятор (`wireless_repeater`), антенна (`wireless_antenna`) и реестр каналов [WirelessNetwork.java](src/main/java/mods/eln/wireless/WirelessNetwork.java) с тестом [WirelessNetworkTest.java](src/test/java/mods/eln/wireless/WirelessNetworkTest.java).
+#### Changed
+- **Подготовка к релизу v1.0.0:**
+  - Отладочные блоки (`test_transformer`, `test_capacitor`) скрыты из творческой вкладки `SIGNAL_TAB` в [ModRegistries.java](src/main/java/mods/eln/core/ModRegistries.java) (регистрация сохранена для совместимости со старыми мирами).
+  - Версия мода в [gradle.properties](gradle.properties) обновлена до `1.0.0`.
+- **Актуализация Wiki и документации ([WikiRegistry.java](src/main/java/mods/eln/wiki/WikiRegistry.java), [PORTING_STATUS.md](docs/PORTING_STATUS.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md)):**
+  - Удалена устаревшая отладочная страница `test_transformer` из Wiki (ссылки перенаправлены на `voltage_transformer`).
+  - Обновлены [PORTING_STATUS.md](docs/PORTING_STATUS.md) и [ARCHITECTURE.md](docs/ARCHITECTURE.md) по фактическому состоянию всех пакетов порта 1.20.1.
+
 ### [2026-12-16]
+#### Fixed
+- **3D OBJ-модели `passives`/`mqtt` и верхние иконки логических блоков (`assets/eln/models/block`, `textures/block`):**
+  - Заменены кубические заглушки на портированные из `reference/eln-1.7.10` 3D OBJ-модели для 17 устройств: `hv_switch_200v` (`MediumVoltageSwitch`), `hv_switch_800v` (`HighVoltageSwitch`), `rheostat` (`LargeRheostat`), `power_resistor`, `power_inductor`, `signal_inductor`, `thermistor` (`PowerElectricPrimitives`), `electrical_relay_mv`/`current_relay` (`RelaySmall`), `electrical_relay_hv` (`RelayBig`), `electrical_relay_vhv` (`relay800`), `cable_hub` (`hub`), `power_socket` (`PowerSocket`), `creative_voltage_source`, `creative_current_source`, `mqtt_energy_meter` и `mqtt_signal_controller`.
+  - Удалены 17 неиспользуемых `*_top.png` заглушек, а на 11 оставшихся текстур логических чипов (`*_top.png`) добавлена непрозрачная светло-серая подложка, устраняющая «чёрные квадраты» и Z-fighting.
 #### Added
 - **Технические руководства и шпаргалки к защите проекта ([PRESENTATION_FMMAWR.md](docs/PRESENTATION_FMMAWR.md), [PRESENTATION_HECK43.md](docs/PRESENTATION_HECK43.md)):**
   - Задокументированы выбор чистой Java 17 (отказ от Kotlin/J2K), генерация рецептов/тегов/лута через Forge `DataGenerator` и `MachineRecipes` + JEI, полная карта миграции API/рендера с 1.7.10 на 1.20.1, архитектура всех 43 пакетов, формулы физики и сценарий демонстрации.

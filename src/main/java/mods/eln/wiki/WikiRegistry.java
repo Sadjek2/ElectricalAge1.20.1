@@ -48,7 +48,7 @@ public final class WikiRegistry {
                 "eln:fuel_generator_50v",
                 "minecraft:furnace",
                 true,
-                "copper_cable", "test_transformer", "electrical_furnace"
+                "copper_cable", "voltage_transformer", "electrical_furnace"
         ));
         register(WikiPage.create(
                 "solar_panel",
@@ -72,7 +72,15 @@ public final class WikiRegistry {
                 "eln:mechanical_generator",
                 "minecraft:piston",
                 true,
-                "rolling_shaft_machine", "electrical_machines", "hv_cables"
+                "rolling_shaft_machine", "large_turbines_and_motors", "hv_cables"
+        ));
+        register(WikiPage.create(
+                "large_turbines_and_motors",
+                WikiCategory.GENERATION,
+                "eln:large_steam_turbine",
+                "minecraft:piston",
+                true,
+                "mechanical_system", "fluid_system", "hv_cables"
         ));
 
         // Storage & Grid
@@ -82,7 +90,7 @@ public final class WikiRegistry {
                 "eln:copper_cable",
                 "minecraft:copper_ingot",
                 true,
-                "basics_ports", "switch_block", "test_transformer"
+                "basics_ports", "switch_block", "voltage_transformer"
         ));
         register(WikiPage.create(
                 "switch_block",
@@ -91,14 +99,6 @@ public final class WikiRegistry {
                 "minecraft:lever",
                 true,
                 "copper_cable", "electrical_relay", "lamp"
-        ));
-        register(WikiPage.create(
-                "test_transformer",
-                WikiCategory.STORAGE_AND_GRID,
-                "eln:test_transformer",
-                "minecraft:iron_block",
-                true,
-                "fuel_generator", "solar_panel", "electrical_furnace"
         ));
         register(WikiPage.create(
                 "power_capacitor",
@@ -170,7 +170,15 @@ public final class WikiRegistry {
                 "eln:utility_pole",
                 "minecraft:oak_fence",
                 true,
-                "hv_cables", "voltage_transformer", "electrical_breaker"
+                "large_grid_switchgear", "hv_cables", "voltage_transformer"
+        ));
+        register(WikiPage.create(
+                "large_grid_switchgear",
+                WikiCategory.STORAGE_AND_GRID,
+                "eln:grid_transformer",
+                "minecraft:iron_block",
+                true,
+                "grid_poles", "voltage_transformer", "hv_cables"
         ));
         register(WikiPage.create(
                 "fluid_system",
@@ -280,7 +288,7 @@ public final class WikiRegistry {
                 "eln:multimeter",
                 "minecraft:compass",
                 false,
-                "basics_electricity", "fuel_generator", "test_transformer"
+                "basics_electricity", "fuel_generator", "voltage_transformer"
         ));
         register(WikiPage.create(
                 "solar_tracker",

@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,active=false": {
+      "model": "eln:block/alarm",
+      "y": 0
+    },
+    "facing=north,active=true": {
+      "model": "eln:block/alarm",
+      "y": 0
+    },
+    "facing=east,active=false": {
+      "model": "eln:block/alarm",
+      "y": 90
+    },
+    "facing=east,active=true": {
+      "model": "eln:block/alarm",
+      "y": 90
+    },
+    "facing=south,active=false": {
+      "model": "eln:block/alarm",
+      "y": 180
+    },
+    "facing=south,active=true": {
+      "model": "eln:block/alarm",
+      "y": 180
+    },
+    "facing=west,active=false": {
+      "model": "eln:block/alarm",
+      "y": 270
+    },
+    "facing=west,active=true": {
+      "model": "eln:block/alarm",
+      "y": 270
+    }
+  }
+}

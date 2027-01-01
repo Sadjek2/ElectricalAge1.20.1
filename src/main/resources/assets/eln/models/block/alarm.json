@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_top",
+  "textures": {
+    "top": "minecraft:block/redstone_block",
+    "side": "minecraft:block/iron_block"
+  }
+}
