@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "E": {
+      "item": "eln:electrical_motor"
+    },
+    "H": {
+      "item": "eln:hv_cable_800v"
+    },
+    "M": {
+      "item": "eln:arc_metal_ingot"
+    },
+    "S": {
+      "item": "eln:simple_shaft"
+    }
+  },
+  "pattern": [
+    "MHM",
+    "SES",
+    "MBM"
+  ],
+  "result": {
+    "item": "eln:large_shaft_motor"
+  },
+  "show_notification": true
+}

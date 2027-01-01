@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "T": {
+      "item": "eln:tungsten_ingot"
+    }
+  },
+  "pattern": [
+    "IT",
+    "TI"
+  ],
+  "result": {
+    "count": 2,
+    "item": "eln:arc_metal_ingot"
+  },
+  "show_notification": true
+}

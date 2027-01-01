@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "H": {
+      "item": "eln:hv_cable_200v"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "eln:simple_shaft"
+    },
+    "W": {
+      "item": "eln:wind_turbine"
+    }
+  },
+  "pattern": [
+    "IWI",
+    "SHS",
+    "IBI"
+  ],
+  "result": {
+    "item": "eln:large_wind_turbine"
+  },
+  "show_notification": true
+}

@@ -14,6 +14,8 @@ import mods.eln.fluid.FluidRegistries;
 import mods.eln.furnace.FurnaceRegistries;
 import mods.eln.fuse.FuseRegistries;
 import mods.eln.integration.IntegrationRegistries;
+import mods.eln.largemachines.LargeMachinesRegistries;
+import mods.eln.largemachines.LargeTurbineCore;
 import mods.eln.lighting.LampSocketBlock;
 import mods.eln.lighting.LightingRegistries;
 import mods.eln.logic.LogicGateType;
@@ -734,6 +736,60 @@ public final class ElnPonderScenes {
                 .placeNearTarget()
                 .attachKeyFrame();
         scene.idle(80);
+        scene.markAsFinished();
+    }
+
+    public static void largeMachinesGuide(SceneBuilder scene, SceneBuildingUtil util) {
+        scene.title("large_machines_guide", "Large Turbines, Motors & Grid Switchgear");
+        scene.configureBasePlate(0, 0, 7);
+        scene.showBasePlate();
+        scene.idle(10);
+
+        BlockPos gridSwitchPos = util.grid().at(1, 1, 2);
+        BlockPos gridTransPos = util.grid().at(3, 1, 2);
+        BlockPos largeWindPos = util.grid().at(5, 1, 2);
+        BlockPos steamTurbinePos = util.grid().at(1, 1, 4);
+        BlockPos shaftPos = util.grid().at(2, 1, 4);
+        BlockPos largeMotorPos = util.grid().at(3, 1, 4);
+        BlockPos gasTurbinePos = util.grid().at(5, 1, 4);
+
+        scene.world().setBlock(gridSwitchPos, LargeMachinesRegistries.GRID_SWITCH_BLOCK.get().defaultBlockState(), false);
+        scene.world().setBlock(gridTransPos, LargeMachinesRegistries.GRID_TRANSFORMER_BLOCK.get().defaultBlockState(), false);
+        scene.world().setBlock(largeWindPos, LargeMachinesRegistries.LARGE_WIND_TURBINE_BLOCK.get().defaultBlockState(), false);
+        scene.world().setBlock(steamTurbinePos, LargeMachinesRegistries.TURBINE_BLOCKS.get(LargeTurbineCore.Kind.LARGE_STEAM_TURBINE).get().defaultBlockState(), false);
+        scene.world().setBlock(shaftPos, MechanicalRegistries.SIMPLE_SHAFT_BLOCK.get().defaultBlockState(), false);
+        scene.world().setBlock(largeMotorPos, LargeMachinesRegistries.LARGE_SHAFT_MOTOR_BLOCK.get().defaultBlockState(), false);
+        scene.world().setBlock(gasTurbinePos, LargeMachinesRegistries.TURBINE_BLOCKS.get(LargeTurbineCore.Kind.LARGE_GAS_TURBINE).get().defaultBlockState(), false);
+
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 3, 1, 2), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(75)
+                .text("51.2 kV Grid Switch isolates HV transmission trunks (manual or 0–5V signal), while Grid Transformer converts 120 kV <-> 30 kV.")
+                .pointAt(util.vector().topOf(gridTransPos))
+                .colored(PonderPalette.BLUE)
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(80);
+
+        scene.world().showSection(util.select().fromTo(1, 1, 4, 5, 1, 4), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(75)
+                .text("Large Steam/Gas Turbines and Radial Motors inject high torque into Shaft Networks; 800V / 10 kW Large Shaft Motor converts HV power to rotation.")
+                .pointAt(util.vector().topOf(steamTurbinePos))
+                .colored(PonderPalette.GREEN)
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(80);
+
+        scene.world().showSection(util.select().position(largeWindPos), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(70)
+                .text("200V / 10 kW Large Wind Turbine generates industrial power on open high ground — pair with HV Cables and Transformers.")
+                .pointAt(util.vector().topOf(largeWindPos))
+                .colored(PonderPalette.OUTPUT)
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(75);
         scene.markAsFinished();
     }
 }

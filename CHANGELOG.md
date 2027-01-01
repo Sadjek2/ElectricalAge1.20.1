@@ -6,6 +6,17 @@
 
 ## [Unreleased]
 
+### [2027-01-01]
+#### Added
+- **Рецепты выживания `DataGenerator` для `mods.eln.advanced` и `mods.eln.largemachines` ([ElnRecipeProvider.java](src/main/java/mods/eln/datagen/ElnRecipeProvider.java)):**
+  - Добавлены 23 рецепта крафта для всех блоков и материалов `advanced/` (`arc_clay_ingot/block`, `arc_metal_ingot/block`, `arc_furnace_800v`, `fabricator`, `auto_miner`, `egg_incubator`, `tree_resin_collector`, `defence_turret_800v`, `teleporter`, прожекторы и праздничное освещение) и `largemachines/` (`grid_switch`, `grid_transformer`, `large_wind_turbine`, `large_shaft_motor`, `large_steam_turbine`, `large_gas_turbine`, `radial_motor`); обновлены сгенерированные рецепты и тег `eln:machines` (`runData`).
+- **Покрытие `mods.eln.largemachines` в Wiki и Create Ponder ([WikiRegistry.java](src/main/java/mods/eln/wiki/WikiRegistry.java), [ElnPonderPlugin.java](src/main/java/mods/eln/client/ponder/ElnPonderPlugin.java), [ElnPonderScenes.java](src/main/java/mods/eln/client/ponder/ElnPonderScenes.java)):**
+  - Добавлены 2 статьи справочника (`large_grid_switchgear` и `large_turbines_and_motors`) с локализацией `en_us`/`ru_ru` и 16-я 3D-сцена Ponder (`large_machines_guide`), охватывающая все 7 устройств `largemachines/`.
+#### Changed
+- **Актуализация Wiki и документации ([WikiRegistry.java](src/main/java/mods/eln/wiki/WikiRegistry.java), [PORTING_STATUS.md](docs/PORTING_STATUS.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md)):**
+  - Удалена устаревшая отладочная страница `test_transformer` из Wiki (ссылки перенаправлены на `voltage_transformer`).
+  - Обновлены [PORTING_STATUS.md](docs/PORTING_STATUS.md) и [ARCHITECTURE.md](docs/ARCHITECTURE.md) по фактическому состоянию всех 43 пакетов порта 1.20.1.
+
 ### [2026-12-16]
 #### Fixed
 - **3D OBJ-модели `passives`/`mqtt` и верхние иконки логических блоков (`assets/eln/models/block`, `textures/block`):**

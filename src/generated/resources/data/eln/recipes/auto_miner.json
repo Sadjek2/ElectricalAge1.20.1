@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "H": {
+      "item": "eln:hv_cable_200v"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "eln:simple_shaft"
+    }
+  },
+  "pattern": [
+    "IHI",
+    "SDS",
+    "IRI"
+  ],
+  "result": {
+    "item": "eln:auto_miner"
+  },
+  "show_notification": true
+}

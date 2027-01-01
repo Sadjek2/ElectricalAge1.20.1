@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "C": {
+      "item": "minecraft:copper_block"
+    },
+    "F": {
+      "item": "eln:fluid_tank"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "eln:simple_shaft"
+    },
+    "T": {
+      "item": "eln:heat_turbine_200v"
+    }
+  },
+  "pattern": [
+    "CTC",
+    "SFS",
+    "IBI"
+  ],
+  "result": {
+    "item": "eln:large_steam_turbine"
+  },
+  "show_notification": true
+}
