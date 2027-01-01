@@ -7,6 +7,10 @@
 ## [Unreleased]
 
 #### Fixed
+- **Зависание Minecraft при выходе из мира / закрытии игры (задача #32):**
+  - В [SimpleShaftBlockEntity.java](src/main/java/mods/eln/mechanical/SimpleShaftBlockEntity.java) и [ClutchBlockEntity.java](src/main/java/mods/eln/mechanical/ClutchBlockEntity.java) добавлены проверки `level.isLoaded(neighborPos)` и `level.getServer().isRunning()` в `getNeighborElement()`, `disconnectFromShaftNetwork()`, `setRemoved()` и `onChunkUnloaded()` — устранена синхронная дозагрузка выгружающихся чанков (deadlock в `ServerChunkCache` при остановке сервера).
+  - В [GridWorldRegistry.java](src/main/java/mods/eln/gridnode/GridWorldRegistry.java) добавлена проверка `level.isLoaded(link.targetPos())` перед обращением к соседней опоре ЛЭП.
+  - В [ElnMod.java](src/main/java/mods/eln/ElnMod.java) добавлен обработчик `ServerStoppingEvent` для гарантированной остановки `MqttClientService` и очистки `WirelessNetwork`.
 - **Визуальные модели, текстуры и рендереры (задача #31):**
   - Исправлена битая ссылка материала `usemtl (null)` в 3D OBJ-моделях `large_steam_turbine`, `large_gas_turbine` и `radial_motor` (устранён фиолетово-чёрный куб отсутствующей модели).
   - Отключены конфликтующие процедурные `BlockEntityRenderer` для валов, маховика, ветрогенераторов и водяной турбины в [ClientModEvents.java](src/main/java/mods/eln/client/ClientModEvents.java), накладывавшиеся поверх готовых 3D OBJ-моделей.

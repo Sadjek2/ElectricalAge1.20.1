@@ -8,6 +8,7 @@ import mods.eln.network.ElnNetwork;
 import mods.eln.node.WorldCircuitManager;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -77,5 +78,11 @@ public final class ElnMod {
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent event) {
         ElnCommand.register(event.getDispatcher());
+    }
+
+    @SubscribeEvent
+    public void onServerStopping(ServerStoppingEvent event) {
+        mods.eln.mqtt.MqttClientService.stopWorker();
+        mods.eln.wireless.WirelessNetwork.clearAll();
     }
 }
