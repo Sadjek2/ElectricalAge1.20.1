@@ -3,6 +3,7 @@ package mods.eln.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import mods.eln.ElnMod;
+import mods.eln.blocks.DcGeneratorBlock;
 import mods.eln.blocks.SwitchBlock;
 import mods.eln.node.ElnNodeBlockEntity;
 import net.minecraft.client.Minecraft;
@@ -60,6 +61,18 @@ public class SwitchBlockEntityRenderer implements BlockEntityRenderer<ElnNodeBlo
             int packedOverlay
     ) {
         BlockState state = blockEntity.getBlockState();
+        if (state.getBlock() instanceof DcGeneratorBlock) {
+            double v = blockEntity.getVoltage();
+            float r = v > 1.0 ? 0.15f : 0.65f;
+            float g = v > 1.0 ? (float) Math.min(1.0, 0.45 + v / 100.0) : 0.15f;
+            float b = v > 1.0 ? 0.25f : 0.15f;
+            ElnRenderPrimitives.drawIndicatorLed(
+                    poseStack, bufferSource,
+                    0.42f, 1.005f, 0.42f, 0.58f, 1.04f, 0.58f,
+                    r, g, b, packedOverlay
+            );
+            return;
+        }
         if (!(state.getBlock() instanceof SwitchBlock)) {
             return;
         }
@@ -116,6 +129,21 @@ public class SwitchBlockEntityRenderer implements BlockEntityRenderer<ElnNodeBlo
                 ModelData.EMPTY,
                 RenderType.cutout()
         );
+        // Live status LED on switch housing: green (closed & energized), amber (closed & unpowered), red (open)
+        double voltage = blockEntity.getVoltage();
+        if (!closed) {
+            ElnRenderPrimitives.drawIndicatorLed(poseStack, bufferSource,
+                    0.45f, 0.12f, 0.18f, 0.55f, 0.16f, 0.24f,
+                    0.95f, 0.18f, 0.15f, packedOverlay);
+        } else if (voltage > 5.0) {
+            ElnRenderPrimitives.drawIndicatorLed(poseStack, bufferSource,
+                    0.45f, 0.12f, 0.18f, 0.55f, 0.16f, 0.24f,
+                    0.18f, 0.95f, 0.30f, packedOverlay);
+        } else {
+            ElnRenderPrimitives.drawIndicatorLed(poseStack, bufferSource,
+                    0.45f, 0.12f, 0.18f, 0.55f, 0.16f, 0.24f,
+                    0.95f, 0.72f, 0.15f, packedOverlay);
+        }
         poseStack.popPose();
     }
 
