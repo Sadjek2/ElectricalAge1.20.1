@@ -103,10 +103,14 @@ public class ClutchBlockEntity extends BlockEntity implements ShaftElement, IEln
 
     @Override
     public ShaftElement getNeighborElement(ShaftDirection dir) {
-        if (level == null) {
+        if (level == null || (level.getServer() != null && !level.getServer().isRunning())) {
             return null;
         }
-        BlockEntity be = level.getBlockEntity(worldPosition.relative(SimpleShaftBlockEntity.toMcDirection(dir)));
+        BlockPos neighborPos = worldPosition.relative(SimpleShaftBlockEntity.toMcDirection(dir));
+        if (!level.isLoaded(neighborPos)) {
+            return null;
+        }
+        BlockEntity be = level.getBlockEntity(neighborPos);
         return be instanceof ShaftElement element ? element : null;
     }
 
@@ -209,7 +213,11 @@ public class ClutchBlockEntity extends BlockEntity implements ShaftElement, IEln
     public void setRemoved() {
         if (level != null && !level.isClientSide()) {
             WorldCircuitManager.unregister(level, this);
-            disconnectFromShaftNetworks();
+            if (level.getServer() != null && !level.getServer().isRunning()) {
+                destructing = true;
+            } else {
+                disconnectFromShaftNetworks();
+            }
         }
         super.setRemoved();
     }
@@ -218,7 +226,11 @@ public class ClutchBlockEntity extends BlockEntity implements ShaftElement, IEln
     public void onChunkUnloaded() {
         if (level != null && !level.isClientSide()) {
             WorldCircuitManager.unregister(level, this);
-            disconnectFromShaftNetworks();
+            if (level.getServer() != null && !level.getServer().isRunning()) {
+                destructing = true;
+            } else {
+                disconnectFromShaftNetworks();
+            }
         }
         super.onChunkUnloaded();
     }

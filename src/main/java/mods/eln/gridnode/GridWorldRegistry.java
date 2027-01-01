@@ -202,7 +202,7 @@ public final class GridWorldRegistry {
                     sim.removeElectricalComponent(conn);
                 }
             }
-            if (level.getBlockEntity(link.targetPos()) instanceof GridPoleBlockEntity other) {
+            if (level.isLoaded(link.targetPos()) && level.getBlockEntity(link.targetPos()) instanceof GridPoleBlockEntity other) {
                 other.removeLinkTo(pos);
                 level.sendBlockUpdated(link.targetPos(), other.getBlockState(), other.getBlockState(), 3);
             }

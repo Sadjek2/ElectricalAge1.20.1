@@ -88,10 +88,13 @@ public class SimpleShaftBlockEntity extends BlockEntity implements ShaftElement 
 
     @Override
     public ShaftElement getNeighborElement(ShaftDirection dir) {
-        if (level == null) {
+        if (level == null || (level.getServer() != null && !level.getServer().isRunning())) {
             return null;
         }
         BlockPos neighborPos = worldPosition.relative(toMcDirection(dir));
+        if (!level.isLoaded(neighborPos)) {
+            return null;
+        }
         BlockEntity be = level.getBlockEntity(neighborPos);
         return be instanceof ShaftElement element ? element : null;
     }
@@ -137,6 +140,10 @@ public class SimpleShaftBlockEntity extends BlockEntity implements ShaftElement 
             return;
         }
         destructing = true;
+        if (level != null && level.getServer() != null && !level.getServer().isRunning()) {
+            shaft = null;
+            return;
+        }
         if (shaft != null) {
             shaft.disconnectShaft(this);
         }
